@@ -47,7 +47,7 @@ export function ContentsTable() {
         tabIndex={0}
         role="region"
         aria-label="What each section contains"
-        className="mx-auto mt-10 max-w-[90rem] overflow-x-auto px-5"
+        className="relative mx-auto mt-10 max-w-[90rem] overflow-x-auto px-5"
       >
         <table className="w-full min-w-[44rem] text-left text-sm">
           <thead>

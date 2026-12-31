@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import meadow from "@/assets/meadow.webp";
+import meadow from "@/assets/meadow-close.webp";
 import { SectionTitle } from "@/components/page-title";
 import { TYPE_INFO, library } from "@/content/library";
 import type { ResourceType } from "@/content/types";
@@ -51,8 +51,8 @@ export function SectionsGrid() {
     <section className="wash pt-16 pb-24">
       <SectionTitle
         eyebrow="Inside the library"
-        title="Everything a build needs, side by side"
-        className="mx-auto max-w-[36rem] px-5 text-center"
+        title="Five sections, linked together"
+        className="mx-auto max-w-[26rem] px-5 text-center"
       />
       <ul className="mx-auto mt-14 grid max-w-[90rem] gap-5 px-5 lg:grid-cols-3">
         <Tile

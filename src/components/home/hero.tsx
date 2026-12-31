@@ -25,7 +25,7 @@ export function Hero() {
           Free and open source
         </p>
         <h1 className="display mt-7 text-[2.75rem] sm:text-[4.5rem]">
-          The open-source library for people who build
+          The <span className="whitespace-nowrap">open-source</span> library for people who build
         </h1>
         <p className="mt-5 max-w-[19.5rem] text-sm leading-snug text-balance">
           Projects, packages, tools, concepts and code, organized so you can find them.
