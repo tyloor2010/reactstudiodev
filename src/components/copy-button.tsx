@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { copyText } from "@/lib/copy";
+import { cn } from "@/lib/utils";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -17,7 +18,7 @@ interface CopyButtonProps extends Omit<ButtonProps, "onClick" | "children"> {
   label: string;
 }
 
-export function CopyButton({ text, label, size = "sm", ...props }: CopyButtonProps) {
+export function CopyButton({ text, label, size = "sm", className, ...props }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>("idle");
 
   useEffect(() => {
@@ -31,6 +32,8 @@ export function CopyButton({ text, label, size = "sm", ...props }: CopyButtonPro
       type="button"
       size={size}
       {...props}
+      // Keeps the hidden label inside the button when it sits in a scrolling row.
+      className={cn("relative", className)}
       onClick={async () => setState((await copyText(text)) ? "copied" : "failed")}
     >
       <span aria-live="polite">{TEXT[state]}</span>
