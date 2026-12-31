@@ -5,10 +5,9 @@ import meadow from "@/assets/meadow-close.webp";
 import { SectionTitle } from "@/components/page-title";
 import { TYPE_INFO, library } from "@/content/library";
 import type { ResourceType } from "@/content/types";
-import { countByType } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
-const toolNames = library.resources.filter((r) => r.type === "tools").map((tool) => tool.title);
+const toolNames = library.highlights.tools.map((tool) => tool.title);
 
 function Tile({
   type,
@@ -40,7 +39,7 @@ function Tile({
       </h3>
       <p className="mt-2.5 max-w-72 text-sm leading-snug">{text}</p>
       <p className="mt-3 text-sm font-medium">
-        {countByType(library.resources, type)} {TYPE_INFO[type].plural.toLowerCase()}
+        {library.counts[type]} {TYPE_INFO[type].plural.toLowerCase()}
       </p>
     </li>
   );

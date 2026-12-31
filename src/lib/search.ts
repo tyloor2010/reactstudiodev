@@ -1,9 +1,10 @@
-import type { ResourceSummary, ResourceType, Term } from "@/content/types";
+import type { ResourceSummary, Term } from "@/content/types";
 
 export interface SearchFilters {
   q: string;
   type: string;
   category: string;
+  topic: string;
   language: string;
   technology: string;
   license: string;
@@ -16,6 +17,7 @@ export const NO_FILTERS: SearchFilters = {
   q: "",
   type: "",
   category: "",
+  topic: "",
   language: "",
   technology: "",
   license: "",
@@ -62,6 +64,7 @@ function matchesFilters(resource: ResourceSummary, filters: SearchFilters): bool
   return (
     (!filters.type || resource.type === filters.type) &&
     (!filters.category || resource.category === filters.category) &&
+    (!filters.topic || resource.subcategory === filters.topic) &&
     (!filters.language || resource.languages.includes(filters.language)) &&
     (!filters.technology || resource.technologies.includes(filters.technology)) &&
     (!filters.license || resource.license === filters.license) &&
@@ -109,8 +112,4 @@ export function termsInUse(
   return terms
     .filter((term) => used.has(term.id))
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
-}
-
-export function countByType(resources: ResourceSummary[], type: ResourceType): number {
-  return resources.filter((resource) => resource.type === type).length;
 }

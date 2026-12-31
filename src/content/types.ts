@@ -9,6 +9,10 @@ export interface Term {
   name: string;
 }
 
+export interface Category extends Term {
+  subcategories?: Term[] | undefined;
+}
+
 /** The light record used by lists, search and related resources. */
 export interface ResourceSummary {
   /** Unique across the library: "<type>/<slug>". */
@@ -18,6 +22,7 @@ export interface ResourceSummary {
   title: string;
   summary: string;
   category: string;
+  subcategory: string | null;
   tags: string[];
   languages: string[];
   technologies: string[];
@@ -48,6 +53,23 @@ export interface Download {
 export interface ResourceRecord extends ResourceSummary {
   status: "active" | "maintenance" | "archived" | null;
   version: string | null;
+  /** When that version came out. */
+  released: string | null;
+  /** When the version, license and repository were last compared with their official source. */
+  verified: string | null;
+  /** What it does, and the job it was made for. */
+  purpose: string | null;
+  solves: string[];
+  useCases: string[];
+  /** IDs of resources that can take its place. */
+  alternatives: string[];
+  /** How a project is put together, when its authors document it. */
+  architecture: string | null;
+  /** What a project needs before it runs. */
+  requirements: string[];
+  databases: string[];
+  /** The official container image of a project. */
+  dockerImage: string | null;
   supportedVersions: string | null;
   pricing: "free" | "freemium" | "paid" | null;
   pricingNote: string | null;
@@ -66,7 +88,8 @@ export interface ResourceRecord extends ResourceSummary {
   code: { filename: string; language: string; text: string } | null;
 }
 
-export interface ResourceDetail extends ResourceRecord {
+export interface ResourceDetail extends Omit<ResourceRecord, "alternatives"> {
+  alternatives: ResourceSummary[];
   html: string;
   codeHtml: string | null;
   headings: { id: string; text: string }[];
@@ -79,11 +102,16 @@ export interface SiteInfo {
   repositoryUrl: string | null;
 }
 
+/** Loaded on every page, so it holds no list that grows with the library. */
 export interface LibraryIndex {
   site: SiteInfo;
-  categories: Record<ResourceType, Term[]>;
+  categories: Record<ResourceType, Category[]>;
   languages: Term[];
   technologies: Term[];
   licenses: Term[];
-  resources: ResourceSummary[];
+  counts: Record<ResourceType, number>;
+  /** Categories, languages and technologies that at least one published resource uses. */
+  used: { categories: Record<ResourceType, string[]>; languages: string[]; technologies: string[] };
+  /** A few resources for the home page. */
+  highlights: Record<ResourceType, ResourceSummary[]>;
 }

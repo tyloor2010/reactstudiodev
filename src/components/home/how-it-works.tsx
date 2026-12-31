@@ -10,7 +10,7 @@ import { NO_FILTERS, searchResources } from "@/lib/search";
 
 const EXAMPLE_QUERY = "react";
 const exampleResults = searchResources(
-  library.resources,
+  Object.values(library.highlights).flat(),
   { ...NO_FILTERS, q: EXAMPLE_QUERY },
   searchText,
 ).slice(0, 3);

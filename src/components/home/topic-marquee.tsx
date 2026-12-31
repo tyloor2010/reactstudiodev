@@ -3,18 +3,15 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { library } from "@/content/library";
-import { termsInUse } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
 const topics = [
-  ...termsInUse(library.resources, (r) => r.technologies, library.technologies).map((term) => ({
-    ...term,
-    search: { technology: term.id },
-  })),
-  ...termsInUse(library.resources, (r) => r.languages, library.languages).map((term) => ({
-    ...term,
-    search: { language: term.id },
-  })),
+  ...library.technologies
+    .filter(({ id }) => library.used.technologies.includes(id))
+    .map((term) => ({ ...term, search: { technology: term.id } })),
+  ...library.languages
+    .filter(({ id }) => library.used.languages.includes(id))
+    .map((term) => ({ ...term, search: { language: term.id } })),
 ];
 
 export function TopicMarquee() {

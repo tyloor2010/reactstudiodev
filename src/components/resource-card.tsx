@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { TypeIcon } from "@/components/type-icon";
-import { TYPE_INFO, categoryName, termName } from "@/content/library";
+import { TYPE_INFO, categoryName, subcategoryName, termName } from "@/content/library";
 import type { ResourceSummary } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,9 @@ export function ResourceCard({
         <p className="eyebrow min-w-0 truncate">
           {showType
             ? TYPE_INFO[resource.type].singular
-            : categoryName(resource.type, resource.category)}
+            : resource.subcategory
+              ? subcategoryName(resource.type, resource.category, resource.subcategory)
+              : categoryName(resource.type, resource.category)}
         </p>
         <TypeIcon type={resource.type} className="size-[1.125rem] shrink-0" />
       </div>

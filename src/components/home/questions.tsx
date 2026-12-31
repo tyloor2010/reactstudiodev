@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { library } from "@/content/library";
+import { totalResources } from "@/content/library";
 
 const QUESTIONS = [
   {
@@ -35,7 +35,7 @@ const QUESTIONS = [
   {
     question: "Are the version numbers always current?",
     answer:
-      "They are recorded by hand, with the date each page was last updated. Check the project's own site before you depend on a version.",
+      "Each page shows when it was last checked, so a newer version may be out. Check the project's own site before you depend on one.",
   },
   {
     question: "Is there an Android app?",
@@ -55,7 +55,7 @@ export function Questions() {
         <div className="flex flex-col items-center rounded-[1.875rem] bg-muted px-8 py-10 text-center lg:ml-auto lg:w-full lg:max-w-[25rem]">
           <LogoMark className="size-7" />
           <p className="mt-4 text-[1.75rem] leading-none font-medium tracking-tight">
-            {library.resources.length} resources
+            {totalResources} resources
           </p>
           <Button asChild className="mt-7">
             <Link to="/search/">Browse them all</Link>
