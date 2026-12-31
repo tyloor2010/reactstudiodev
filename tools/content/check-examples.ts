@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { loadLibrary } from "./load";
 
 const names = process.argv.slice(2);
-const work = join(tmpdir(), "reactstudio-examples");
+const work = process.env["EXAMPLES_DIR"] ?? join(tmpdir(), "reactstudio-examples");
 const library = loadLibrary(join(import.meta.dirname, "..", ".."));
 const CODE = /^```(tsx?|javascript|python)\n([\s\S]*?)^```/gm;
 
