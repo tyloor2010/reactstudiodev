@@ -13,6 +13,4 @@ const html = readFileSync(page, "utf8")
 writeFileSync(join(output, "404.html"), html);
 rmSync(join(output, "404"), { recursive: true });
 
-// Without this file GitHub Pages runs Jekyll, which skips some files.
-writeFileSync(join(output, ".nojekyll"), "");
 console.log(`Ready to publish: ${output}`);
