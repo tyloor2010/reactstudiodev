@@ -32,7 +32,12 @@ export function SiteFooter() {
             Questions
           </Link>
           {repositoryUrl && (
-            <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            <a
+              href={repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
               GitHub
             </a>
           )}

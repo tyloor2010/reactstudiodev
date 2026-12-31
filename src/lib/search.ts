@@ -32,10 +32,7 @@ export interface SearchText {
 }
 
 function normalize(value: string): string {
-  return value
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
+  return value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
 function scoreWord(word: string, text: SearchText): number {

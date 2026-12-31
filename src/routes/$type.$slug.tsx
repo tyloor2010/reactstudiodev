@@ -175,7 +175,10 @@ function ResourcePage() {
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             {code && (
               <Button asChild>
-                <a href={publicFile(`downloads/snippets/${code.filename}`)} download={code.filename}>
+                <a
+                  href={publicFile(`downloads/snippets/${code.filename}`)}
+                  download={code.filename}
+                >
                   <Download aria-hidden="true" />
                   Download {code.filename}
                 </a>

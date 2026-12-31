@@ -201,7 +201,10 @@ export function ResourceBrowser({
           ))}
       </div>
 
-      <div ref={results} className="mt-10 flex min-h-9 scroll-mt-28 items-center justify-between gap-3">
+      <div
+        ref={results}
+        className="mt-10 flex min-h-9 scroll-mt-28 items-center justify-between gap-3"
+      >
         <p aria-live="polite" className="text-sm">
           {found.length === 1 ? "1 result" : `${found.length} results`}
           {filtered && (

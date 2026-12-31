@@ -38,12 +38,17 @@ export function ConceptCarousel() {
 
   const move = (direction: number) => {
     const card = track.current?.querySelector("li");
-    if (card) track.current?.scrollBy({ left: direction * (card.clientWidth + 20), behavior: "smooth" });
+    if (card)
+      track.current?.scrollBy({ left: direction * (card.clientWidth + 20), behavior: "smooth" });
   };
 
   return (
     <section className="py-24">
-      <SectionTitle eyebrow="Knowledge base" title="Ideas, explained" className="px-5 text-center" />
+      <SectionTitle
+        eyebrow="Knowledge base"
+        title="Ideas, explained"
+        className="px-5 text-center"
+      />
       <ul
         ref={track}
         className="no-scrollbar mt-14 flex snap-x scroll-px-5 gap-5 overflow-x-auto px-5 motion-reduce:scroll-auto"
@@ -67,7 +72,9 @@ export function ConceptCarousel() {
               <TypeIcon type="knowledge" className="size-[1.125rem]" />
               {concept.difficulty}
             </p>
-            <p className="mt-auto text-xl leading-snug text-pretty sm:text-2xl">{concept.summary}</p>
+            <p className="mt-auto text-xl leading-snug text-pretty sm:text-2xl">
+              {concept.summary}
+            </p>
             <h3 className="mt-9 text-sm font-medium">
               <Link
                 to="/$type/$slug"

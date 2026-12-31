@@ -17,15 +17,7 @@ const exampleResults = searchResources(
 const EXAMPLE_COMMAND = "npm install zod";
 const CHAIN: ResourceType[] = ["projects", "libraries", "knowledge", "snippets"];
 
-function Step({
-  title,
-  text,
-  children,
-}: {
-  title: string;
-  text: string;
-  children: ReactNode;
-}) {
+function Step({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
     <li className="flex w-[17.5rem] shrink-0 snap-center flex-col rounded-[1.875rem] bg-background p-5 text-center sm:w-auto">
       <div className="grid min-h-52 flex-1 place-items-center">{children}</div>
@@ -53,7 +45,11 @@ const PROMISES = [
 export function HowItWorks() {
   return (
     <section className="wash pt-16 pb-24">
-      <SectionTitle eyebrow="How it works" title="Search, read, and build" className="px-5 text-center" />
+      <SectionTitle
+        eyebrow="How it works"
+        title="Search, read, and build"
+        className="px-5 text-center"
+      />
       <ol className="no-scrollbar mx-auto mt-14 flex max-w-[90rem] snap-x gap-5 overflow-x-auto px-5 sm:grid sm:grid-cols-2 xl:grid-cols-4">
         <Step
           title="Search everything"

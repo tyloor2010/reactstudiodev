@@ -31,7 +31,9 @@ export function ResourceCard({
     >
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow min-w-0 truncate">
-          {showType ? TYPE_INFO[resource.type].singular : categoryName(resource.type, resource.category)}
+          {showType
+            ? TYPE_INFO[resource.type].singular
+            : categoryName(resource.type, resource.category)}
         </p>
         <TypeIcon type={resource.type} className="size-[1.125rem] shrink-0" />
       </div>
