@@ -1,5 +1,5 @@
 ---
-title: Zod
+title: Zod live test
 summary: Describe the shape of your data once, then check it while the app runs and get the TypeScript type for free.
 category: javascript-and-typescript
 publication: published
