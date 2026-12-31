@@ -65,7 +65,7 @@ related:
 
 ## How it works
 
-A handler matches a method and address and returns a response. In Node.js, `setupServer` intercepts requests in the process; in the browser, a service worker does it. `server.use` replaces a handler for one test, and `resetHandlers` removes that again. Make unhandled requests fail, so a missing handler is noticed.
+A handler matches a method and address and returns a response. In Node.js, `setupServer` intercepts requests in the process; in the browser, a service worker does it. `server.use` replaces a handler for one test, and `resetHandlers` removes that again. Version 3 names this setting `onUnhandledFrame`; earlier versions call it `onUnhandledRequest`. Make unhandled requests fail, so a missing handler is noticed.
 
 ## Example
 
@@ -80,7 +80,7 @@ const server = setupServer(
   ),
 );
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 

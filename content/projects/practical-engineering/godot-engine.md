@@ -44,9 +44,19 @@ related:
   - libraries/phaser
 ---
 
-## Getting started
+## Run it
 
-Download the editor from the [Godot website](https://godotengine.org/download). Create a project, add a scene and press play.
+1. Download the editor from the [Godot website](https://godotengine.org/download). It is one program and needs no installer.
+2. Open it, choose **Create**, and pick an empty folder.
+3. Add a scene, save it and press **F5** to play.
+
+The editor also runs projects from the terminal, which is useful for automated tests and exports:
+
+```bash
+godot --path my-game --headless --export-release "Linux" build/my-game.x86_64
+```
+
+The name in quotes must match an export preset you created in the editor.
 
 ## How projects are organized
 
