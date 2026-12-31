@@ -14,4 +14,5 @@ function testPlugin(): Plugin {
     configureServer(s) { s.middlewares.use("/data/x.json", (_q, r) => { r.setHeader("content-type", "application/json"); r.end('{"ok":1}'); }); },
   };
 }
-export default defineConfig({ plugins: [testPlugin()], tanstackStart: { server: { entry: "server" } } });
+const base = process.env["BASE_PATH"] ?? "/";
+export default defineConfig({ plugins: [testPlugin()], nitro: false, vite: { base }, tanstackStart: { server: { entry: "server" }, pages: [{ path: "/" }], prerender: { enabled: true, autoStaticPathsDiscovery: false, failOnError: true } } });
