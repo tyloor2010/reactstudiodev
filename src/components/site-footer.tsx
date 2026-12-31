@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/logo";
 import { CategoryLinks } from "@/components/site-header";
 import { library } from "@/content/library";
+import ownerPortrait from "@/assets/mohamed-nasser.webp";
 
 export function SiteFooter() {
   const { repositoryUrl, name } = library.site;
@@ -44,6 +45,25 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="mt-20 text-[0.8125rem]">{name} • Open source under the MIT license</p>
+      <a
+        href="https://moonasser.site"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-5 inline-flex items-center gap-3 rounded-full text-sm outline-offset-4 hover:underline"
+      >
+        <img
+          src={ownerPortrait}
+          alt=""
+          width={40}
+          height={40}
+          loading="lazy"
+          className="size-10 shrink-0 rounded-full object-cover"
+        />
+        <span>
+          <span className="block">Developed by Mohamed Nasser</span>
+          <span className="block text-xs text-muted-foreground">moonasser.site</span>
+        </span>
+      </a>
     </footer>
   );
 }
