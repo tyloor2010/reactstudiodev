@@ -114,8 +114,10 @@ function knownLicense(...candidates: (string | null | undefined)[]): string | nu
   return null;
 }
 
-async function build({ id, fields, body }: ReturnType<typeof parseBatch>[number]) {
-  const warn = (text: string) => warnings.push(`${id}: ${text}`);
+async function build({ id, fields, body }: ReturnType<typeof parseBatch>[number]): Promise<void> {
+  const warn = (text: string): void => {
+    warnings.push(`${id}: ${text}`);
+  };
   const [type = "", slug = ""] = id.split("/");
   const [category = "", subcategory = ""] = (fields["in"] ?? "").split("/");
   const manager = (Object.keys(MANAGERS) as (keyof typeof MANAGERS)[]).find((key) => fields[key]);

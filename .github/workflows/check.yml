@@ -1,0 +1,28 @@
+name: Check content
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Every Monday, to find new versions, moved projects and broken links.
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Check the content and the code
+        run: bun run test
+      - name: Count finished entries
+        run: bun run content:report
+      - name: Compare with npm, PyPI and GitHub
+        if: github.event_name != 'pull_request'
+        run: bun run content:verify

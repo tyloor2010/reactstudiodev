@@ -12,7 +12,7 @@ version: 3.7.3
 released: 2026-12-01
 verified: 2026-12-31
 repositoryUrl: https://github.com/dcastil/tailwind-merge
-documentationUrl: https://github.com/dcastil/tailwind-merge/tree/main/docs
+documentationUrl: https://github.com/dcastil/tailwind-merge#readme
 purpose: Tailwind Merge understands which utilities set the same CSS property. It removes the earlier one, so classes passed to a component reliably override its defaults.
 solves:
   - A className override that has no effect

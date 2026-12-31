@@ -3,7 +3,7 @@
  * and type-checks the examples against them, so a function that doesn't exist is caught.
  * TypeScript examples go through tsc and Python examples through Pyright.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { tmpdir } from "node:os";
@@ -49,7 +49,11 @@ for (const { record, body } of library.entries.values()) {
   }
 }
 
-const options = { cwd: work, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" } as const;
+const options: ExecFileSyncOptionsWithStringEncoding = {
+  cwd: work,
+  stdio: ["ignore", "pipe", "pipe"],
+  encoding: "utf8",
+};
 function report(command: string, args: string[]) {
   try {
     execFileSync(command, args, { ...options, maxBuffer: 64 * 1024 * 1024 });
@@ -63,7 +67,8 @@ function report(command: string, args: string[]) {
 if (counts.js > 0) {
   const file = join(work, "package.json");
   if (!existsSync(file)) writeFileSync(file, '{ "name": "examples", "private": true }');
-  const add = (list: string[]) => execFileSync("bun", ["add", "--ignore-scripts", ...list], options);
+  const add = (list: string[]) =>
+    execFileSync("bun", ["add", "--ignore-scripts", ...list], options);
   add([
     ...["typescript@5", "@types/node", "@types/react", "@types/react-dom", "react", "react-dom"],
     ...modules,
@@ -72,6 +77,7 @@ if (counts.js > 0) {
     const data = JSON.parse(
       readFileSync(join(work, "node_modules", name, "package.json"), "utf8"),
     ) as { types?: string; typings?: string; exports?: unknown };
+    if (existsSync(join(work, "node_modules", name, "index.d.ts"))) return false;
     return !data.types && !data.typings && !JSON.stringify(data.exports ?? "").includes("types");
   });
   for (const name of untyped) {
