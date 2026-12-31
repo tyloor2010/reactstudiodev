@@ -1,0 +1,50 @@
+[
+  {
+    "id": "typescript",
+    "name": "TypeScript"
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript"
+  },
+  {
+    "id": "python",
+    "name": "Python"
+  },
+  {
+    "id": "go",
+    "name": "Go"
+  },
+  {
+    "id": "c",
+    "name": "C"
+  },
+  {
+    "id": "cpp",
+    "name": "C++"
+  },
+  {
+    "id": "java",
+    "name": "Java"
+  },
+  {
+    "id": "clojure",
+    "name": "Clojure"
+  },
+  {
+    "id": "sql",
+    "name": "SQL"
+  },
+  {
+    "id": "css",
+    "name": "CSS"
+  },
+  {
+    "id": "bash",
+    "name": "Bash"
+  },
+  {
+    "id": "yaml",
+    "name": "YAML"
+  }
+]

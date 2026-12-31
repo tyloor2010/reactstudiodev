@@ -1,0 +1,236 @@
+{
+  "projects": [
+    {
+      "id": "developer-platforms",
+      "name": "Developer Platforms"
+    },
+    {
+      "id": "design-and-collaboration",
+      "name": "Design and Collaboration"
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation"
+    },
+    {
+      "id": "artificial-intelligence",
+      "name": "Artificial Intelligence"
+    },
+    {
+      "id": "game-engines",
+      "name": "Game Engines"
+    },
+    {
+      "id": "databases",
+      "name": "Databases"
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure"
+    },
+    {
+      "id": "applications",
+      "name": "Applications"
+    }
+  ],
+  "libraries": [
+    {
+      "id": "javascript-and-typescript",
+      "name": "JavaScript and TypeScript"
+    },
+    {
+      "id": "react",
+      "name": "React"
+    },
+    {
+      "id": "python",
+      "name": "Python"
+    },
+    {
+      "id": "node-js",
+      "name": "Node.js"
+    },
+    {
+      "id": "css-and-ui",
+      "name": "CSS and UI"
+    },
+    {
+      "id": "backend",
+      "name": "Backend"
+    },
+    {
+      "id": "databases",
+      "name": "Databases"
+    },
+    {
+      "id": "ai-and-machine-learning",
+      "name": "AI and Machine Learning"
+    },
+    {
+      "id": "security",
+      "name": "Security"
+    },
+    {
+      "id": "automation",
+      "name": "Automation"
+    },
+    {
+      "id": "mobile-development",
+      "name": "Mobile Development"
+    },
+    {
+      "id": "game-development",
+      "name": "Game Development"
+    }
+  ],
+  "tools": [
+    {
+      "id": "code-editors-and-ides",
+      "name": "Code Editors and IDEs"
+    },
+    {
+      "id": "development-environments",
+      "name": "Development Environments"
+    },
+    {
+      "id": "api-testing",
+      "name": "API Testing"
+    },
+    {
+      "id": "database-management",
+      "name": "Database Management"
+    },
+    {
+      "id": "version-control",
+      "name": "Version Control"
+    },
+    {
+      "id": "deployment-and-hosting",
+      "name": "Deployment and Hosting"
+    },
+    {
+      "id": "monitoring-and-debugging",
+      "name": "Monitoring and Debugging"
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation"
+    },
+    {
+      "id": "testing-frameworks",
+      "name": "Testing Frameworks"
+    },
+    {
+      "id": "ai-development",
+      "name": "AI Development"
+    },
+    {
+      "id": "security-testing",
+      "name": "Security Testing"
+    },
+    {
+      "id": "productivity",
+      "name": "Productivity"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "programming-fundamentals",
+      "name": "Programming Fundamentals"
+    },
+    {
+      "id": "software-engineering",
+      "name": "Software Engineering"
+    },
+    {
+      "id": "web-development",
+      "name": "Web Development"
+    },
+    {
+      "id": "frontend-development",
+      "name": "Frontend Development"
+    },
+    {
+      "id": "backend-development",
+      "name": "Backend Development"
+    },
+    {
+      "id": "database-engineering",
+      "name": "Database Engineering"
+    },
+    {
+      "id": "cloud-computing",
+      "name": "Cloud Computing"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity"
+    },
+    {
+      "id": "artificial-intelligence",
+      "name": "Artificial Intelligence"
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine Learning"
+    },
+    {
+      "id": "data-structures-and-algorithms",
+      "name": "Data Structures and Algorithms"
+    },
+    {
+      "id": "networking",
+      "name": "Networking"
+    },
+    {
+      "id": "operating-systems",
+      "name": "Operating Systems"
+    },
+    {
+      "id": "software-architecture",
+      "name": "Software Architecture"
+    },
+    {
+      "id": "apis-and-integrations",
+      "name": "APIs and Integrations"
+    }
+  ],
+  "snippets": [
+    {
+      "id": "react-hooks",
+      "name": "React Hooks"
+    },
+    {
+      "id": "networking",
+      "name": "Networking"
+    },
+    {
+      "id": "data-structures",
+      "name": "Data Structures"
+    },
+    {
+      "id": "algorithms",
+      "name": "Algorithms"
+    },
+    {
+      "id": "databases",
+      "name": "Databases"
+    },
+    {
+      "id": "styling",
+      "name": "Styling"
+    },
+    {
+      "id": "shell-scripts",
+      "name": "Shell Scripts"
+    },
+    {
+      "id": "automation",
+      "name": "Automation"
+    }
+  ]
+}
