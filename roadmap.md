@@ -10,3 +10,4 @@
 - [ ] Content data published as static JSON so a future Android app can read it
 - [ ] Owner guide: how to add, edit and remove resources on GitHub
 - [ ] Check on desktop and phone
+- [ ] MIT license: LICENSE file, license on every ReactStudio snippet

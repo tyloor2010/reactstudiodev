@@ -1,0 +1,42 @@
+[
+  {
+    "id": "react",
+    "name": "React"
+  },
+  {
+    "id": "react-native",
+    "name": "React Native"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js"
+  },
+  {
+    "id": "docker",
+    "name": "Docker"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL"
+  },
+  {
+    "id": "git",
+    "name": "Git"
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions"
+  },
+  {
+    "id": "vite",
+    "name": "Vite"
+  },
+  {
+    "id": "webgl",
+    "name": "WebGL"
+  },
+  {
+    "id": "markdown",
+    "name": "Markdown"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "MIT",
+    "name": "MIT"
+  },
+  {
+    "id": "Apache-2.0",
+    "name": "Apache 2.0"
+  },
+  {
+    "id": "GPL-2.0",
+    "name": "GPL 2.0"
+  },
+  {
+    "id": "GPL-3.0",
+    "name": "GPL 3.0"
+  },
+  {
+    "id": "AGPL-3.0",
+    "name": "AGPL 3.0"
+  },
+  {
+    "id": "MPL-2.0",
+    "name": "MPL 2.0"
+  },
+  {
+    "id": "BSD-3-Clause",
+    "name": "BSD 3-Clause"
+  },
+  {
+    "id": "PostgreSQL",
+    "name": "PostgreSQL License"
+  }
+]
