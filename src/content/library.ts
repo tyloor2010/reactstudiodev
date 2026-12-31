@@ -1,6 +1,8 @@
 import index from "virtual:library-index";
 
-import { RESOURCE_TYPES, type ResourceType } from "./types";
+import type { SearchText } from "@/lib/search";
+
+import { RESOURCE_TYPES, type ResourceSummary, type ResourceType } from "./types";
 
 export const library = index;
 
@@ -64,4 +66,21 @@ export function usedCategories(type: ResourceType) {
 /** Prefixes a file in public/ with the address the site is served from. */
 export function publicFile(path: string): string {
   return `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
+}
+
+/** The words search looks through, with IDs turned into the names visitors see. */
+export function searchText(resource: ResourceSummary): SearchText {
+  return {
+    title: resource.title,
+    summary: resource.summary,
+    labels: [
+      TYPE_INFO[resource.type].singular,
+      TYPE_INFO[resource.type].plural,
+      categoryName(resource.type, resource.category),
+      ...resource.languages.map((id) => termName("languages", id)),
+      ...resource.technologies.map((id) => termName("technologies", id)),
+      ...resource.tags.flatMap((tag) => [tag, tag.replace(/-/g, " ")]),
+      resource.license ?? "",
+    ].join(" "),
+  };
 }

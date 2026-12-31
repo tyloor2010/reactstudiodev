@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R404RouteImport } from './routes/404'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as TypeIndexRouteImport } from './routes/$type.index'
+import { Route as TypeSlugRouteImport } from './routes/$type.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypeIndexRoute = TypeIndexRouteImport.update({
+  id: '/$type/',
+  path: '/$type/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypeSlugRoute = TypeSlugRouteImport.update({
+  id: '/$type/$slug',
+  path: '/$type/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/404': typeof R404Route
+  '/search': typeof SearchRoute
+  '/$type/$slug': typeof TypeSlugRoute
+  '/$type/': typeof TypeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/404': typeof R404Route
+  '/search': typeof SearchRoute
+  '/$type/$slug': typeof TypeSlugRoute
+  '/$type': typeof TypeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/404': typeof R404Route
+  '/search': typeof SearchRoute
+  '/$type/$slug': typeof TypeSlugRoute
+  '/$type/': typeof TypeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/404' | '/search' | '/$type/$slug' | '/$type/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/404' | '/search' | '/$type/$slug' | '/$type'
+  id: '__root__' | '/' | '/404' | '/search' | '/$type/$slug' | '/$type/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R404Route: typeof R404Route
+  SearchRoute: typeof SearchRoute
+  TypeSlugRoute: typeof TypeSlugRoute
+  TypeIndexRoute: typeof TypeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$type/': {
+      id: '/$type/'
+      path: '/$type'
+      fullPath: '/$type/'
+      preLoaderRoute: typeof TypeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$type/$slug': {
+      id: '/$type/$slug'
+      path: '/$type/$slug'
+      fullPath: '/$type/$slug'
+      preLoaderRoute: typeof TypeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R404Route: R404Route,
+  SearchRoute: SearchRoute,
+  TypeSlugRoute: TypeSlugRoute,
+  TypeIndexRoute: TypeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
