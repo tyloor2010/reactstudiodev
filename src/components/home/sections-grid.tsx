@@ -31,7 +31,7 @@ function Tile({
       {children}
       <h3 className="display text-[2rem]">
         <Link
-          to="/$type"
+          to="/$type/"
           params={{ type }}
           className="outline-none after:absolute after:inset-0 after:rounded-[1.875rem] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
         >

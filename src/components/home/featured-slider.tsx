@@ -67,7 +67,7 @@ function Slide({ project, scene }: { project: FeaturedProject; scene: (typeof SC
         <p className="eyebrow pt-4">{project.title}</p>
         <h3 className="display mt-3 text-[2.5rem] sm:text-5xl">
           <Link
-            to="/$type/$slug"
+            to="/$type/$slug/"
             params={{ type: project.type, slug: project.slug }}
             className="hover:underline hover:decoration-1 hover:underline-offset-8"
           >
@@ -84,7 +84,7 @@ function Slide({ project, scene }: { project: FeaturedProject; scene: (typeof SC
             ))}
           </dl>
           <Button asChild variant="outline" className="mt-7 self-start">
-            <Link to="/$type/$slug" params={{ type: project.type, slug: project.slug }}>
+            <Link to="/$type/$slug/" params={{ type: project.type, slug: project.slug }}>
               Read the guide
             </Link>
           </Button>

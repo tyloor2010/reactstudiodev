@@ -54,7 +54,7 @@ export function TopicMarquee() {
               {topics.map((topic) => (
                 <li key={topic.id}>
                   <Link
-                    to="/search"
+                    to="/search/"
                     search={topic.search}
                     className="block px-7 text-xl font-semibold tracking-tight whitespace-nowrap text-muted-foreground/70 transition-colors hover:text-foreground"
                   >

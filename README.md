@@ -42,12 +42,12 @@ bun run test         # check the content and the search rules
 bun run build:pages  # build the published files into dist/client
 ```
 
-| Folder | What it holds |
-| --- | --- |
-| `content` | The library itself |
-| `tools/content` | Reads, checks and converts the content when the site is built |
-| `src/routes` | The pages |
-| `src/components` | The parts pages are made of |
-| `src/lib` | Search and filters |
+| Folder           | What it holds                                                 |
+| ---------------- | ------------------------------------------------------------- |
+| `content`        | The library itself                                            |
+| `tools/content`  | Reads, checks and converts the content when the site is built |
+| `src/routes`     | The pages                                                     |
+| `src/components` | The parts pages are made of                                   |
+| `src/lib`        | Search and filters                                            |
 
 Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS.

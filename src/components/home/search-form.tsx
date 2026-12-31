@@ -23,7 +23,7 @@ export function HeroSearch() {
       role="search"
       onSubmit={(event) => {
         event.preventDefault();
-        void navigate({ to: "/search", search: { q: text.trim() } });
+        void navigate({ to: "/search/", search: { q: text.trim() } });
       }}
       className="flex h-13 w-full max-w-[25rem] items-center rounded-full bg-background pr-1.5 pl-5 shadow-float focus-within:ring-2 focus-within:ring-ring"
     >
@@ -57,7 +57,7 @@ export function ClosingSearch() {
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     void navigate({
-      to: "/search",
+      to: "/search/",
       search: { q: text.trim(), type: type === EVERYTHING ? "" : type },
     });
   };

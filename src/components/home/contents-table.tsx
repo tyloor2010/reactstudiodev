@@ -65,7 +65,7 @@ export function ContentsTable() {
               <tr key={row.type} className="border-b">
                 <th scope="row" className="py-6 pr-6 font-normal">
                   <Link
-                    to="/$type"
+                    to="/$type/"
                     params={{ type: row.type }}
                     className="text-lg font-medium tracking-tight underline-offset-4 hover:underline"
                   >

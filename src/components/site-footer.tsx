@@ -19,13 +19,13 @@ export function SiteFooter() {
         <CategoryLinks type="tools" limit={8} />
         <CategoryLinks type="knowledge" limit={8} />
         <div className="flex flex-col items-start gap-1.5 text-sm">
-          <Link to="/$type" params={{ type: "projects" }} className="hover:underline">
+          <Link to="/$type/" params={{ type: "projects" }} className="hover:underline">
             Projects
           </Link>
-          <Link to="/$type" params={{ type: "snippets" }} className="hover:underline">
+          <Link to="/$type/" params={{ type: "snippets" }} className="hover:underline">
             Snippets
           </Link>
-          <Link to="/search" className="hover:underline">
+          <Link to="/search/" className="hover:underline">
             Search
           </Link>
           <Link to="/" hash="questions" className="hover:underline">

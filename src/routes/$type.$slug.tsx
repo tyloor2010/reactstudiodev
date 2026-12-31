@@ -65,7 +65,7 @@ function facts(resource: ResourceDetail): { label: string; value: ReactNode }[] 
     ids.map((id, index) => (
       <span key={id}>
         {index > 0 && ", "}
-        <Link to="/search" search={{ [kind]: id }} className="hover:underline">
+        <Link to="/search/" search={{ [kind]: id }} className="hover:underline">
           {termName(kind === "language" ? "languages" : "technologies", id)}
         </Link>
       </span>
@@ -77,7 +77,7 @@ function facts(resource: ResourceDetail): { label: string; value: ReactNode }[] 
       show: true,
       value: (
         <Link
-          to="/$type"
+          to="/$type/"
           params={{ type: resource.type }}
           search={{ category: resource.category }}
           className="hover:underline"
@@ -163,7 +163,7 @@ function ResourcePage() {
         description={resource.summary}
         above={
           <Link
-            to="/$type"
+            to="/$type/"
             params={{ type: resource.type }}
             className="eyebrow mb-6 underline-offset-4 hover:underline"
           >
@@ -334,7 +334,7 @@ function ResourcePage() {
               {resource.tags.map((tag) => (
                 <li key={tag}>
                   <Link
-                    to="/search"
+                    to="/search/"
                     search={{ tag }}
                     className="block rounded-full border px-3.5 py-1.5 transition-colors hover:bg-muted"
                   >

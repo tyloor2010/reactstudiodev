@@ -58,7 +58,7 @@ export function Questions() {
             {library.resources.length} resources
           </p>
           <Button asChild className="mt-7">
-            <Link to="/search">Browse them all</Link>
+            <Link to="/search/">Browse them all</Link>
           </Button>
         </div>
       </div>

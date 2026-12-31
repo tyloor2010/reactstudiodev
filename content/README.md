@@ -4,11 +4,11 @@ Everything on the website comes from this folder. Change a file here on GitHub, 
 
 ## Where things are
 
-| Folder | What it holds |
-| --- | --- |
-| `projects`, `libraries`, `tools`, `knowledge`, `snippets` | One file for each page in that section |
-| `taxonomy` | The lists of categories, languages, technologies and licenses |
-| `site.json` | The site's name and description |
+| Folder                                                    | What it holds                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------------- |
+| `projects`, `libraries`, `tools`, `knowledge`, `snippets` | One file for each page in that section                        |
+| `taxonomy`                                                | The lists of categories, languages, technologies and licenses |
+| `site.json`                                               | The site's name and description                               |
 
 Two more folders are outside this one: `public/downloads` for files people can download, and `public/media` for screenshots.
 
@@ -32,35 +32,35 @@ The part between the two `---` lines holds the facts. The text below it is the p
 
 Every page needs these:
 
-| Field | Meaning |
-| --- | --- |
-| `title` | The name. Two pages in one section cannot share it. |
-| `summary` | One sentence, up to 240 characters |
-| `category` | The `id` of a category in `taxonomy/categories.json` |
-| `publication` | `published`, `draft` or `archived` |
-| `created`, `updated` | Dates written as `2026-12-31` |
+| Field                | Meaning                                              |
+| -------------------- | ---------------------------------------------------- |
+| `title`              | The name. Two pages in one section cannot share it.  |
+| `summary`            | One sentence, up to 240 characters                   |
+| `category`           | The `id` of a category in `taxonomy/categories.json` |
+| `publication`        | `published`, `draft` or `archived`                   |
+| `created`, `updated` | Dates written as `2026-12-31`                        |
 
 Every page can also have these:
 
-| Field | Example |
-| --- | --- |
-| `languages`, `technologies` | `[typescript, python]`, using the `id` from the lists in `taxonomy` |
-| `tags` | `[http, testing]` |
-| `related` | `[libraries/zod, knowledge/rest-api]`. The link shows on both pages. |
-| `references` | A list of `label` and `url` |
-| `downloads` | A list of `label` and `file`, such as `downloads/starter.zip` |
-| `media` | A list of `src`, such as `media/editor.png`, and `alt`, which describes the picture |
-| `featured` | `true` shows a project in the slideshow on the home page |
+| Field                       | Example                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| `languages`, `technologies` | `[typescript, python]`, using the `id` from the lists in `taxonomy`                 |
+| `tags`                      | `[http, testing]`                                                                   |
+| `related`                   | `[libraries/zod, knowledge/rest-api]`. The link shows on both pages.                |
+| `references`                | A list of `label` and `url`                                                         |
+| `downloads`                 | A list of `label` and `file`, such as `downloads/starter.zip`                       |
+| `media`                     | A list of `src`, such as `media/editor.png`, and `alt`, which describes the picture |
+| `featured`                  | `true` shows a project in the slideshow on the home page                            |
 
 Each section has its own fields as well:
 
-| Section | Required | Optional |
-| --- | --- | --- |
-| Projects | `status` (`active`, `maintenance` or `archived`), `license`, `repositoryUrl` | `websiteUrl`, `documentationUrl`, `version`, `installation`, `dependencies`, `platforms` |
-| Libraries | `license`, `repositoryUrl`, `documentationUrl`, `packages`, `installation` | `websiteUrl`, `version`, `supportedVersions`, `dependencies`, `platforms` |
-| Tools | `websiteUrl`, `platforms`, `features`, `pricing` (`free`, `freemium` or `paid`) | `documentationUrl`, `repositoryUrl`, `license`, `version`, `installation`, `pricingNote` |
-| Knowledge | `difficulty` (`beginner`, `intermediate` or `advanced`) | |
-| Snippets | `difficulty`, `filename` | `license`, `sourceUrl`, `dependencies` |
+| Section   | Required                                                                        | Optional                                                                                 |
+| --------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Projects  | `status` (`active`, `maintenance` or `archived`), `license`, `repositoryUrl`    | `websiteUrl`, `documentationUrl`, `version`, `installation`, `dependencies`, `platforms` |
+| Libraries | `license`, `repositoryUrl`, `documentationUrl`, `packages`, `installation`      | `websiteUrl`, `version`, `supportedVersions`, `dependencies`, `platforms`                |
+| Tools     | `websiteUrl`, `platforms`, `features`, `pricing` (`free`, `freemium` or `paid`) | `documentationUrl`, `repositoryUrl`, `license`, `version`, `installation`, `pricingNote` |
+| Knowledge | `difficulty` (`beginner`, `intermediate` or `advanced`)                         |                                                                                          |
+| Snippets  | `difficulty`, `filename`                                                        | `license`, `sourceUrl`, `dependencies`                                                   |
 
 For a snippet, the first code block is the code people copy and download. `filename` is the name of the downloaded file.
 

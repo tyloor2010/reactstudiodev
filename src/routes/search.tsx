@@ -40,7 +40,7 @@ function SearchPage() {
         params={params}
         onChange={(patch) =>
           void navigate({
-            to: ".",
+            to: "./",
             search: (previous) => ({ ...previous, ...patch }),
             replace: true,
             resetScroll: false,

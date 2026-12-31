@@ -24,7 +24,7 @@ export function CategoryLinks({
     <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 text-sm">
       <TypeIcon type={type} className="mt-0.5 size-4" />
       <div className="flex flex-col items-start gap-1.5">
-        <Link to="/$type" params={{ type }} onClick={onNavigate} className="hover:underline">
+        <Link to="/$type/" params={{ type }} onClick={onNavigate} className="hover:underline">
           {TYPE_INFO[type].plural}
         </Link>
         {usedCategories(type)
@@ -32,7 +32,7 @@ export function CategoryLinks({
           .map((category) => (
             <Link
               key={category.id}
-              to="/$type"
+              to="/$type/"
               params={{ type }}
               search={{ category: category.id }}
               onClick={onNavigate}
@@ -105,7 +105,7 @@ export function SiteHeader() {
           {RESOURCE_TYPES.map((type) => (
             <Link
               key={type}
-              to="/$type"
+              to="/$type/"
               params={{ type }}
               onClick={close}
               className="underline-offset-4 hover:underline"
@@ -115,7 +115,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Button asChild>
-            <Link to="/search" onClick={close}>
+            <Link to="/search/" onClick={close}>
               Search
             </Link>
           </Button>
@@ -172,11 +172,11 @@ export function SiteHeader() {
           className="flex max-h-[calc(100dvh-6rem)] flex-col items-start gap-2 overflow-y-auto px-5 pt-5 pb-7 text-2xl tracking-tight md:hidden"
         >
           {RESOURCE_TYPES.map((type) => (
-            <Link key={type} to="/$type" params={{ type }} onClick={close}>
+            <Link key={type} to="/$type/" params={{ type }} onClick={close}>
               {TYPE_INFO[type].plural}
             </Link>
           ))}
-          <Link to="/search" onClick={close}>
+          <Link to="/search/" onClick={close}>
             Search
           </Link>
         </nav>

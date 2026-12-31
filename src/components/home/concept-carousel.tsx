@@ -61,7 +61,7 @@ export function ConceptCarousel() {
             From programming fundamentals to software architecture
           </p>
           <Button asChild className="mt-14">
-            <Link to="/$type" params={{ type: "knowledge" }}>
+            <Link to="/$type/" params={{ type: "knowledge" }}>
               See them all
             </Link>
           </Button>
@@ -77,7 +77,7 @@ export function ConceptCarousel() {
             </p>
             <h3 className="mt-9 text-sm font-medium">
               <Link
-                to="/$type/$slug"
+                to="/$type/$slug/"
                 params={{ type: concept.type, slug: concept.slug }}
                 className="outline-none after:absolute after:inset-0 after:rounded-[1.875rem] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
               >
