@@ -63,7 +63,8 @@ function report(command: string, args: string[]) {
 if (counts.js > 0) {
   const file = join(work, "package.json");
   if (!existsSync(file)) writeFileSync(file, '{ "name": "examples", "private": true }');
-  const add = (list: string[]) => execFileSync("bun", ["add", "--ignore-scripts", ...list], options);
+  const add = (list: string[]) =>
+    execFileSync("bun", ["add", "--ignore-scripts", ...list], options);
   add([
     ...["typescript@5", "@types/node", "@types/react", "@types/react-dom", "react", "react-dom"],
     ...modules,
@@ -72,6 +73,7 @@ if (counts.js > 0) {
     const data = JSON.parse(
       readFileSync(join(work, "node_modules", name, "package.json"), "utf8"),
     ) as { types?: string; typings?: string; exports?: unknown };
+    if (existsSync(join(work, "node_modules", name, "index.d.ts"))) return false;
     return !data.types && !data.typings && !JSON.stringify(data.exports ?? "").includes("types");
   });
   for (const name of untyped) {

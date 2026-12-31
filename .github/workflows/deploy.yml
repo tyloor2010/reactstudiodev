@@ -33,6 +33,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Check the content and the code
         run: bun run test
+      - name: Count finished entries
+        run: bun run content:report
       - name: Build the website
         run: bun run build:pages
         env:

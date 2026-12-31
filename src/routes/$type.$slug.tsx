@@ -3,6 +3,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CopyButton } from "@/components/copy-button";
+import { InstallCommands } from "@/components/install-commands";
 import { NotFound } from "@/components/not-found";
 import { PageTitle } from "@/components/page-title";
 import { Prose } from "@/components/prose";
@@ -271,21 +272,11 @@ function ResourcePage() {
         )}
 
         <div className="rounded-[1.875rem] bg-muted p-6 sm:p-8">
-          {resource.installation.length > 0 && (
-            <div className="mb-8 space-y-4">
-              {resource.installation.map((step) => (
-                <div key={step.command}>
-                  <p className="mb-2 text-sm font-medium">{step.label}</p>
-                  <div className="flex items-center gap-3 rounded-2xl bg-background py-2 pr-2 pl-5">
-                    <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[0.8125rem] whitespace-nowrap">
-                      {step.command}
-                    </code>
-                    <CopyButton text={step.command} label={`the ${step.label} command`} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <InstallCommands
+            key={resource.id}
+            steps={resource.installation}
+            alternatives={resource.type === "libraries"}
+          />
           <dl className="grid gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
             {facts(resource).map((fact) => (
               <div key={fact.label} className="min-w-0">
