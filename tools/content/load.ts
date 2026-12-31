@@ -90,17 +90,11 @@ function toSummary(record: ResourceRecord): ResourceSummary {
 export function loadLibrary(root: string): Library {
   const problems: string[] = [];
   const site = readJson(root, "content/site.json", siteSchema, problems);
-  const taxonomy = <K extends keyof typeof taxonomySchemas>(name: K) =>
-    readJson(
-      root,
-      `content/taxonomy/${name}.json`,
-      taxonomySchemas[name] as z.ZodType<z.infer<(typeof taxonomySchemas)[K]>>,
-      problems,
-    );
-  const categories = taxonomy("categories");
-  const languages = taxonomy("languages");
-  const technologies = taxonomy("technologies");
-  const licenses = taxonomy("licenses");
+  const file = (name: keyof typeof taxonomySchemas) => `content/taxonomy/${name}.json`;
+  const categories = readJson(root, file("categories"), taxonomySchemas.categories, problems);
+  const languages = readJson(root, file("languages"), taxonomySchemas.languages, problems);
+  const technologies = readJson(root, file("technologies"), taxonomySchemas.technologies, problems);
+  const licenses = readJson(root, file("licenses"), taxonomySchemas.licenses, problems);
   if (!site || !categories || !languages || !technologies || !licenses) {
     throw new ContentError(problems);
   }
