@@ -41,3 +41,4 @@ use the editor.
 - Page files are built without a query string, so read search params only after `useHydrated()`; otherwise a shared search link mismatches on load.
 - `/data/v1/*.json` is read by other apps, such as the planned Android app. Add fields freely, and publish a new version folder for a breaking change.
 - Images the site needs live in `src/assets` as repository files, not on an asset CDN, to keep the project portable.
+- After editing `content/`, restart the Lovable dev server before checking the preview: it keeps serving the old text until then. Builds always read the current files.
