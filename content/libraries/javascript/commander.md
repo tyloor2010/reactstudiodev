@@ -48,6 +48,10 @@ related:
   - snippets/safe-bash-script
 ---
 
+## How it works
+
+A program has options, arguments and subcommands, each with its own action. Options declared with angle brackets need a value, and square brackets make it optional. Commander exits with an error message when someone enters an unknown option or leaves out a required value.
+
 ## Usage
 
 ```javascript

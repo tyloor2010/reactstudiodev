@@ -70,6 +70,10 @@ related:
   - libraries/helmet
 ---
 
+## How it works
+
+Routes can carry a JSON Schema for the body, query and response. Fastify compiles the schemas once at start-up, refuses bad input before your code runs, and leaves undeclared fields out of responses. Everything else is a plugin with its own scope, so a hook or setting in one plugin doesn't affect its neighbours.
+
 ## Usage
 
 ```javascript

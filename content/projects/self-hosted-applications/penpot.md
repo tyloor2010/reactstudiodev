@@ -47,9 +47,16 @@ related:
   - knowledge/container
 ---
 
-## Getting started
+## Run it
 
-Open [design.penpot.app](https://design.penpot.app) to use the hosted version, or follow the [self-hosting guide](https://penpot.app/self-host) to run it on your own server.
+You can use the hosted version at [design.penpot.app](https://design.penpot.app). To run it yourself, start the official Compose file:
+
+```bash
+curl -o docker-compose.yaml https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml
+docker compose -p penpot -f docker-compose.yaml up -d
+```
+
+Open `http://localhost:9001` and create an account. Before real use, follow the [self-hosting guide](https://help.penpot.app/technical-guide/getting-started/docker/) to set your own address, secret key and email server.
 
 ## What it offers
 
