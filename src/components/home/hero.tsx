@@ -21,7 +21,7 @@ export function Hero() {
       <HillCanvas />
       <div className="relative mx-auto flex max-w-[52rem] flex-col items-center px-5 pt-36 text-center">
         <p className="flex items-center gap-2 rounded-full bg-background px-3 py-1.5 text-xs font-medium">
-          <LogoMark className="size-3" />
+          <LogoMark className="size-5 shrink-0" />
           Free and open source
         </p>
         <h1 className="display mt-7 text-[2.75rem] sm:text-[4.5rem]">
