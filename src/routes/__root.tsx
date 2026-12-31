@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: publicFile("favicon.svg"), type: "image/svg+xml" },
+      { rel: "icon", href: publicFile("favicon.png"), type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
