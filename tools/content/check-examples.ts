@@ -3,7 +3,7 @@
  * and type-checks the examples against them, so a function that doesn't exist is caught.
  * TypeScript examples go through tsc and Python examples through Pyright.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { tmpdir } from "node:os";
@@ -49,7 +49,11 @@ for (const { record, body } of library.entries.values()) {
   }
 }
 
-const options = { cwd: work, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" } as const;
+const options: ExecFileSyncOptionsWithStringEncoding = {
+  cwd: work,
+  stdio: ["ignore", "pipe", "pipe"],
+  encoding: "utf8",
+};
 function report(command: string, args: string[]) {
   try {
     execFileSync(command, args, { ...options, maxBuffer: 64 * 1024 * 1024 });
