@@ -1,21 +1,49 @@
 ---
 title: Godot Engine
 summary: A 2D and 3D game engine with one editor for scenes, scripting, animation and export to desktop, mobile and web.
-category: game-engines
+category: practical-engineering
+subcategory: game-engines
 publication: published
 created: 2026-12-31
 updated: 2026-12-31
 status: active
 license: MIT
-version: "4.8"
+version: 4.8-stable
+released: 2026-12-10
+verified: 2026-12-31
 repositoryUrl: https://github.com/godotengine/godot
 websiteUrl: https://godotengine.org
 documentationUrl: https://docs.godotengine.org
-languages: [cpp]
-tags: [game-development, 3d, editor]
-platforms: [Windows, macOS, Linux, Android, Web]
-related: [libraries/phaser]
+purpose: Godot is a complete tool for making games. The editor covers scenes, scripts, animation, sound and testing, and exports the finished game to several platforms.
+useCases:
+  - 2D and 3D games
+  - Interactive exhibits and simulations
+  - Learning how games are made
+features:
+  - Separate 2D and 3D engines
+  - GDScript and C# scripting
+  - Visual animation editor
+  - Export to desktop, mobile and web
+architecture: The engine is written in C++. A game is a tree of scenes made of nodes, and scripts attach behaviour to nodes. Servers for rendering, physics and audio do the heavy work underneath.
+requirements:
+  - A graphics card with Vulkan, Direct3D 12, Metal or OpenGL 3.3 support
+  - The .NET SDK if you write scripts in C#
+languages:
+  - cpp
+tags:
+  - game-development
+  - 3d
+  - editor
+platforms:
+  - Windows
+  - macOS
+  - Linux
+  - Android
+  - Web
+related:
+  - libraries/phaser
 ---
+
 ## Getting started
 
 Download the editor from the [Godot website](https://godotengine.org/download). Create a project, add a scene and press play.

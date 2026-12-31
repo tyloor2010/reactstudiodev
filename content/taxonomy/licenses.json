@@ -70,5 +70,13 @@
   {
     "id": "MIT OR Apache-2.0",
     "name": "MIT or Apache 2.0"
+  },
+  {
+    "id": "MIT-0",
+    "name": "MIT No Attribution"
+  },
+  {
+    "id": "BlueOak-1.0.0",
+    "name": "Blue Oak 1.0.0"
   }
 ]

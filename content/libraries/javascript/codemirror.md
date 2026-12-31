@@ -6,12 +6,12 @@ subcategory: rich-text-editors
 publication: published
 created: 2026-12-31
 updated: 2026-12-31
-status: archived
+status: active
 license: MIT
 version: 6.0.2
 released: 2025-06-19
 verified: 2026-12-31
-repositoryUrl: https://github.com/codemirror/basic-setup
+repositoryUrl: https://code.haverbeke.berlin/codemirror/basic-setup
 documentationUrl: https://codemirror.net/docs/
 purpose: CodeMirror puts an editor for code or other structured text in a page. It handles large files, works on touch screens and with screen readers, and loads only the languages you add.
 solves:

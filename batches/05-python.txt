@@ -1,0 +1,1168 @@
+@@ libraries/numpy
+title: NumPy
+pip: numpy
+license: BSD-3-Clause
+in: data-and-analytics/scientific-computing
+tech: numpy
+tags: arrays, mathematics, data-science
+summary: Fast arrays with many dimensions for Python, and the mathematics to work on them.
+purpose: NumPy stores numbers in compact arrays and runs operations on whole arrays in compiled code. Most of Python's scientific libraries exchange data as NumPy arrays.
+solves: Slow Python loops over numbers | Linear algebra and statistics without extra tools | Exchanging data between scientific libraries
+uses: Simulations and signal processing | Preparing data for machine learning | Image data as arrays of pixels
+rel: libraries/pandas, libraries/scipy, libraries/matplotlib
+docs: https://numpy.org/doc/stable/
+---
+An array has a shape and one data type. Operations apply to every element, and broadcasting stretches a smaller array to match a larger one when their shapes allow it. Slicing gives a view of the same memory, so changing a slice changes the original; call `copy` when that isn't wanted.
+
+## Example
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(seed=7)
+readings = rng.normal(loc=20, scale=3, size=(4, 24))  # 4 sensors, 24 hours
+
+per_sensor = readings.mean(axis=1, keepdims=True)
+deviation = readings - per_sensor  # broadcasting: (4, 24) - (4, 1)
+unusual = np.abs(deviation) > 2 * readings.std(axis=1, keepdims=True)
+
+print(readings.shape, per_sensor.round(1).ravel())
+print("Unusual readings per sensor:", unusual.sum(axis=1))
+```
+
+@@ libraries/pandas
+title: pandas
+pip: pandas
+in: data-and-analytics/data-science
+tech: pandas, numpy
+tags: dataframe, data-science, csv
+summary: Labelled tables for Python, with tools to clean, join, group and summarize data.
+purpose: pandas works with rows and columns in memory, much like a spreadsheet controlled by code. It reads and writes common formats and understands dates and missing values.
+solves: Cleaning inconsistent data | Joining tables from different sources | Totals and averages for each group or month
+uses: Analysing exports from business systems | Preparing data for charts or models | Reports that run every month
+alt: polars, duckdb
+rel: libraries/numpy, libraries/matplotlib
+docs: https://pandas.pydata.org/docs/
+---
+A `DataFrame` is a set of columns that share an index. Operations line rows up by that index. Work on whole columns instead of looping over rows. Everything must fit in memory; for larger files, consider Polars or DuckDB.
+
+## Example
+
+```python
+import io
+
+import pandas as pd
+
+csv = io.StringIO(
+    """date,branch,amount
+2026-01-04,Cairo,120
+2026-01-19,Giza,80
+2026-02-02,Cairo,
+2026-02-20,Cairo,200
+"""
+)
+sales = pd.read_csv(csv, parse_dates=["date"])
+sales["amount"] = sales["amount"].fillna(0)
+
+monthly = (
+    sales.assign(month=sales["date"].dt.strftime("%Y-%m"))
+    .pivot_table(index="month", columns="branch", values="amount", aggfunc="sum", fill_value=0)
+)
+print(monthly)
+```
+
+@@ libraries/polars
+title: Polars
+pip: polars
+in: data-and-analytics/data-science
+tags: dataframe, data-science, performance
+summary: A DataFrame library written in Rust that uses all processor cores and optimizes queries before running them.
+purpose: Polars describes work as expressions, which it can reorder and run in parallel. Lazy queries read only the columns and rows they need.
+solves: Data work that is too slow on one core | Files larger than memory
+uses: Large CSV and Parquet files | Data pipelines | Faster versions of existing pandas scripts
+alt: pandas, duckdb
+docs: https://docs.pola.rs
+---
+Expressions such as `pl.col("amount").sum()` describe a calculation and run inside a context like `select` or `group_by`. There is no row index. Starting with `scan_csv` or `lazy` builds a plan, and `collect` runs it after unused columns and rows have been removed.
+
+## Example
+
+```python
+import polars as pl
+
+orders = pl.DataFrame(
+    {
+        "customer": ["mona", "omar", "mona", "sara"],
+        "amount": [120.0, 80.0, 45.5, 300.0],
+        "refunded": [False, True, False, False],
+    }
+)
+
+report = (
+    orders.lazy()
+    .filter(~pl.col("refunded"))
+    .group_by("customer")
+    .agg(pl.col("amount").sum().alias("spent"), pl.len().alias("orders"))
+    .with_columns((pl.col("spent") / pl.col("orders")).alias("average"))
+    .sort("spent", descending=True)
+    .collect()
+)
+print(report)
+```
+
+@@ libraries/duckdb
+title: DuckDB for Python
+pip: duckdb
+repo: https://github.com/duckdb/duckdb-python
+in: database-engineering/embedded-databases
+tech: pandas
+tags: sql, analytics, database
+summary: An analytical SQL database that runs inside a Python program and queries files directly.
+purpose: DuckDB runs SQL over local tables, CSV, Parquet and JSON files, and over pandas or Polars tables in memory. There is no server to install.
+solves: Loading files into a database before asking a question | Joins and window functions that are awkward in DataFrame code
+uses: Exploring large files on a laptop | Analytics inside a script | Converting CSV to Parquet
+alt: polars, pandas
+docs: https://duckdb.org/docs/stable/clients/python/overview
+---
+DuckDB stores and processes data by column, which suits totals over many rows; for many small writes, SQLite or a server database fits better. A query can name a file or a DataFrame variable in place of a table. Pass values as parameters instead of joining strings.
+
+## Example
+
+```python
+import duckdb
+
+with duckdb.connect() as db:
+    db.execute("CREATE TABLE visits (page TEXT, seconds INTEGER, day DATE)")
+    db.executemany(
+        "INSERT INTO visits VALUES (?, ?, ?)",
+        [("/", 12, "2026-03-01"), ("/docs", 90, "2026-03-01"), ("/docs", 40, "2026-03-02")],
+    )
+    rows = db.execute(
+        """
+        SELECT page, count(*) AS visits, median(seconds) AS typical_seconds
+        FROM visits
+        WHERE day >= ?
+        GROUP BY page
+        ORDER BY visits DESC
+        """,
+        ["2026-03-01"],
+    ).fetchall()
+
+for page, visits, seconds in rows:
+    print(f"{page}: {visits} visits, usually {seconds} seconds")
+```
+
+@@ libraries/matplotlib
+title: Matplotlib
+pip: matplotlib
+in: data-and-analytics/data-visualization
+tech: numpy
+tags: charts, visualization, data-science
+license: PSF-2.0
+summary: Charts for Python with control over every part, saved as images, PDF or SVG.
+purpose: Matplotlib draws static, animated and interactive figures. Libraries such as pandas and seaborn use it for their charts.
+solves: Figures that must match a journal or report style | Several charts on one page
+uses: Scientific papers | Charts in notebooks | Reports generated by a script
+rel: libraries/numpy, libraries/pandas
+docs: https://matplotlib.org/stable/
+---
+A figure is the page and each `Axes` is one chart on it. Prefer the methods of the `Axes` object over the global `plt` functions, because they make clear which chart changes. Close figures made in a loop, or they stay in memory. On a server, choose the `Agg` backend, which needs no display.
+
+## Example
+
+```python
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+hours = list(range(24))
+visitors = [20, 12, 8, 6, 5, 9, 30, 80, 120, 140, 150, 160,
+            170, 165, 150, 140, 135, 150, 180, 210, 190, 140, 80, 40]
+
+fig, ax = plt.subplots(figsize=(8, 3.5), layout="constrained")
+ax.plot(hours, visitors, color="teal")
+ax.fill_between(hours, visitors, alpha=0.15, color="teal")
+ax.annotate(
+    "Busiest hour",
+    xy=(19, 210),
+    xytext=(12, 215),
+    arrowprops={"arrowstyle": "->"},
+)
+ax.set(title="Visitors by hour", xlabel="Hour", ylabel="Visitors", xlim=(0, 23), ylim=(0, 240))
+ax.spines[["top", "right"]].set_visible(False)
+fig.savefig("visitors.svg")
+plt.close(fig)
+```
+
+@@ libraries/scipy
+title: SciPy
+pip: scipy
+in: data-and-analytics/scientific-computing
+tech: numpy
+tags: mathematics, statistics, science
+summary: Scientific algorithms for Python: optimization, statistics, integration, signals and sparse matrices.
+purpose: SciPy builds on NumPy arrays and provides well-tested routines for problems that appear across science and engineering.
+solves: Fitting a curve to measurements | Testing whether a difference is more than chance | Finding the minimum of a function
+uses: Engineering calculations | Analysing experiments | Filtering signals
+rel: libraries/numpy, libraries/scikit-learn
+docs: https://docs.scipy.org/doc/scipy/
+---
+The library is divided into modules such as `optimize`, `stats` and `signal`, each imported by name. Many functions return a result object with extra information, such as whether a search succeeded, which is worth checking before using the answer.
+
+## Example
+
+Fitting the cooling of a cup of coffee to find how fast it loses heat.
+
+```python
+import numpy as np
+from scipy.optimize import curve_fit
+
+
+def temperature(minutes, room, start, rate):
+    return room + (start - room) * np.exp(-rate * minutes)
+
+
+minutes = np.array([0, 5, 10, 15, 20, 30, 45, 60])
+measured = np.array([90.2, 74.8, 63.1, 54.0, 47.6, 37.9, 30.3, 26.6])
+
+values, covariance = curve_fit(temperature, minutes, measured, p0=(22, 90, 0.05))
+room, start, rate = values
+errors = np.sqrt(np.diag(covariance))
+
+print(f"Room temperature: {room:.1f} ± {errors[0]:.1f} °C")
+print(f"Half of the difference is gone after {np.log(2) / rate:.1f} minutes")
+```
+
+@@ libraries/networkx
+title: NetworkX
+pip: networkx
+in: data-and-analytics/graph-analysis
+tags: graphs, algorithms, networks
+summary: Graphs in Python, with algorithms for paths, centrality, communities and flow.
+purpose: NetworkX stores nodes and edges with any attributes and offers a large set of standard graph algorithms.
+solves: Shortest routes through a network | Finding the most connected parts of a system | Checking dependencies for cycles
+uses: Transport and supply networks | Social network analysis | Ordering tasks by dependency
+docs: https://networkx.org/documentation/stable/
+---
+Any hashable value can be a node. Choose `Graph` for links without direction and `DiGraph` for links with one. The code is mostly Python, which keeps it easy to read but slow for graphs with many millions of edges.
+
+## Example
+
+```python
+import networkx as nx
+
+roads = nx.Graph()
+roads.add_weighted_edges_from(
+    [
+        ("Cairo", "Tanta", 94),
+        ("Tanta", "Alexandria", 125),
+        ("Cairo", "Suez", 134),
+        ("Suez", "Ismailia", 88),
+        ("Cairo", "Ismailia", 120),
+    ],
+    weight="km",
+)
+
+route = nx.shortest_path(roads, "Alexandria", "Ismailia", weight="km")
+length = nx.shortest_path_length(roads, "Alexandria", "Ismailia", weight="km")
+print(" → ".join(route), f"({length} km)")
+
+steps = nx.DiGraph([("install", "test"), ("install", "lint"), ("test", "deploy"), ("lint", "deploy")])
+print(list(nx.topological_sort(steps)))
+```
+
+@@ libraries/fastapi
+title: FastAPI
+pip: fastapi[standard]
+in: python-development/web-frameworks
+tech: fastapi, asyncio
+tags: http, api, validation, web-server
+summary: A Python web framework that turns type hints into validation, conversion and API documentation.
+purpose: FastAPI reads the types of a function's parameters to check requests, convert values and describe the API in the OpenAPI format, with an interactive page at /docs.
+solves: Writing validation and documentation separately | Slow synchronous code while waiting for other services
+uses: JSON APIs | Serving machine learning models | Back ends for web and mobile apps
+alt: flask, django
+rel: libraries/pydantic, libraries/uvicorn, knowledge/rest-api
+docs: https://fastapi.tiangolo.com
+---
+Pydantic models describe request and response bodies. `Depends` supplies shared parts such as a database session or the current user, and tests can replace them. Use `async def` for code that awaits; a normal `def` handler runs in a thread, so blocking libraries still work.
+
+## Example
+
+Run it with `fastapi dev main.py`, then open `http://127.0.0.1:8000/docs`.
+
+```python
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
+from pydantic import BaseModel, Field
+
+app = FastAPI(title="Notes")
+notes: dict[int, "Note"] = {}
+
+
+class NoteInput(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+    tags: list[str] = []
+
+
+class Note(NoteInput):
+    id: int
+
+
+def require_key(x_api_key: Annotated[str | None, Header()] = None) -> None:
+    if x_api_key != "change-me":
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing or wrong API key")
+
+
+@app.post("/notes", status_code=201, dependencies=[Depends(require_key)])
+async def create_note(data: NoteInput) -> Note:
+    note = Note(id=len(notes) + 1, **data.model_dump())
+    notes[note.id] = note
+    return note
+
+
+@app.get("/notes")
+async def list_notes(
+    tag: str | None = None, limit: Annotated[int, Query(ge=1, le=100)] = 20
+) -> list[Note]:
+    return [note for note in notes.values() if tag is None or tag in note.tags][:limit]
+```
+
+@@ libraries/django
+title: Django
+pip: django
+in: python-development/web-frameworks
+tech: django, postgresql, sqlite
+tags: http, web-server, orm, admin
+summary: A complete Python web framework with a database layer, forms, sign-in and an admin site.
+purpose: Django includes what most database-backed websites need and gives projects a familiar structure. Protections against common attacks are on by default.
+solves: Choosing and joining separate packages for each need | Building an admin area by hand | Tracking database changes
+uses: Content sites and shops | Internal business systems | APIs with Django REST framework
+alt: flask, fastapi
+rel: libraries/celery
+docs: https://docs.djangoproject.com/en/stable/
+---
+A project contains apps. Models describe tables, migrations record changes to them, views answer requests and templates produce HTML. Queries run only when their results are needed; use `select_related` or `prefetch_related` to avoid one query for every row in a list.
+
+## Example
+
+Start a project with `python -m django startproject shop .` and `python manage.py startapp catalog`, then put this in `catalog/models.py`.
+
+```python
+from django.db import models
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=80, unique=True)
+
+
+class ProductQuerySet(models.QuerySet["Product"]):
+    def available(self):
+        return self.filter(stock__gt=0).select_related("category")
+
+
+class Product(models.Model):
+    name = models.CharField(max_length=120)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    stock = models.PositiveIntegerField(default=0)
+    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
+
+    objects = ProductQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["name"]
+        indexes = [models.Index(fields=["category", "price"])]
+
+    def __str__(self) -> str:
+        return self.name
+```
+
+@@ libraries/flask
+title: Flask
+pip: flask
+in: python-development/web-frameworks
+tech: flask
+tags: http, web-server, lightweight
+summary: A small Python web framework that starts with routes and templates and grows with extensions.
+purpose: Flask handles requests, routing and HTML templates. Database access, forms and sign-in come from separate packages that you choose.
+solves: Putting a web page or API on top of a Python script | Frameworks that decide too much for a small project
+uses: Small sites and internal tools | Simple APIs | Prototypes
+alt: fastapi, django
+rel: libraries/jinja2
+docs: https://flask.palletsprojects.com
+---
+Creating the app inside a function, called an application factory, makes it easy to test with other settings. Blueprints group routes. The built-in server is only for development; use a server such as Gunicorn or Waitress in production.
+
+## Example
+
+```python
+from flask import Flask, jsonify, request
+
+
+def create_app() -> Flask:
+    app = Flask(__name__)
+    links: dict[str, str] = {}
+
+    @app.post("/links")
+    def add_link():
+        data = request.get_json()
+        name, url = data.get("name"), data.get("url", "")
+        if not name or not url.startswith("https://"):
+            return jsonify(error="Send a name and an https address"), 422
+        links[name] = url
+        return jsonify(name=name, url=url), 201
+
+    @app.get("/links/<name>")
+    def get_link(name: str):
+        if name not in links:
+            return jsonify(error="No link has this name"), 404
+        return jsonify(name=name, url=links[name])
+
+    return app
+
+
+if __name__ == "__main__":
+    client = create_app().test_client()
+    client.post("/links", json={"name": "docs", "url": "https://flask.palletsprojects.com"})
+    print(client.get("/links/docs").get_json())
+```
+
+@@ libraries/uvicorn
+title: Uvicorn
+pip: uvicorn
+in: python-development/web-servers
+tech: asyncio, fastapi
+tags: web-server, http, websocket
+summary: A web server for asynchronous Python apps such as FastAPI and Starlette.
+purpose: Uvicorn accepts HTTP and WebSocket connections and passes them to an app through ASGI, the standard interface for async Python web apps.
+solves: Running an async app outside development | WebSockets, which older WSGI servers can't handle
+uses: Serving FastAPI, Starlette or async Django | Local development with automatic reload
+rel: libraries/fastapi
+docs: https://uvicorn.dev
+---
+`--reload` restarts the server when code changes and is meant for development. `--workers` starts several processes to use more processor cores. Behind a proxy, `--proxy-headers` and `--forwarded-allow-ips` decide whose headers to trust for the visitor's address.
+
+## Example
+
+An app written directly against the ASGI interface, without a framework.
+
+```python
+import uvicorn
+
+
+async def app(scope, receive, send):
+    if scope["type"] != "http":
+        return
+    body = f"You asked for {scope['path']}\n".encode()
+    await send(
+        {
+            "type": "http.response.start",
+            "status": 200,
+            "headers": [(b"content-type", b"text/plain; charset=utf-8")],
+        }
+    )
+    await send({"type": "http.response.body", "body": body})
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
+```
+
+@@ libraries/pydantic
+title: Pydantic
+pip: pydantic
+in: python-development/data-validation
+tags: validation, types, schema
+summary: Checks and converts data in Python using ordinary type hints.
+purpose: Pydantic turns a class with type hints into a validator. It converts compatible values, reports every error with its location, and produces JSON Schema.
+solves: Unchecked dictionaries passed through a program | Error messages that don't say which field is wrong
+uses: API requests and responses | Configuration files | Structured output from language models
+rel: libraries/fastapi, libraries/zod
+docs: https://pydantic.dev/docs/validation/latest/
+---
+By default, compatible values are converted, so `"42"` becomes `42`; strict mode refuses that. `model_validate` accepts Python data and `model_validate_json` reads JSON directly. Validators written with a decorator add rules for one field or the whole model. Settings from environment variables moved to the `pydantic-settings` package.
+
+## Example
+
+```python
+from datetime import date
+from typing import Self
+
+from pydantic import BaseModel, Field, ValidationError, model_validator
+
+
+class Booking(BaseModel):
+    guest: str = Field(min_length=1)
+    arrival: date
+    departure: date
+    rooms: int = Field(default=1, ge=1, le=5)
+
+    @model_validator(mode="after")
+    def check_dates(self) -> Self:
+        if self.departure <= self.arrival:
+            raise ValueError("the departure must be after the arrival")
+        return self
+
+
+booking = Booking.model_validate(
+    {"guest": "Mona", "arrival": "2026-05-01", "departure": "2026-05-04", "rooms": "2"}
+)
+print((booking.departure - booking.arrival).days, "nights,", booking.rooms, "rooms")
+
+try:
+    Booking.model_validate({"guest": "", "arrival": "tomorrow", "departure": "2026-05-04"})
+except ValidationError as error:
+    for problem in error.errors():
+        print(problem["loc"], problem["msg"])
+```
+
+@@ libraries/httpx
+title: HTTPX
+pip: httpx
+in: python-development/http-clients
+tech: asyncio
+tags: http, networking, async
+summary: A Python HTTP client with the same API for normal and async code, plus HTTP/2.
+purpose: HTTPX resembles Requests but adds async support, timeouts by default and the ability to call a Python web app directly in tests.
+solves: Many requests that wait for each other | Calls that hang because no timeout was set
+uses: Calling several services at once | Testing FastAPI and Starlette apps | Streaming large downloads
+alt: requests, aiohttp
+docs: https://www.python-httpx.org
+---
+Create one client and reuse it, since it keeps connections open. Redirects aren't followed unless you ask. `raise_for_status` turns an error status into an exception. HTTP/2 needs the `http2` extra.
+
+## Example
+
+Three requests run together, with at most two open at a time.
+
+```python
+import asyncio
+
+import httpx
+
+
+async def sizes(urls: list[str]) -> dict[str, int]:
+    limits = httpx.Limits(max_connections=2)
+    async with httpx.AsyncClient(timeout=10, limits=limits, follow_redirects=True) as client:
+
+        async def size(url: str) -> int:
+            response = await client.get(url)
+            response.raise_for_status()
+            return len(response.content)
+
+        results = await asyncio.gather(*(size(url) for url in urls), return_exceptions=True)
+
+    for url, result in zip(urls, results):
+        if isinstance(result, httpx.HTTPError):
+            print(f"{url} failed: {result}")
+    return {url: result for url, result in zip(urls, results) if isinstance(result, int)}
+
+
+if __name__ == "__main__":
+    pages = ["https://www.python.org", "https://pypi.org", "https://docs.python.org/3/"]
+    print(asyncio.run(sizes(pages)))
+```
+
+@@ libraries/aiohttp
+title: aiohttp
+pip: aiohttp
+in: python-development/async-programming
+tech: asyncio, websocket
+tags: http, async, networking, web-server
+summary: An asynchronous HTTP client and web server for Python, with WebSockets on both sides.
+purpose: aiohttp lets one Python process handle many network connections at once. Its client and server share the same foundation.
+solves: Waiting for one response before sending the next request | Holding many open connections in one process
+uses: Crawlers and data collectors | Chat bots and WebSocket clients | Small async services
+alt: httpx, fastapi
+docs: https://docs.aiohttp.org/en/stable/
+---
+Keep one `ClientSession` for the life of the program, because creating one for each request loses open connections. Both the session and each response are used with `async with`, which releases them. A semaphore keeps a crawler from overloading a site.
+
+## Example
+
+```python
+import asyncio
+
+import aiohttp
+
+
+async def check(session: aiohttp.ClientSession, gate: asyncio.Semaphore, url: str) -> str:
+    async with gate:
+        try:
+            async with session.get(url, allow_redirects=True) as response:
+                return f"{response.status} {url}"
+        except (aiohttp.ClientError, asyncio.TimeoutError) as error:
+            return f"failed {url} ({type(error).__name__})"
+
+
+async def main(urls: list[str]) -> None:
+    gate = asyncio.Semaphore(5)
+    timeout = aiohttp.ClientTimeout(total=10)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        checks = [asyncio.create_task(check(session, gate, url)) for url in urls]
+        for finished in asyncio.as_completed(checks):
+            print(await finished)
+
+
+if __name__ == "__main__":
+    asyncio.run(main(["https://www.python.org", "https://example.com", "https://example.invalid"]))
+```
+
+@@ libraries/typer
+title: Typer
+pip: typer
+in: python-development/cli-development
+tags: cli, terminal, types
+summary: Builds command-line programs from Python functions and their type hints.
+purpose: Typer reads a function's parameters to create arguments, options, checks and help text. It also offers shell completion.
+solves: Repeating every option in argparse code | Checking types and paths by hand
+uses: Tools for a team | Scripts with several commands
+rel: libraries/rich, libraries/commander
+docs: https://typer.tiangolo.com
+---
+A parameter without a default becomes a required argument, and one with a default becomes an option. A `bool` creates a pair such as `--dry-run` and `--no-dry-run`. `Annotated` adds help text and rules. Raise `typer.Exit` with a code to tell the shell that something failed.
+
+## Example
+
+Try `python rename.py photos trip --dry-run`.
+
+```python
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+
+def rename(
+    folder: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Folder of images")],
+    prefix: Annotated[str, typer.Argument(help="Start of every new name")],
+    dry_run: Annotated[bool, typer.Option(help="Show the names without changing them")] = False,
+) -> None:
+    """Rename the images in a folder to prefix-001, prefix-002 and so on."""
+    images = sorted(path for path in folder.iterdir() if path.suffix.lower() in {".jpg", ".png"})
+    if not images:
+        typer.secho("There are no images in this folder", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1)
+    for number, image in enumerate(images, start=1):
+        target = image.with_name(f"{prefix}-{number:03}{image.suffix.lower()}")
+        typer.echo(f"{image.name} -> {target.name}")
+        if not dry_run and not target.exists():
+            image.rename(target)
+
+
+if __name__ == "__main__":
+    typer.run(rename)
+```
+
+@@ libraries/rich
+title: Rich
+pip: rich
+in: python-development/cli-development
+tags: cli, terminal, formatting
+summary: Colors, tables, progress bars and readable errors for Python programs in the terminal.
+purpose: Rich prints structured output that adapts to the width and colors of the terminal. When output goes to a file, it leaves the styling out.
+solves: Output that is hard to scan | Long jobs that show no progress | Error traces that are hard to read
+uses: Command-line tools | Readable logs while developing | Progress of downloads and data jobs
+rel: libraries/typer
+docs: https://rich.readthedocs.io/en/stable/
+---
+A `Console` object prints everything and can also record output as HTML. Square brackets mark styles, as in `[bold]text[/bold]`, so escape text that comes from users. `track` wraps a loop with a progress bar.
+
+## Example
+
+```python
+import time
+
+from rich.console import Console
+from rich.progress import track
+from rich.table import Table
+
+console = Console()
+results = {"unit": (214, 0), "browser": (38, 2)}
+
+for _ in track(range(20), description="Running checks", console=console):
+    time.sleep(0.02)
+
+table = Table(title="Test results")
+table.add_column("Suite")
+table.add_column("Passed", justify="right", style="green")
+table.add_column("Failed", justify="right")
+for suite, (passed, failed) in results.items():
+    table.add_row(suite, str(passed), f"[bold red]{failed}[/]" if failed else "0")
+console.print(table)
+```
+
+@@ libraries/pytest
+title: pytest
+pip: pytest
+in: testing-and-quality/unit-testing
+tags: testing, fixtures
+summary: A Python test framework where tests are plain functions with plain assert statements.
+purpose: pytest finds and runs tests, explains failed assertions in detail, and supplies test data and resources through fixtures.
+solves: Test classes full of setup code | Failures that don't show the values involved | Repeating one test for many inputs
+uses: Unit and integration tests | Running the same check on many inputs
+rel: libraries/hypothesis
+docs: https://docs.pytest.org/en/stable/
+---
+Files named `test_*.py` and functions named `test_*` are found by themselves. A fixture is requested by naming it as a parameter; code after `yield` cleans up. `parametrize` creates one test for each set of values. Built-in fixtures include `tmp_path` for files and `monkeypatch` for temporary changes.
+
+## Example
+
+Save it as `test_settings.py` and run `pytest`.
+
+```python
+import json
+from pathlib import Path
+
+import pytest
+
+
+def load_port(path: Path) -> int:
+    port = json.loads(path.read_text())["port"]
+    if not 1 <= port <= 65535:
+        raise ValueError(f"{port} is not a valid port")
+    return port
+
+
+@pytest.fixture
+def settings(tmp_path: Path) -> Path:
+    path = tmp_path / "settings.json"
+    path.write_text('{"port": 8080}')
+    return path
+
+
+def test_reads_the_port(settings: Path):
+    assert load_port(settings) == 8080
+
+
+@pytest.mark.parametrize("port", [0, -1, 70000])
+def test_refuses_impossible_ports(settings: Path, port: int):
+    settings.write_text(json.dumps({"port": port}))
+    with pytest.raises(ValueError, match="not a valid port"):
+        load_port(settings)
+```
+
+@@ libraries/hypothesis
+title: Hypothesis
+pip: hypothesis
+in: testing-and-quality/property-based-testing
+tags: testing, property-based-testing
+summary: Generates test inputs for Python and searches for the simplest one that breaks your code.
+purpose: With Hypothesis, a test describes which inputs are allowed and what must be true for all of them. The library looks for an input that proves it wrong.
+solves: Edge cases missing from hand-written tests | Failures that are hard to reproduce
+uses: Parsers, encoders and calculations | Comparing a fast version with a simple one
+rel: libraries/pytest, libraries/fast-check
+docs: https://hypothesis.readthedocs.io/en/latest/
+---
+A strategy describes values, and strategies can be combined into complex objects. When a test fails, the input is reduced to a minimal case and saved, so the next run tries it first. It works with pytest or any other test runner.
+
+## Example
+
+Encoding a list and decoding it again must return the original.
+
+```python
+from hypothesis import example, given
+from hypothesis import strategies as st
+
+
+def encode(text: str) -> list[tuple[str, int]]:
+    runs: list[tuple[str, int]] = []
+    for letter in text:
+        if runs and runs[-1][0] == letter:
+            runs[-1] = (letter, runs[-1][1] + 1)
+        else:
+            runs.append((letter, 1))
+    return runs
+
+
+def decode(runs: list[tuple[str, int]]) -> str:
+    return "".join(letter * count for letter, count in runs)
+
+
+@given(st.text(alphabet="ab ", max_size=50))
+@example("")
+def test_decoding_returns_the_original(text: str):
+    runs = encode(text)
+    assert decode(runs) == text
+    assert all(left[0] != right[0] for left, right in zip(runs, runs[1:]))
+
+
+if __name__ == "__main__":
+    test_decoding_returns_the_original()
+    print("No counterexample found")
+```
+
+@@ libraries/beautiful-soup
+title: Beautiful Soup
+pip: beautifulsoup4
+repo: https://code.launchpad.net/beautifulsoup
+in: python-development/web-scraping
+tags: html, parsing, scraping
+summary: Finds and extracts information from HTML and XML, even when the markup is untidy.
+purpose: Beautiful Soup turns a page into a tree of Python objects that can be searched by tag, class, text or CSS selector.
+solves: Extracting data from badly formed HTML | Regular expressions that break when a page changes slightly
+uses: Collecting data from public pages | Cleaning HTML from old systems
+rel: libraries/requests, libraries/scrapy
+docs: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
+---
+Name the parser, because each one repairs broken HTML in its own way; `html.parser` comes with Python and `lxml` is faster. `select` accepts CSS selectors. Missing elements return `None`, so check before reading. The library only parses: it doesn't download pages or run their JavaScript.
+
+## Example
+
+```python
+from bs4 import BeautifulSoup
+
+page = """
+<table id="prices">
+  <tr><th>Item<th>Price
+  <tr><td><a href="/lamp">Lamp</a><td>450 EGP
+  <tr><td><a href="/desk">Desk</a><td>3,200 EGP
+</table>
+"""
+
+soup = BeautifulSoup(page, "html.parser")
+products = []
+for link in soup.select("#prices a[href]"):
+    price = link.find_next(string=lambda text: bool(text) and "EGP" in text)
+    if price is None:
+        continue
+    products.append(
+        {
+            "name": link.get_text(strip=True),
+            "path": link["href"],
+            "price": int(str(price).replace("EGP", "").replace(",", "").strip()),
+        }
+    )
+print(products)
+```
+
+@@ libraries/scrapy
+title: Scrapy
+pip: scrapy
+in: python-development/web-scraping
+tags: scraping, crawling, async
+summary: A framework for crawling websites and exporting what is found as structured data.
+purpose: Scrapy schedules requests, follows links, retries failures and passes results through processing steps. A spider describes only where to go and what to extract.
+solves: Crawling many pages without overloading a site | Removing duplicates and exporting results
+uses: Price and catalogue monitoring | Research datasets | Checking a large site for broken pages
+alt: beautiful-soup
+rel: libraries/beautiful-soup
+docs: https://docs.scrapy.org/en/latest/
+---
+A callback yields either data or further requests. Item pipelines clean and store results, and feed exports write JSON or CSV. `AUTOTHROTTLE_ENABLED` adjusts speed to the server. Read a site's terms and `robots.txt` before crawling it. Pages that build themselves with JavaScript need a browser integration.
+
+## Example
+
+`quotes.toscrape.com` is a practice site made for this purpose.
+
+```python
+import scrapy
+from scrapy.crawler import CrawlerProcess
+
+
+class QuotesSpider(scrapy.Spider):
+    name = "quotes"
+    start_urls = ["https://quotes.toscrape.com/"]
+    custom_settings = {
+        "ROBOTSTXT_OBEY": True,
+        "AUTOTHROTTLE_ENABLED": True,
+        "CLOSESPIDER_PAGECOUNT": 3,
+        "FEEDS": {"quotes.json": {"format": "json", "overwrite": True}},
+    }
+
+    def parse(self, response):
+        for quote in response.css("div.quote"):
+            yield {
+                "text": quote.css("span.text::text").get(),
+                "author": quote.css("small.author::text").get(),
+                "tags": quote.css("a.tag::text").getall(),
+            }
+        yield from response.follow_all(css="li.next a", callback=self.parse)
+
+
+if __name__ == "__main__":
+    process = CrawlerProcess()
+    process.crawl(QuotesSpider)
+    process.start()
+```
+
+@@ libraries/celery
+title: Celery
+pip: celery
+in: python-development/automation
+tech: redis, django
+tags: queue, jobs, scheduling
+summary: Runs Python functions in background workers, now, later or on a schedule.
+purpose: Celery sends tasks through a message broker such as RabbitMQ or Redis to worker processes, which can run on other machines.
+solves: Web requests that wait for slow work | Spreading work over several machines | Repeating a task after a temporary failure
+uses: Email and report generation | Processing uploads | Periodic jobs
+rel: libraries/bullmq, libraries/django
+docs: https://docs.celeryq.dev/en/stable/
+---
+Calling `delay` or `apply_async` puts a task in the queue and returns at once. Pass simple values such as an ID, not whole objects, since they travel as JSON. A task can run twice, so make it safe to repeat. The separate `beat` process sends scheduled tasks; run only one of it.
+
+## Example
+
+Save it as `tasks.py` and start a worker with `celery -A tasks worker`.
+
+```python
+from celery import Celery
+from celery.schedules import crontab
+
+app = Celery("tasks", broker="redis://localhost:6379/0", backend="redis://localhost:6379/1")
+app.conf.timezone = "Africa/Cairo"
+app.conf.beat_schedule = {
+    "nightly-cleanup": {"task": "tasks.remove_old_files", "schedule": crontab(hour=3, minute=0)},
+}
+
+
+@app.task(
+    autoretry_for=(ConnectionError,),
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 5},
+    acks_late=True,
+)
+def send_invoice(order_id: int) -> str:
+    print(f"Sending the invoice for order {order_id}")
+    return f"invoice-{order_id}"
+
+
+@app.task
+def remove_old_files() -> None:
+    print("Removing files older than 30 days")
+
+
+if __name__ == "__main__":
+    send_invoice.delay(1042)
+```
+
+@@ libraries/pillow
+title: Pillow
+pip: pillow
+in: python-development/image-processing
+tags: images, processing
+summary: Opens, edits and saves images in Python in many formats.
+purpose: Pillow continues the original Python Imaging Library. It covers resizing, cropping, color changes, drawing text and converting between formats.
+solves: Converting images in bulk | Adding a watermark or caption | Reading image size and metadata
+uses: Thumbnails for a website | Preparing pictures for machine learning | Generated share images
+rel: libraries/sharp, libraries/numpy
+docs: https://pillow.readthedocs.io/en/stable/
+---
+Opening a file reads only its header; pixels load when needed, so use `with` to close the file. Phone photos store their rotation separately, and `exif_transpose` applies it. Very large images raise a warning that protects against files made to exhaust memory; keep that protection for uploads.
+
+## Example
+
+```python
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageOps
+
+
+def make_card(source: Path, target: Path, caption: str) -> None:
+    with Image.open(source) as image:
+        card = ImageOps.exif_transpose(image).convert("RGB")
+        card = ImageOps.fit(card, (1200, 630), method=Image.Resampling.LANCZOS)
+
+    shade = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(shade)
+    draw.rectangle((0, 510, 1200, 630), fill=(0, 0, 0, 150))
+    draw.text((40, 545), caption, fill="white", font_size=40)
+
+    result = Image.alpha_composite(card.convert("RGBA"), shade).convert("RGB")
+    result.save(target, quality=82, optimize=True)
+
+
+if __name__ == "__main__":
+    Image.new("RGB", (1600, 1200), "seagreen").save("photo.png")
+    make_card(Path("photo.png"), Path("card.jpg"), "Spring in the Delta")
+```
+
+@@ libraries/jinja2
+title: Jinja
+pip: jinja2
+in: python-development/templating
+tech: flask
+tags: templates, html
+summary: A template language for Python that produces HTML, configuration files or any other text.
+purpose: Jinja fills templates with values and supports loops, conditions, inheritance and filters. Flask and Ansible use it.
+solves: Building HTML by joining strings | Repeating one layout in many files
+uses: Web pages and email | Generated configuration files | Reports
+rel: libraries/flask
+docs: https://jinja.palletsprojects.com/en/stable/
+---
+A child template fills blocks defined by its parent. Turn on `autoescape` for HTML, because it is off by default outside Flask. `StrictUndefined` makes a missing value an error instead of empty text. Don't run templates written by strangers without the sandbox, since a template can run code.
+
+## Example
+
+```python
+from jinja2 import DictLoader, Environment, StrictUndefined, select_autoescape
+
+templates = {
+    "base.html": "<title>{% block title %}{% endblock %}</title>\n{% block body %}{% endblock %}",
+    "order.html": (
+        "{% extends 'base.html' %}"
+        "{% block title %}Order {{ order.id }}{% endblock %}"
+        "{% block body %}<ul>"
+        "{% for item in order['items'] %}"
+        "<li>{{ item.name }}: {{ item.price | money }}</li>"
+        "{% else %}<li>Nothing ordered</li>{% endfor %}"
+        "</ul>{% endblock %}"
+    ),
+}
+
+env = Environment(
+    loader=DictLoader(templates),
+    autoescape=select_autoescape(["html"]),
+    undefined=StrictUndefined,
+)
+env.filters["money"] = lambda value: f"{value:,.2f} EGP"
+
+order = {"id": 1042, "items": [{"name": "Coffee <beans>", "price": 1250}]}
+print(env.get_template("order.html").render(order=order))
+```
+
+@@ libraries/xgboost
+title: XGBoost
+pip: xgboost
+in: ai-and-machine-learning/machine-learning
+tech: numpy
+tags: machine-learning, classification, regression
+summary: Gradient-boosted decision trees that work well on tables of data.
+purpose: XGBoost adds many small trees, each correcting the errors of the ones before. It handles missing values and runs on several cores, a GPU or a cluster.
+solves: Predictions from tabular data with complex patterns | Missing values in the input | Training that takes too long on one core
+uses: Credit and fraud scoring | Demand forecasting | Ranking search results
+alt: scikit-learn
+rel: libraries/scikit-learn, libraries/pandas
+docs: https://xgboost.readthedocs.io/en/stable/
+---
+The model follows scikit-learn's `fit` and `predict`. A low learning rate with early stopping is a sound starting point: training ends once the score on separate data stops improving. Keep a third set of data for the final score, because early stopping has already seen the second.
+
+## Example
+
+```python
+# requires: scikit-learn
+from sklearn.datasets import load_breast_cancer
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+from xgboost import XGBClassifier
+
+X, y = load_breast_cancer(return_X_y=True)
+X_rest, X_test, y_rest, y_test = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)
+X_train, X_valid, y_train, y_valid = train_test_split(X_rest, y_rest, test_size=0.2, random_state=0)
+
+model = XGBClassifier(
+    n_estimators=1000,
+    learning_rate=0.05,
+    max_depth=4,
+    subsample=0.8,
+    eval_metric="auc",
+    early_stopping_rounds=30,
+)
+model.fit(X_train, y_train, eval_set=[(X_valid, y_valid)], verbose=False)
+
+score = roc_auc_score(y_test, model.predict_proba(X_test)[:, 1])
+print(f"Stopped after {model.best_iteration + 1} trees, test AUC {score:.3f}")
+```
+
+@@ libraries/alembic
+title: Alembic
+pip: alembic
+in: database-engineering/migration-tools
+tech: postgresql, mysql, sqlite
+tags: migrations, database, sql
+summary: Records changes to a database structure as Python files, for projects that use SQLAlchemy.
+purpose: Alembic keeps an ordered history of database changes. Each step can be applied or undone, and it can suggest changes by comparing your models with the database.
+solves: Databases that differ between machines | Changing a table without losing data
+uses: Deploying database changes with the code | Reviewing changes before they run
+rel: libraries/sqlalchemy
+docs: https://alembic.sqlalchemy.org/en/latest/
+---
+`alembic init` creates the setup, `alembic revision --autogenerate -m "message"` drafts a step, and `alembic upgrade head` applies everything new. Read every generated file: a renamed column looks like one removed and one added. On SQLite, use batch mode for changes it can't make directly.
+
+## Example
+
+A migration that adds a required column to a table that already has rows.
+
+```python
+import sqlalchemy as sa
+from alembic import op
+
+revision = "b2f1c4d8e901"
+down_revision = "a1c3e5f7a902"
+
+
+def upgrade() -> None:
+    op.add_column("orders", sa.Column("status", sa.String(20), nullable=True))
+    orders = sa.table("orders", sa.column("status", sa.String), sa.column("paid_at", sa.DateTime))
+    op.execute(
+        orders.update().values(
+            status=sa.case((orders.c.paid_at.is_not(None), "paid"), else_="open")
+        )
+    )
+    op.alter_column("orders", "status", existing_type=sa.String(20), nullable=False)
+    op.create_index("ix_orders_status", "orders", ["status"])
+
+
+def downgrade() -> None:
+    op.drop_index("ix_orders_status", table_name="orders")
+    op.drop_column("orders", "status")
+```
+
+@@ libraries/psycopg
+title: Psycopg
+pip: psycopg[binary]
+in: database-engineering/database-drivers
+tech: postgresql, asyncio
+tags: postgresql, database, sql
+summary: The PostgreSQL driver for Python, with async support, bulk loading and typed rows.
+purpose: Psycopg sends SQL to PostgreSQL and converts values between the two. Version 3 is the successor to the widely used psycopg2.
+solves: SQL injection through joined strings | Loading many rows quickly | Using PostgreSQL from async code
+uses: Scripts and services with plain SQL | The driver under SQLAlchemy or Django
+rel: libraries/sqlalchemy
+docs: https://www.psycopg.org/psycopg3/docs/
+---
+The connection's `with` block commits when it ends normally and undoes everything after an error. Values go in a separate argument and are never put into the string by Python. `row_factory` decides what a row becomes. `COPY` is by far the fastest way to load data. For a server, use the `psycopg_pool` package.
+
+## Example
+
+```python
+import os
+from dataclasses import dataclass
+
+import psycopg
+from psycopg.rows import class_row
+
+
+@dataclass
+class Product:
+    id: int
+    name: str
+    stock: int
+
+
+def import_and_list(items: list[tuple[str, int]]) -> list[Product]:
+    with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS products (
+                id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                name text NOT NULL,
+                stock integer NOT NULL CHECK (stock >= 0)
+            )
+            """
+        )
+        with connection.cursor() as cursor:
+            with cursor.copy("COPY products (name, stock) FROM STDIN") as copy:
+                for item in items:
+                    copy.write_row(item)
+        with connection.cursor(row_factory=class_row(Product)) as cursor:
+            cursor.execute("SELECT id, name, stock FROM products WHERE stock < %s", (10,))
+            return cursor.fetchall()
+
+
+if __name__ == "__main__":
+    for product in import_and_list([("Lamp", 4), ("Desk", 25)]):
+        print(product)
+```

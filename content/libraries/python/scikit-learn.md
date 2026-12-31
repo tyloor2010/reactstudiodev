@@ -46,8 +46,12 @@ dependencies:
   - joblib
   - narwhals
   - threadpoolctl
+alternatives:
+  - libraries/xgboost
 related:
   - knowledge/overfitting
+  - libraries/pandas
+  - libraries/numpy
 ---
 
 ## Usage

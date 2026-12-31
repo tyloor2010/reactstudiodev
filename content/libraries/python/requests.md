@@ -40,6 +40,9 @@ dependencies:
   - idna
   - urllib3
   - certifi
+alternatives:
+  - libraries/httpx
+  - libraries/aiohttp
 related:
   - knowledge/rest-api
   - knowledge/dns
