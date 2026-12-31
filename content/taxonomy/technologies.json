@@ -38,5 +38,113 @@
   {
     "id": "markdown",
     "name": "Markdown"
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js"
+  },
+  {
+    "id": "vue",
+    "name": "Vue"
+  },
+  {
+    "id": "angular",
+    "name": "Angular"
+  },
+  {
+    "id": "svelte",
+    "name": "Svelte"
+  },
+  {
+    "id": "solidjs",
+    "name": "SolidJS"
+  },
+  {
+    "id": "express",
+    "name": "Express"
+  },
+  {
+    "id": "django",
+    "name": "Django"
+  },
+  {
+    "id": "fastapi",
+    "name": "FastAPI"
+  },
+  {
+    "id": "flask",
+    "name": "Flask"
+  },
+  {
+    "id": "graphql",
+    "name": "GraphQL"
+  },
+  {
+    "id": "redis",
+    "name": "Redis"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB"
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL"
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite"
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes"
+  },
+  {
+    "id": "pytorch",
+    "name": "PyTorch"
+  },
+  {
+    "id": "numpy",
+    "name": "NumPy"
+  },
+  {
+    "id": "pandas",
+    "name": "pandas"
+  },
+  {
+    "id": "tailwindcss",
+    "name": "Tailwind CSS"
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse"
+  },
+  {
+    "id": "elasticsearch",
+    "name": "Elasticsearch"
+  },
+  {
+    "id": "asyncio",
+    "name": "asyncio"
+  },
+  {
+    "id": "websocket",
+    "name": "WebSocket"
+  },
+  {
+    "id": "mqtt",
+    "name": "MQTT"
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI API"
+  },
+  {
+    "id": "rails",
+    "name": "Ruby on Rails"
+  },
+  {
+    "id": "laravel",
+    "name": "Laravel"
   }
 ]

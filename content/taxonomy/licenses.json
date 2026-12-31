@@ -30,5 +30,45 @@
   {
     "id": "PostgreSQL",
     "name": "PostgreSQL License"
+  },
+  {
+    "id": "BSD-2-Clause",
+    "name": "BSD 2-Clause"
+  },
+  {
+    "id": "ISC",
+    "name": "ISC"
+  },
+  {
+    "id": "PSF-2.0",
+    "name": "PSF 2.0"
+  },
+  {
+    "id": "LGPL-3.0",
+    "name": "LGPL 3.0"
+  },
+  {
+    "id": "LGPL-2.1",
+    "name": "LGPL 2.1"
+  },
+  {
+    "id": "0BSD",
+    "name": "0BSD"
+  },
+  {
+    "id": "Unlicense",
+    "name": "Unlicense"
+  },
+  {
+    "id": "Zlib",
+    "name": "zlib"
+  },
+  {
+    "id": "MIT-CMU",
+    "name": "MIT-CMU (HPND)"
+  },
+  {
+    "id": "MIT OR Apache-2.0",
+    "name": "MIT or Apache 2.0"
   }
 ]

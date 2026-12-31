@@ -46,5 +46,41 @@
   {
     "id": "yaml",
     "name": "YAML"
+  },
+  {
+    "id": "rust",
+    "name": "Rust"
+  },
+  {
+    "id": "php",
+    "name": "PHP"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby"
+  },
+  {
+    "id": "csharp",
+    "name": "C#"
+  },
+  {
+    "id": "elixir",
+    "name": "Elixir"
+  },
+  {
+    "id": "erlang",
+    "name": "Erlang"
+  },
+  {
+    "id": "kotlin",
+    "name": "Kotlin"
+  },
+  {
+    "id": "dart",
+    "name": "Dart"
+  },
+  {
+    "id": "swift",
+    "name": "Swift"
   }
 ]

@@ -13,6 +13,7 @@ function resource(title: string, changes: Partial<ResourceSummary> = {}): Resour
     title,
     summary: "",
     category: "backend",
+    subcategory: null,
     tags: [],
     languages: [],
     technologies: [],
@@ -52,6 +53,7 @@ describe("search", () => {
   it.each([
     ["type", "tools"],
     ["category", "security"],
+    ["topic", "scanning"],
     ["language", "python"],
     ["technology", "docker"],
     ["license", "MIT"],
@@ -61,6 +63,7 @@ describe("search", () => {
     const wanted = resource("Wanted", {
       type: "tools",
       category: "security",
+      subcategory: "scanning",
       languages: ["python"],
       technologies: ["docker"],
       license: "MIT",
