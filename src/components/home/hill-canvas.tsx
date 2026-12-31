@@ -122,7 +122,8 @@ export function HillCanvas() {
 
       flowers = flowers.filter((flower) => now - flower.born < BLOOM_MS);
       for (const flower of flowers) {
-        const age = now - flower.born;
+        // A frame can carry a time slightly before the pointer event that followed it.
+        const age = Math.max(0, now - flower.born);
         const size = flower.size * (1 - (1 - Math.min(age / 450, 1)) ** 3);
         context.globalAlpha = Math.min(1, (BLOOM_MS - age) / 1200);
         context.fillStyle = flower.yellow ? yellow : white;

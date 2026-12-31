@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import hill from "@/assets/hero-hill.webp";
-import meadow from "@/assets/meadow.webp";
+import meadow from "@/assets/meadow-close.webp";
 import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
 import { termName } from "@/content/library";

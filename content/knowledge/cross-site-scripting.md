@@ -7,7 +7,6 @@ created: 2026-12-31
 updated: 2026-12-31
 difficulty: intermediate
 languages: [javascript]
-technologies: [react]
 tags: [security, http]
 related: [libraries/helmet, tools/zap]
 references:

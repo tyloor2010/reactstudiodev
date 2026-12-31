@@ -8,8 +8,8 @@ export function SiteFooter() {
   const { repositoryUrl, name } = library.site;
   return (
     <footer className="mx-auto max-w-[90rem] px-5 pt-24 pb-8 sm:px-10 lg:px-[4.375rem]">
-      <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(3,1fr)_0.8fr]">
-        <div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.2fr_repeat(3,1fr)_0.8fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 max-w-56 text-sm leading-tight">
             A free, open-source library for people who build software
