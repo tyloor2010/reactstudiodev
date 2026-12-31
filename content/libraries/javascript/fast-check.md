@@ -48,6 +48,7 @@ platforms:
   - Node.js
 related:
   - libraries/faker
+  - libraries/hypothesis
 ---
 
 ## How it works

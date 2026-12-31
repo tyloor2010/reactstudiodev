@@ -45,6 +45,8 @@ dependencies:
   - typing-extensions
 related:
   - knowledge/database-index
+  - libraries/alembic
+  - libraries/psycopg
 ---
 
 ## Usage
