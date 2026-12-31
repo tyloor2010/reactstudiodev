@@ -15,12 +15,12 @@
  *   uses: First use | Second use
  *   alt: jotai, valtio
  *   ---
- *   Explanation and examples in Markdown.
+ *   Explanation and examples in Markdown. Leave it empty to keep the text a page already has.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
-import { stringify } from "yaml";
+import { parse, stringify } from "yaml";
 
 import type { Term } from "../../src/content/types";
 import { eachOf, latestRelease, packageFacts, repositoryFacts, statusOf } from "./registry";
@@ -149,16 +149,18 @@ async function build({ id, fields, body }: ReturnType<typeof parseBatch>[number]
   const defaults = manager ? MANAGERS[manager] : null;
 
   const before = existing.get(id);
-  const created = before
-    ? /^created: (.*)$/m.exec(readFileSync(join(root, before), "utf8"))?.[1]
-    : undefined;
+  const [, oldFront = "", oldBody = ""] =
+    /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(
+      before ? readFileSync(join(root, before), "utf8") : "",
+    ) ?? [];
+  const old = (parse(oldFront) ?? {}) as { created?: string; related?: string[] };
   const front = {
     title: fields["title"],
     summary: fields["summary"],
     category,
     subcategory: subcategory || undefined,
     publication: "published",
-    created: created ?? today,
+    created: old.created ?? today,
     updated: today,
     featured: fields["featured"] === "true" || undefined,
     status,
@@ -194,7 +196,7 @@ async function build({ id, fields, body }: ReturnType<typeof parseBatch>[number]
     dependencies: (facts?.dependencies ?? []).slice(0, MAX_DEPENDENCIES),
     platforms: words(fields["platforms"]),
     alternatives: linked("alt"),
-    related: linked("rel"),
+    related: [...new Set([...(old.related ?? []), ...linked("rel")])],
   };
   const filled = Object.fromEntries(
     Object.entries(front).filter(
@@ -204,10 +206,12 @@ async function build({ id, fields, body }: ReturnType<typeof parseBatch>[number]
 
   const folder = type === "projects" ? category : (defaults?.folder ?? category);
   const file = before ?? join("content", type, folder, `${slug}.md`);
-  const opening = body.startsWith("##") ? "" : "## How it works\n\n";
+  // An entry without text of its own only updates the facts of an existing page.
+  const text = body || oldBody.trim();
+  const opening = text.startsWith("##") ? "" : "## How it works\n\n";
   mkdirSync(dirname(join(root, file)), { recursive: true });
   const yaml = stringify(filled, { lineWidth: 0, defaultStringType: "PLAIN" });
-  writeFileSync(join(root, file), `---\n${yaml}---\n\n${opening}${body}\n`);
+  writeFileSync(join(root, file), `---\n${yaml}---\n\n${opening}${text}\n`);
 }
 
 if (!existsSync(process.argv[2] ?? "")) throw new Error("Name the batch file to import");
