@@ -1,25 +1,52 @@
 ---
 title: SQLAlchemy
-summary: A Python toolkit for relational databases, with a SQL builder and an object-relational mapper.
-category: databases
+summary: A SQL toolkit for Python with a query language and an optional object mapper.
+category: database-engineering
+subcategory: orms
 publication: published
 created: 2026-12-31
 updated: 2026-12-31
+status: active
 license: MIT
-version: "2.1.10"
-supportedVersions: Python 3.11 and later
+version: 2.1.10
+released: 2026-12-04
+verified: 2026-12-31
+supportedVersions: Python >=3.11
 repositoryUrl: https://github.com/sqlalchemy/sqlalchemy
 websiteUrl: https://www.sqlalchemy.org
 documentationUrl: https://docs.sqlalchemy.org
-languages: [python, sql]
-technologies: [postgresql]
-tags: [relational-database, sql, orm]
-packages: [{ manager: pip, name: SQLAlchemy }]
-installation: [{ label: pip, command: python -m pip install SQLAlchemy }]
-dependencies: [typing-extensions]
-platforms: [Python]
-related: [knowledge/database-index]
+purpose: SQLAlchemy writes SQL from Python expressions and maps rows to classes. Both layers can be used separately, and the same code runs on several databases.
+solves:
+  - Building SQL from strings
+  - Moving between database systems
+  - Keeping objects and rows in step
+useCases:
+  - Web apps with a relational database
+  - Reports built from reusable queries
+languages:
+  - python
+technologies:
+  - postgresql
+  - mysql
+  - sqlite
+tags:
+  - orm
+  - sql
+  - database
+packages:
+  - manager: pip
+    name: sqlalchemy
+installation:
+  - label: pip
+    command: python -m pip install sqlalchemy
+  - label: uv
+    command: uv add sqlalchemy
+dependencies:
+  - typing-extensions
+related:
+  - knowledge/database-index
 ---
+
 ## Usage
 
 ```python

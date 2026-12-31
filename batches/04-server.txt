@@ -1,0 +1,1589 @@
+@@ libraries/zod
+title: Zod
+npm: zod
+in: backend-development/validation
+tags: validation, types, schema
+platforms: Browser, Node.js
+summary: Describe the shape of your data once, then check it while the app runs and get the TypeScript type for free.
+purpose: Zod checks data that arrives from outside your code. One schema gives both a runtime check and a static type, so the two can't drift apart.
+solves: TypeScript types that say nothing about real API responses | Repeating a type and a validation function | Unclear errors for bad input
+uses: Validating request bodies and form values | Checking environment variables at start-up | Parsing responses from other services
+alt: valibot, ajv
+rel: libraries/react-hook-form
+docs: https://zod.dev
+---
+
+@@ libraries/fastify
+title: Fastify
+npm: fastify
+in: backend-development/web-frameworks
+tech: nodejs
+tags: http, web-server, validation
+platforms: Node.js
+summary: A web framework for Node.js with schema-based validation, built-in logging and a plugin system.
+purpose: Fastify routes HTTP requests and uses JSON Schema to check input and serialize output. Plugins keep parts of an app separate from each other.
+solves: Validating every request by hand | Slow serialization of large JSON responses | Middleware that leaks into unrelated routes
+uses: JSON APIs | Services with strict input rules | Large servers split into plugins
+alt: express, hono, koa, nestjs
+docs: https://fastify.dev/docs/latest/
+---
+
+@@ libraries/helmet
+title: Helmet
+npm: helmet
+in: backend-development/backend-security
+tech: nodejs, express
+tags: security, http-headers
+platforms: Node.js
+summary: Sets HTTP response headers that switch on protections built into browsers.
+purpose: Helmet adds a set of security headers to every response of an Express app, with defaults that can be changed one by one.
+solves: Missing security headers | Remembering the syntax of a Content Security Policy
+uses: Express apps that serve HTML | Limiting which scripts a page may run
+rel: libraries/express
+docs: https://helmet.js.org
+---
+
+@@ libraries/commander
+title: Commander.js
+npm: commander
+in: systems-and-engineering/cli-development
+tech: nodejs
+tags: cli, terminal
+platforms: Node.js
+summary: Defines the commands, options and help text of a Node.js command-line program.
+purpose: Commander reads command-line arguments into typed options, runs the matching command and writes the help screen from your descriptions.
+solves: Parsing process.argv by hand | Help text that no longer matches the options
+uses: Project scripts with several commands | Published command-line tools
+docs: https://github.com/tj/commander.js#readme
+---
+
+@@ libraries/playwright
+title: Playwright
+npm: playwright
+in: testing-and-quality/end-to-end-testing
+tech: nodejs
+tags: testing, browser-automation
+platforms: Windows, macOS, Linux
+summary: Controls Chromium, Firefox and WebKit from code for tests, screenshots and browser automation.
+purpose: Playwright drives real browser engines through one API. It waits for elements to be ready before acting, which removes most fixed delays from tests.
+solves: Tests that fail at random because of timing | Checking a site in several browser engines | Repeating browser tasks by hand
+uses: End-to-end tests | Screenshots and PDF files | Automating a web page that has no API
+docs: https://playwright.dev/docs/library
+---
+
+@@ libraries/phaser
+title: Phaser
+npm: phaser
+in: game-development/2d-game-engines
+tech: webgl
+tags: game-development, 2d
+platforms: Browser
+summary: A 2D game framework for the browser with scenes, physics, input, sound and animation.
+purpose: Phaser provides the main loop, rendering and physics of a 2D game, so your code describes only the scenes and rules.
+solves: Writing a game loop, input and collision code | Loading and animating sprites
+uses: Browser games | Playable ads and lessons | Game prototypes
+docs: https://docs.phaser.io
+---
+
+@@ libraries/react-native
+title: React Native
+npm: react-native
+in: mobile-development/react-native
+tech: react, react-native
+tags: mobile, user-interface
+platforms: Android, iOS
+summary: Builds Android and iOS apps with React, using each platform's native interface components.
+purpose: React Native renders React components as native views. Most of the code is shared between platforms, and native code can be called where needed.
+solves: Writing the same app twice in two languages | Web views that don't feel native
+uses: Apps for both Android and iOS | Adding React screens to an existing native app
+docs: https://reactnative.dev/docs/getting-started
+---
+
+@@ libraries/requests
+title: Requests
+pip: requests
+in: python-development/http-clients
+tags: http, networking
+summary: A simple HTTP client for Python that handles query strings, JSON, sessions and TLS verification.
+purpose: Requests makes an HTTP call in one line and returns an object with the status, headers and body. Sessions keep cookies and reuse connections.
+solves: The low-level details of urllib | Repeating headers and cookies in each call
+uses: Scripts that call an API | Downloading files | Quick checks of a web service
+alt: httpx, aiohttp
+docs: https://requests.readthedocs.io
+---
+
+@@ libraries/scikit-learn
+title: scikit-learn
+pip: scikit-learn
+in: ai-and-machine-learning/machine-learning
+tech: numpy
+tags: machine-learning, classification, statistics
+summary: Classical machine learning for Python: classification, regression, clustering and model evaluation.
+purpose: scikit-learn gives many learning algorithms the same fit and predict methods, together with tools for preparing data and measuring results.
+solves: Comparing several algorithms on one dataset | Test data leaking into preparation steps | Measuring a model fairly
+uses: Predicting churn or prices from tables | Grouping similar customers | Teaching machine learning
+alt: xgboost
+rel: libraries/pandas, libraries/numpy
+docs: https://scikit-learn.org/stable/
+---
+
+@@ libraries/sqlalchemy
+title: SQLAlchemy
+pip: sqlalchemy
+in: database-engineering/orms
+tech: postgresql, mysql, sqlite
+tags: orm, sql, database
+summary: A SQL toolkit for Python with a query language and an optional object mapper.
+purpose: SQLAlchemy writes SQL from Python expressions and maps rows to classes. Both layers can be used separately, and the same code runs on several databases.
+solves: Building SQL from strings | Moving between database systems | Keeping objects and rows in step
+uses: Web apps with a relational database | Reports built from reusable queries
+rel: libraries/alembic, libraries/psycopg
+docs: https://docs.sqlalchemy.org
+---
+
+@@ libraries/express
+title: Express
+npm: express
+in: backend-development/web-frameworks
+tech: nodejs, express
+tags: http, web-server, middleware
+platforms: Node.js
+summary: A minimal web framework for Node.js built around routes and middleware.
+purpose: Express maps addresses to functions and passes each request through a chain of middleware. It leaves the choice of database, templates and structure to you.
+solves: Handling routes and request bodies with Node's bare HTTP module | Sharing steps such as authentication between routes
+uses: JSON APIs | Servers that need one of its many existing middleware packages | Learning how web servers work
+alt: fastify, koa, hono, nestjs
+rel: libraries/helmet, libraries/multer, knowledge/middleware
+docs: https://expressjs.com
+---
+Middleware runs in the order it is added. Each function answers the request or calls `next` to pass it on. A function with four parameters handles errors and belongs at the end. Since version 5, a rejected promise in a handler goes to the error handler by itself.
+
+## Example
+
+```ts
+import express, { type ErrorRequestHandler } from "express";
+
+const app = express();
+const books = new Map([["1", { id: "1", title: "The Trilogy" }]]);
+
+app.use(express.json({ limit: "100kb" }));
+
+app.get("/books/:id", (request, response) => {
+  const book = books.get(request.params.id);
+  if (!book) {
+    response.status(404).json({ error: "No book has this id" });
+    return;
+  }
+  response.json(book);
+});
+
+const onError: ErrorRequestHandler = (error, _request, response, _next) => {
+  console.error(error);
+  response.status(500).json({ error: "Something went wrong" });
+};
+app.use(onError);
+
+app.listen(3000, () => console.log("Listening on http://localhost:3000"));
+```
+
+@@ libraries/hono
+title: Hono
+npm: hono
+in: backend-development/web-frameworks
+tech: nodejs
+tags: http, web-server, edge
+platforms: Node.js, Deno, Bun, Edge runtimes
+summary: A small web framework based on web standards that runs on Node.js, Deno, Bun and edge platforms.
+purpose: Hono uses the standard Request and Response objects, so the same app runs on different JavaScript runtimes. Middleware for tasks such as CORS and tokens is included.
+solves: Rewriting a server to move between platforms | Large frameworks that start slowly on edge servers
+uses: APIs on edge platforms | Small services | Typed clients shared with a front end
+alt: express, fastify, koa
+docs: https://hono.dev/docs/
+---
+A handler receives a context, `c`, with the request and helpers for answering. Anything with a `fetch` method can serve the app; on Node.js, the `@hono/node-server` package connects it to the HTTP server. Routes, parameters and validated input are typed, and `hc` uses those types to build a client.
+
+## Example
+
+```ts
+import { Hono } from "hono";
+import { bearerAuth } from "hono/bearer-auth";
+import { cors } from "hono/cors";
+
+const app = new Hono();
+
+app.use("/api/*", cors({ origin: "https://app.example.com" }));
+app.use("/api/admin/*", bearerAuth({ token: process.env["ADMIN_TOKEN"] ?? crypto.randomUUID() }));
+
+app.get("/api/greeting/:name", (c) => c.json({ text: `Hello ${c.req.param("name")}` }));
+app.delete("/api/admin/cache", (c) => c.body(null, 204));
+app.notFound((c) => c.json({ error: "Not found" }, 404));
+
+// No server is needed to test it.
+const response = await app.request("/api/greeting/Mona");
+console.log(await response.json()); // { text: "Hello Mona" }
+
+export default app;
+```
+
+@@ libraries/koa
+title: Koa
+npm: koa
+in: backend-development/web-frameworks
+tech: nodejs
+tags: http, web-server, middleware
+platforms: Node.js
+summary: A small Node.js web framework where middleware is async functions wrapped around each other.
+purpose: Koa was started by the team behind Express. It contains only a core, and features such as routing and body parsing are separate packages.
+solves: Running code both before and after a handler | Error handling across async middleware
+uses: Services that choose each part themselves | Proxies and small APIs
+alt: express, fastify, hono
+docs: https://koajs.com
+---
+Each middleware receives the context and `next`. Awaiting `next` runs everything after it, and control then returns, which makes timing and error handling simple. The response is whatever `ctx.body` holds at the end: text, JSON, a stream or nothing.
+
+## Example
+
+```ts
+import Koa from "koa";
+
+const app = new Koa();
+
+app.use(async (ctx, next) => {
+  const started = performance.now();
+  try {
+    await next();
+  } catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: "Something went wrong" };
+    ctx.app.emit("error", error, ctx);
+  } finally {
+    ctx.set("X-Response-Time", `${Math.round(performance.now() - started)}ms`);
+  }
+});
+
+app.use((ctx) => {
+  if (ctx.path !== "/health") return;
+  ctx.body = { status: "ok", uptime: process.uptime() };
+});
+
+app.listen(3000);
+```
+
+@@ libraries/nestjs
+title: NestJS
+npm: @nestjs/core
+in: backend-development/web-frameworks
+tech: nodejs
+tags: http, dependency-injection, architecture
+platforms: Node.js
+summary: A structured Node.js framework with modules, controllers and dependency injection.
+purpose: NestJS gives large server apps a fixed structure. Classes declare what they need, and the framework creates and connects them. HTTP is handled by Express or Fastify underneath.
+solves: Server code with no agreed structure | Replacing a dependency in tests | Adding queues, sockets or GraphQL in the same style
+uses: Large APIs built by several people | Services that share modules | Teams used to Angular or Spring
+alt: fastify, express
+docs: https://docs.nestjs.com
+---
+Controllers handle routes, providers hold logic, and modules group them. A constructor parameter is enough to receive a provider. Guards, pipes and interceptors run around handlers for permissions, validation and transformation. Decorators need `experimentalDecorators` and `emitDecoratorMetadata` in the TypeScript settings.
+
+## Example
+
+```ts
+import "reflect-metadata";
+import { Controller, Get, Injectable, Module, NotFoundException, Param } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+@Injectable()
+class BooksService {
+  private readonly books = new Map([["1", { id: "1", title: "Season of Migration" }]]);
+
+  find(id: string) {
+    const book = this.books.get(id);
+    if (!book) throw new NotFoundException(`No book has the id ${id}`);
+    return book;
+  }
+}
+
+@Controller("books")
+class BooksController {
+  constructor(private readonly books: BooksService) {}
+
+  @Get(":id")
+  getBook(@Param("id") id: string) {
+    return this.books.find(id);
+  }
+}
+
+@Module({ controllers: [BooksController], providers: [BooksService] })
+class AppModule {}
+
+const app = await NestFactory.create(AppModule);
+await app.listen(3000);
+```
+
+@@ libraries/trpc
+title: tRPC
+npm: @trpc/server
+in: backend-development/api-development
+tech: nodejs
+tags: api, types, rpc
+summary: Calls server functions from a TypeScript client with full types and no generated code.
+purpose: tRPC shares the types of your server's procedures with the client. Changing a procedure shows an error at once wherever the client uses it.
+solves: Client types that no longer match the server | Writing and generating API descriptions for a private API
+uses: Apps whose client and server are both TypeScript | Monorepos with several front ends
+rel: libraries/zod
+docs: https://trpc.io/docs
+---
+A router is an object of procedures. Queries read, mutations change, and `input` accepts a schema from Zod or a similar library. The client imports only the router's type, so no server code reaches the browser. For a public API used from other languages, REST or GraphQL fits better.
+
+## Example
+
+```ts
+import { TRPCError, initTRPC } from "@trpc/server";
+import { z } from "zod";
+
+const t = initTRPC.context<{ userId: string | null }>().create();
+
+const signedIn = t.procedure.use(({ ctx, next }) => {
+  if (!ctx.userId) throw new TRPCError({ code: "UNAUTHORIZED" });
+  return next({ ctx: { userId: ctx.userId } });
+});
+
+const notes: { owner: string; text: string }[] = [];
+
+export const appRouter = t.router({
+  listNotes: signedIn.query(({ ctx }) => notes.filter((note) => note.owner === ctx.userId)),
+  addNote: signedIn
+    .input(z.object({ text: z.string().min(1).max(500) }))
+    .mutation(({ ctx, input }) => {
+      const note = { owner: ctx.userId, text: input.text };
+      notes.push(note);
+      return note;
+    }),
+});
+export type AppRouter = typeof appRouter;
+
+const caller = appRouter.createCaller({ userId: "mona" });
+await caller.addNote({ text: "Buy coffee" });
+console.log(await caller.listNotes());
+```
+
+@@ libraries/graphql-yoga
+title: GraphQL Yoga
+npm: graphql-yoga
+in: backend-development/graphql
+tech: graphql, nodejs
+tags: graphql, api, subscriptions
+platforms: Node.js, Deno, Bun, Edge runtimes
+summary: A GraphQL server with subscriptions, file uploads and a built-in explorer page.
+purpose: GraphQL Yoga serves a GraphQL schema over HTTP with sensible defaults. It works in any runtime that supports the standard Request and Response objects.
+solves: Setting up parsing, errors and an explorer for a GraphQL endpoint | Live updates over plain HTTP
+uses: GraphQL APIs for web and mobile apps | Adding GraphQL to an existing server
+rel: libraries/apollo-client, libraries/urql
+docs: https://the-guild.dev/graphql/yoga-server/docs
+---
+`createSchema` joins type definitions with resolvers. The context is created for each request and is where the current user and database belong. Unexpected errors are hidden from clients; throw a `GraphQLError` for messages they should see. Plugins add caching, limits and authentication.
+
+## Example
+
+```ts
+import { createServer } from "node:http";
+import { GraphQLError } from "graphql";
+import { createSchema, createYoga } from "graphql-yoga";
+
+const books = [{ id: "1", title: "Palace Walk", year: 1956 }];
+
+const yoga = createYoga({
+  schema: createSchema({
+    typeDefs: /* GraphQL */ `
+      type Book {
+        id: ID!
+        title: String!
+        year: Int!
+      }
+      type Query {
+        book(id: ID!): Book!
+      }
+    `,
+    resolvers: {
+      Query: {
+        book: (_parent, args: { id: string }) => {
+          const book = books.find((item) => item.id === args.id);
+          if (!book) throw new GraphQLError(`No book has the id ${args.id}`);
+          return book;
+        },
+      },
+    },
+  }),
+});
+
+createServer(yoga).listen(4000, () => console.log("Open http://localhost:4000/graphql"));
+```
+
+@@ libraries/socket-io
+title: Socket.IO
+npm: socket.io
+in: backend-development/websockets
+tech: nodejs, websocket
+tags: websocket, realtime
+platforms: Node.js
+summary: Two-way events between server and browser, with reconnection, rooms and a fallback for blocked WebSockets.
+purpose: Socket.IO sends named events over WebSocket or HTTP. It reconnects by itself and can broadcast to groups of clients called rooms.
+solves: Reconnecting after the network drops | Sending a message to one group of clients | Networks that block WebSockets
+uses: Chat and presence | Live dashboards | Shared editing and games
+alt: ws
+docs: https://socket.io/docs/v4/
+---
+Socket.IO has its own protocol on top of WebSocket, so clients need its client library; a plain WebSocket can't connect. By default, an event sent while a client is away is lost, so store anything important and send it again after reconnecting. Several servers share rooms through an adapter such as Redis.
+
+## Example
+
+```ts
+import { createServer } from "node:http";
+import { Server } from "socket.io";
+
+interface ClientEvents {
+  join: (room: string) => void;
+  message: (room: string, text: string, saved: (id: string) => void) => void;
+}
+interface ServerEvents {
+  message: (id: string, text: string) => void;
+}
+
+const http = createServer();
+const io = new Server<ClientEvents, ServerEvents>(http, {
+  cors: { origin: "https://app.example.com" },
+});
+
+io.on("connection", (socket) => {
+  socket.on("join", (room) => void socket.join(room));
+  socket.on("message", (room, text, saved) => {
+    if (!socket.rooms.has(room)) return;
+    const id = crypto.randomUUID();
+    socket.to(room).emit("message", id, text);
+    saved(id);
+  });
+});
+
+http.listen(3000);
+```
+
+@@ libraries/ws
+title: ws
+npm: ws
+in: backend-development/websockets
+tech: nodejs, websocket
+tags: websocket, realtime, lightweight
+platforms: Node.js
+summary: A plain WebSocket server and client for Node.js.
+purpose: ws implements the WebSocket protocol and little else. Any standard client, including the browser's own WebSocket, can connect to it.
+solves: Accepting WebSocket connections in Node.js | Overhead of a larger messaging library
+uses: Streaming prices or logs | Bridges to devices and other services | Building your own protocol
+alt: socket-io
+docs: https://github.com/websockets/ws/tree/master/doc
+---
+Rooms, reconnection and message formats are left to you. A connection can die without closing, so servers send a ping regularly and end connections that don't answer. Browsers don't apply CORS to WebSockets, so check the `Origin` header and authenticate during the upgrade.
+
+## Example
+
+A server that sends each message to everyone else and removes dead connections.
+
+```ts
+import { WebSocket, WebSocketServer } from "ws";
+
+const server = new WebSocketServer({ port: 8080, maxPayload: 64 * 1024 });
+const alive = new WeakSet<WebSocket>();
+
+server.on("connection", (socket) => {
+  alive.add(socket);
+  socket.on("pong", () => alive.add(socket));
+  socket.on("error", console.error);
+  socket.on("message", (data, isBinary) => {
+    for (const client of server.clients) {
+      if (client !== socket && client.readyState === WebSocket.OPEN) {
+        client.send(data, { binary: isBinary });
+      }
+    }
+  });
+});
+
+setInterval(() => {
+  for (const client of server.clients) {
+    if (!alive.delete(client)) client.terminate();
+    else client.ping();
+  }
+}, 30_000);
+```
+
+@@ libraries/bullmq
+title: BullMQ
+npm: bullmq
+in: backend-development/background-jobs
+tech: nodejs, redis
+tags: queue, jobs, redis
+platforms: Node.js
+summary: A job queue for Node.js on Redis, with retries, delays, priorities and repeated jobs.
+purpose: BullMQ moves slow work out of a web request. One process adds jobs to Redis and another runs them, so work survives a restart.
+solves: Requests that wait for slow work | Work lost when a server restarts | Limiting how often an outside service is called
+uses: Sending email | Processing images and video | Scheduled reports
+alt: node-cron
+rel: libraries/ioredis
+docs: https://docs.bullmq.io
+---
+A `Queue` adds jobs and a `Worker` runs them; they usually live in different processes. A job that throws is retried according to its options. A job may run more than once after a crash, so make its effect safe to repeat. Redis must be set to never evict keys, or waiting jobs can disappear.
+
+## Example
+
+```ts
+import { Queue, Worker } from "bullmq";
+
+const connection = { host: "localhost", port: 6379 };
+
+interface Receipt {
+  orderId: string;
+  email: string;
+}
+
+const receipts = new Queue<Receipt>("receipts", { connection });
+
+export function queueReceipt(receipt: Receipt) {
+  return receipts.add("send", receipt, {
+    jobId: `receipt-${receipt.orderId}`,
+    attempts: 5,
+    backoff: { type: "exponential", delay: 2000 },
+    removeOnComplete: 1000,
+  });
+}
+
+const worker = new Worker<Receipt>(
+  "receipts",
+  async (job) => {
+    console.log(`Sending order ${job.data.orderId} to ${job.data.email}`);
+  },
+  { connection, concurrency: 5 },
+);
+worker.on("failed", (job, error) => console.error(job?.id, error.message));
+```
+
+@@ libraries/node-cron
+title: node-cron
+npm: node-cron
+in: backend-development/scheduling
+tech: nodejs
+tags: scheduling, cron
+platforms: Node.js
+summary: Runs functions in a Node.js process on a cron schedule.
+purpose: node-cron keeps a timer inside your running app and calls a function at the times a cron expression describes, in any time zone.
+solves: Setting up system cron for one small task | Schedules that must follow a certain time zone
+uses: Nightly cleanup | Refreshing a cache every few minutes
+alt: bullmq
+docs: https://nodecron.com
+---
+The schedule lives in memory: a run that falls while the app is down is skipped, and each copy of the app runs its own. For work that must happen exactly once across servers, use a queue such as BullMQ. An optional sixth field at the start sets seconds.
+
+## Example
+
+```ts
+import cron from "node-cron";
+
+let running = false;
+
+cron.schedule(
+  "30 2 * * *",
+  async () => {
+    if (running) return;
+    running = true;
+    try {
+      console.log("Removing expired sessions");
+    } finally {
+      running = false;
+    }
+  },
+  { timezone: "Africa/Cairo" },
+);
+```
+
+@@ libraries/jose
+title: jose
+npm: jose
+in: cybersecurity/cryptography
+tags: security, jwt, encryption
+platforms: Browser, Node.js, Deno, Bun, Edge runtimes
+summary: Signs, verifies and encrypts JSON Web Tokens with the platform's own cryptography.
+purpose: jose implements the JWT, JWS, JWE and JWK standards without dependencies. It works in browsers and on servers, including edge platforms.
+solves: Checking tokens from an identity provider | Token libraries that only run on Node.js
+uses: Verifying sign-in tokens in an API | Issuing short-lived tokens between services | Encrypting small payloads
+rel: libraries/passport
+docs: https://github.com/panva/jose#readme
+---
+`jwtVerify` checks the signature, expiry and any claims you name, and throws if one is wrong. Always pass the expected issuer and audience; a valid signature alone doesn't mean the token was meant for you. `createRemoteJWKSet` downloads a provider's public keys and caches them. A signed token can be read by anyone, so never put secrets in it.
+
+## Example
+
+```ts
+import { SignJWT, createRemoteJWKSet, jwtVerify } from "jose";
+
+const secret = new TextEncoder().encode(process.env["JWT_SECRET"]);
+
+export function issueToken(userId: string) {
+  return new SignJWT({ scope: "orders:read" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(userId)
+    .setIssuer("https://auth.example.com")
+    .setAudience("orders-api")
+    .setIssuedAt()
+    .setExpirationTime("10m")
+    .sign(secret);
+}
+
+const keys = createRemoteJWKSet(new URL("https://login.example.com/.well-known/jwks.json"));
+
+export async function readProviderToken(token: string) {
+  const { payload } = await jwtVerify(token, keys, {
+    issuer: "https://login.example.com",
+    audience: "orders-api",
+  });
+  return payload.sub;
+}
+```
+
+@@ libraries/passport
+title: Passport
+npm: passport
+in: backend-development/authentication
+tech: nodejs, express
+tags: authentication, middleware
+platforms: Node.js
+summary: Sign-in middleware for Express with separate strategies for passwords, OAuth and other methods.
+purpose: Passport turns each way of signing in into a strategy with the same interface. The app chooses strategies and decides what a user is.
+solves: Different code for each sign-in provider | Connecting sign-in to Express sessions
+uses: Express apps with password sign-in | Adding Google or GitHub sign-in to an existing app
+rel: libraries/express, libraries/argon2
+docs: https://www.passportjs.org/docs/
+---
+A strategy checks credentials and calls back with a user, or `false`. `passport.authenticate` is the middleware that runs it. With sessions, `serializeUser` chooses what to store and `deserializeUser` loads the user again. Passport doesn't store users, hash passwords or send email. Each strategy is a separate package.
+
+## Example
+
+```ts
+import express from "express";
+import passport from "passport";
+import { Strategy as LocalStrategy } from "passport-local";
+
+interface Account {
+  id: string;
+  email: string;
+}
+
+declare function checkPassword(email: string, password: string): Promise<Account | null>;
+
+passport.use(
+  new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
+    checkPassword(email, password).then(
+      (account) => done(null, account ?? false),
+      (error: unknown) => done(error),
+    );
+  }),
+);
+
+const app = express();
+app.use(express.json());
+app.post("/sign-in", passport.authenticate("local", { session: false }), (request, response) => {
+  response.json({ user: request.user });
+});
+app.listen(3000);
+```
+
+@@ libraries/argon2
+title: node-argon2
+npm: argon2
+in: cybersecurity/cryptography
+tech: nodejs
+tags: security, passwords, hashing
+platforms: Node.js
+summary: Hashes and checks passwords with Argon2 in Node.js.
+purpose: Argon2 is a password hash that needs a set amount of memory and time, which makes guessing on graphics cards expensive. This package binds the reference C code to Node.js.
+solves: Storing passwords safely | Choosing salts and hash formats by hand
+uses: Password sign-in | Upgrading old password hashes when people sign in
+rel: libraries/passport
+docs: https://github.com/ranisalt/node-argon2#readme
+---
+`hash` creates a random salt and returns one string that contains the algorithm, settings, salt and hash, so nothing else needs storing. `verify` reads the settings from that string. `needsRehash` tells you when a stored hash uses weaker settings than you want now. Hashing is slow by design, so limit how many sign-in attempts are accepted.
+
+## Example
+
+```ts
+import argon2 from "argon2";
+
+const options = { type: argon2.argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1 };
+
+export const hashPassword = (password: string) => argon2.hash(password, options);
+
+export async function checkPassword(stored: string, password: string) {
+  const valid = await argon2.verify(stored, password);
+  return { valid, upgrade: valid && argon2.needsRehash(stored, options) };
+}
+
+const stored = await hashPassword("correct horse battery staple");
+console.log(await checkPassword(stored, "wrong")); // { valid: false, upgrade: false }
+```
+
+@@ libraries/multer
+title: Multer
+npm: multer
+in: backend-development/file-processing
+tech: nodejs, express
+tags: uploads, middleware
+platforms: Node.js
+summary: Express middleware that receives files uploaded through a form.
+purpose: Multer reads multipart form data, saves files to disk or memory, and puts their details on the request.
+solves: Parsing multipart bodies | Refusing files that are too large or of the wrong type
+uses: Profile pictures | Document uploads | Import forms for CSV files
+rel: libraries/express, libraries/sharp
+docs: https://github.com/expressjs/multer#readme
+---
+Set limits for size and count, because without them one request can fill the disk or memory. The file name and type come from the visitor's browser and can't be trusted: choose your own name and check the content after saving. Add the middleware only to routes that accept files.
+
+## Example
+
+```ts
+import express from "express";
+import multer from "multer";
+
+const upload = multer({
+  dest: "uploads/",
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (_request, file, accept) => {
+    accept(null, ["image/png", "image/jpeg"].includes(file.mimetype));
+  },
+});
+
+const app = express();
+app.post("/avatar", upload.single("avatar"), (request, response) => {
+  if (!request.file) {
+    response.status(400).json({ error: "Send a PNG or JPEG image" });
+    return;
+  }
+  response.status(201).json({ id: request.file.filename, bytes: request.file.size });
+});
+app.listen(3000);
+```
+
+@@ libraries/sharp
+title: sharp
+npm: sharp
+in: backend-development/file-processing
+tech: nodejs
+tags: images, performance
+platforms: Node.js
+summary: Resizes and converts images in Node.js, including to WebP and AVIF.
+purpose: sharp uses the libvips image library to process images quickly with little memory. It reads and writes the common web formats.
+solves: Sending large photos to small screens | Slow image work in pure JavaScript
+uses: Thumbnails for uploads | Responsive images during a build | Removing location data from photos
+rel: libraries/multer
+docs: https://sharp.pixelplumbing.com
+---
+Operations are chained and run when the output is requested, away from the main thread. Metadata such as location is removed unless you keep it, so apply the photo's orientation first with `autoOrient`. Prebuilt binaries are installed for common systems.
+
+## Example
+
+```ts
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+
+export async function createSizes(input: Buffer, folder: string) {
+  await mkdir(folder, { recursive: true });
+  const image = sharp(input, { limitInputPixels: 50_000_000 }).autoOrient();
+
+  return Promise.all(
+    [320, 960, 1920].map(async (width) => {
+      const file = join(folder, `${width}.webp`);
+      const info = await image
+        .clone()
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 78 })
+        .toFile(file);
+      return { file, width: info.width, height: info.height, bytes: info.size };
+    }),
+  );
+}
+```
+
+@@ libraries/nodemailer
+title: Nodemailer
+npm: nodemailer
+in: backend-development/email
+tech: nodejs
+tags: email, smtp
+platforms: Node.js
+summary: Sends email from Node.js through any SMTP server, with HTML, attachments and signing.
+purpose: Nodemailer builds a valid email message and hands it to a mail server. It has no dependencies.
+solves: The details of the email format | Connecting to a mail provider without its own library
+uses: Password resets and receipts | Reports with an attached file
+docs: https://nodemailer.com
+---
+A transport describes the mail server and can be reused for many messages; `pool` keeps connections open. Include a plain text version next to the HTML one. Whether a message reaches the inbox depends on the SPF, DKIM and DMARC records of the sending domain, not on this library.
+
+## Example
+
+```ts
+import nodemailer from "nodemailer";
+
+const transport = nodemailer.createTransport({
+  host: process.env["SMTP_HOST"],
+  port: 465,
+  secure: true,
+  pool: true,
+  auth: { user: process.env["SMTP_USER"], pass: process.env["SMTP_PASSWORD"] },
+});
+
+export async function sendInvoice(to: string, number: string, pdf: Buffer) {
+  const info = await transport.sendMail({
+    from: '"Example Shop" <billing@example.com>',
+    to,
+    subject: `Invoice ${number}`,
+    text: `Your invoice ${number} is attached.`,
+    html: `<p>Your invoice <strong>${number}</strong> is attached.</p>`,
+    attachments: [{ filename: `${number}.pdf`, content: pdf }],
+  });
+  return info.messageId;
+}
+```
+
+@@ libraries/pino
+title: Pino
+npm: pino
+in: backend-development/logging
+tech: nodejs
+tags: logging, performance
+platforms: Node.js
+summary: A fast logger for Node.js that writes one JSON object per line.
+purpose: Pino writes structured logs with little cost to the running app. Formatting and sending them elsewhere happens in a separate thread or process.
+solves: Logs that can't be searched by field | Logging that slows down a busy server | Passwords that end up in logs
+uses: Web servers and workers | Sending logs to a central system
+alt: winston
+docs: https://getpino.io
+---
+Pass an object first and a message second; the object's fields become searchable. `child` creates a logger that repeats fields such as a request ID. `redact` hides values by path. For readable output while developing, use the `pino-pretty` package.
+
+## Example
+
+```ts
+import pino from "pino";
+
+const logger = pino({
+  level: process.env["LOG_LEVEL"] ?? "info",
+  redact: ["user.password", "headers.authorization"],
+});
+
+export function handleOrder(orderId: string) {
+  const log = logger.child({ orderId });
+  log.info({ items: 3 }, "order received");
+  try {
+    throw new Error("Card declined");
+  } catch (error) {
+    log.error({ err: error }, "payment failed");
+  }
+}
+
+handleOrder("A-1042");
+logger.info({ user: { name: "Mona", password: "hidden" } }, "signed in");
+```
+
+@@ libraries/winston
+title: Winston
+npm: winston
+in: backend-development/logging
+tech: nodejs
+tags: logging
+platforms: Node.js
+summary: A Node.js logger that sends each message to several destinations in different formats.
+purpose: Winston separates the message, its format and its destination. One logger can write readable text to the terminal and JSON to a file.
+solves: Different log formats for development and production | Sending only errors to a separate file
+uses: Apps that log to several places | Older projects that already use it
+alt: pino
+docs: https://github.com/winstonjs/winston#readme
+---
+A transport is a destination with its own level and format. Formats are combined in order, so `timestamp` must come before the one that prints. `errors({ stack: true })` is needed to keep the stack of an error.
+
+## Example
+
+```ts
+import winston from "winston";
+
+const { combine, colorize, errors, json, printf, timestamp } = winston.format;
+
+const logger = winston.createLogger({
+  level: "info",
+  format: combine(errors({ stack: true }), timestamp(), json()),
+  defaultMeta: { service: "orders" },
+  transports: [
+    new winston.transports.File({ filename: "errors.log", level: "error" }),
+    new winston.transports.Console({
+      format: combine(
+        colorize(),
+        printf(({ level, message, timestamp }) => `${timestamp} ${level} ${message}`),
+      ),
+    }),
+  ],
+});
+
+logger.info("Server started", { port: 3000 });
+logger.error("Could not save the order", { orderId: "A-1042" });
+```
+
+@@ libraries/valibot
+title: Valibot
+npm: valibot
+in: backend-development/validation
+tags: validation, types, schema, lightweight
+platforms: Browser, Node.js
+summary: Schema validation made of small functions, so only the checks you use are bundled.
+purpose: Valibot checks unknown data and derives TypeScript types from the schema. Its design suits code that is sent to the browser.
+solves: Validation that adds too much to a page's download | Repeating a type and its check
+uses: Forms and other browser code | Edge functions with small size limits
+alt: zod, ajv
+docs: https://valibot.dev/guides/introduction/
+---
+A schema is a plain object made by a function, and `pipe` adds further checks and changes in order. `safeParse` returns either the output or a list of issues, and `parse` throws. `flatten` groups issues by field, which is convenient for forms.
+
+## Example
+
+```ts
+import * as v from "valibot";
+
+const SignUp = v.object({
+  email: v.pipe(v.string(), v.trim(), v.toLowerCase(), v.email("Enter a valid email")),
+  age: v.pipe(v.number(), v.integer(), v.minValue(18, "You must be 18 or older")),
+  newsletter: v.optional(v.boolean(), false),
+});
+type SignUp = v.InferOutput<typeof SignUp>;
+
+const result = v.safeParse(SignUp, { email: " Mona@Example.com ", age: 16 });
+if (result.success) {
+  const account: SignUp = result.output;
+  console.log(account.email);
+} else {
+  console.log(v.flatten(result.issues).nested); // { age: ["You must be 18 or older"] }
+}
+```
+
+@@ libraries/ajv
+title: Ajv
+npm: ajv
+in: backend-development/validation
+tags: validation, json-schema
+platforms: Browser, Node.js
+summary: A JSON Schema validator that compiles each schema into a JavaScript function.
+purpose: Ajv checks data against the JSON Schema standard, which other languages and tools such as OpenAPI also understand.
+solves: Sharing validation rules between languages | Checking many messages quickly with the same schema
+uses: API gateways and web frameworks | Checking configuration files | Contracts between services
+alt: zod, valibot
+docs: https://ajv.js.org/guide/getting-started.html
+---
+Compile a schema once and reuse the function. After a failed check, its errors are on the function's `errors` property. By default it stops at the first error; `allErrors` collects them all, which is best avoided for untrusted input. Formats such as `email` come from the `ajv-formats` package. Compiling generates code, so a strict Content Security Policy needs schemas compiled ahead of time.
+
+## Example
+
+```ts
+import { Ajv, type JSONSchemaType } from "ajv";
+
+interface Settings {
+  retries: number;
+  region: string;
+}
+
+const schema: JSONSchemaType<Settings> = {
+  type: "object",
+  properties: {
+    retries: { type: "integer", minimum: 0, maximum: 10 },
+    region: { type: "string", enum: ["eu", "us", "me"] },
+  },
+  required: ["retries", "region"],
+  additionalProperties: false,
+};
+
+const ajv = new Ajv();
+const isSettings = ajv.compile(schema);
+const input: unknown = JSON.parse('{ "retries": 20, "region": "eu" }');
+
+if (isSettings(input)) console.log(input.region);
+else console.log(ajv.errorsText(isSettings.errors)); // data/retries must be <= 10
+```
+
+@@ libraries/lru-cache
+title: lru-cache
+npm: lru-cache
+in: backend-development/caching
+tags: cache, performance
+platforms: Browser, Node.js
+summary: An in-memory cache that removes the least recently used items when it is full.
+purpose: lru-cache keeps recent values in memory within a limit you set. It can also expire them by age and load missing ones.
+solves: A cache that grows until memory runs out | Many requests loading the same missing value at once
+uses: Results of slow queries | Parsed files and compiled templates
+rel: libraries/ioredis, snippets/lru-cache
+docs: https://isaacs.github.io/node-lru-cache/
+---
+Set a limit by count with `max`, by total size with `maxSize`, or by age with `ttl`. `fetch` joins simultaneous requests for one key and can return the old value while a new one loads. The cache belongs to one process: other servers don't see it, and it is empty after a restart.
+
+## Example
+
+```ts
+import { LRUCache } from "lru-cache";
+
+interface Rate {
+  currency: string;
+  value: number;
+}
+
+const rates = new LRUCache<string, Rate>({
+  max: 200,
+  ttl: 60_000,
+  allowStale: true,
+  fetchMethod: async (currency, _stale, { signal }) => {
+    const response = await fetch(`https://rates.example.com/${currency}`, { signal });
+    if (!response.ok) throw new Error(`No rate for ${currency}`);
+    return (await response.json()) as Rate;
+  },
+});
+
+export async function convert(amount: number, currency: string) {
+  const rate = await rates.fetch(currency);
+  if (!rate) throw new Error(`No rate for ${currency}`);
+  return amount * rate.value;
+}
+```
+
+@@ libraries/ioredis
+title: ioredis
+npm: ioredis
+in: database-engineering/redis
+tech: redis, nodejs
+tags: redis, cache, database
+platforms: Node.js
+summary: A Redis client for Node.js with support for clusters, sentinels, pipelines and Lua scripts.
+purpose: ioredis sends Redis commands and returns promises. It reconnects by itself and follows a cluster as it changes.
+solves: Many round trips for related commands | Reconnecting after Redis restarts
+uses: Shared caches | Counters and rate limits | Locks and queues
+rel: libraries/bullmq
+docs: https://github.com/redis/ioredis#readme
+---
+Commands sent while disconnected wait in a queue by default. `pipeline` sends several commands together, and `multi` also makes them run as one unit. A connection that subscribes to channels can't run other commands, so give it its own client. The project's own page recommends the `redis` package for new projects.
+
+## Example
+
+A limit of 100 calls per minute for each user.
+
+```ts
+import { Redis } from "ioredis";
+
+const redis = new Redis(process.env["REDIS_URL"] ?? "redis://localhost:6379");
+
+export async function allow(userId: string, limit = 100) {
+  const minute = Math.floor(Date.now() / 60_000);
+  const key = `limit:${userId}:${minute}`;
+  const results = await redis.multi().incr(key).expire(key, 120).exec();
+  const count = Number(results?.[0]?.[1] ?? 0);
+  return { allowed: count <= limit, remaining: Math.max(0, limit - count) };
+}
+
+console.log(await allow("mona"));
+await redis.quit();
+```
+
+@@ libraries/drizzle-orm
+title: Drizzle ORM
+npm: drizzle-orm
+in: database-engineering/orms
+tech: postgresql, mysql, sqlite, nodejs
+tags: orm, sql, types, database
+summary: Typed SQL queries for TypeScript that stay close to SQL itself.
+purpose: Drizzle describes tables in TypeScript and builds queries that read like SQL. The types of the results follow from the tables and the chosen columns.
+solves: Query results without types | Tools that hide the SQL that runs
+uses: TypeScript apps on PostgreSQL, MySQL or SQLite | Serverless functions that need a small library
+alt: kysely, mongoose
+docs: https://orm.drizzle.team/docs/overview
+---
+The same table definitions serve queries and migrations, which the separate `drizzle-kit` package generates. You choose the database driver and pass it in. Values are always sent as parameters, including those inside the `sql` template.
+
+## Example
+
+```ts
+import Database from "better-sqlite3";
+import { desc, eq, sql } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/better-sqlite3";
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+const authors = sqliteTable("authors", {
+  id: integer("id").primaryKey(),
+  name: text("name").notNull(),
+});
+const books = sqliteTable("books", {
+  id: integer("id").primaryKey(),
+  title: text("title").notNull(),
+  authorId: integer("author_id")
+    .notNull()
+    .references(() => authors.id),
+});
+
+const db = drizzle({ client: new Database("library.db") });
+
+export const booksPerAuthor = db
+  .select({ name: authors.name, total: sql<number>`count(${books.id})` })
+  .from(authors)
+  .leftJoin(books, eq(books.authorId, authors.id))
+  .groupBy(authors.id)
+  .orderBy(desc(sql`count(${books.id})`))
+  .all();
+```
+
+@@ libraries/kysely
+title: Kysely
+npm: kysely
+in: database-engineering/query-builders
+tech: postgresql, mysql, sqlite, nodejs
+tags: sql, types, database
+summary: A SQL query builder for TypeScript that checks table names, columns and results.
+purpose: Kysely builds SQL from a TypeScript description of your database. It doesn't manage models or connections beyond that, so what you write is what runs.
+solves: Misspelled columns found only at runtime | SQL strings joined together by hand
+uses: Complex reports | Projects that want typed SQL without an object mapper
+alt: drizzle-orm, knex
+docs: https://kysely.dev/docs/getting-started
+---
+The database is described by an interface with one entry per table. `Generated` marks columns the database fills in, so inserts may leave them out. Each call returns a new query, so conditions can be added step by step. Other tools can generate the interface from an existing database.
+
+## Example
+
+```ts
+import { Kysely, PostgresDialect, type Generated } from "kysely";
+import { Pool } from "pg";
+
+interface Database {
+  orders: {
+    id: Generated<number>;
+    customer: string;
+    total: number;
+    created_at: Generated<Date>;
+  };
+}
+
+const db = new Kysely<Database>({
+  dialect: new PostgresDialect({
+    pool: new Pool({ connectionString: process.env["DATABASE_URL"] }),
+  }),
+});
+
+export async function topCustomers(since: Date, minimum?: number) {
+  let query = db
+    .selectFrom("orders")
+    .select(({ fn }) => ["customer", fn.sum<string>("total").as("spent")])
+    .where("created_at", ">=", since)
+    .groupBy("customer")
+    .orderBy("spent", "desc")
+    .limit(10);
+  if (minimum !== undefined) query = query.where("total", ">=", minimum);
+  return query.execute();
+}
+```
+
+@@ libraries/knex
+title: Knex.js
+npm: knex
+in: database-engineering/query-builders
+tech: postgresql, mysql, sqlite, nodejs
+tags: sql, migrations, database
+platforms: Node.js
+summary: A SQL query builder for Node.js with migrations, seeds and transactions.
+purpose: Knex builds SQL for several databases with one API, and includes a command-line tool for changing the database structure over time.
+solves: Different SQL dialects | Tracking changes to a database structure
+uses: Node.js services with a relational database | Migrations for a project that uses another query tool
+alt: kysely, drizzle-orm
+docs: https://knexjs.org/guide/
+---
+A query runs when it is awaited. Use `transaction` to make several statements succeed or fail together; throwing inside it undoes them. Never build `raw` SQL from user input without bindings. The library also manages a pool of connections, which `destroy` closes.
+
+## Example
+
+```ts
+import knex from "knex";
+
+const db = knex({ client: "pg", connection: process.env["DATABASE_URL"] });
+
+export async function transfer(from: number, to: number, amount: number) {
+  await db.transaction(async (trx) => {
+    const changed = await trx("accounts")
+      .where({ id: from })
+      .andWhere("balance", ">=", amount)
+      .decrement("balance", amount);
+    if (changed !== 1) throw new Error("There isn't enough money in this account");
+    await trx("accounts").where({ id: to }).increment("balance", amount);
+    await trx("transfers").insert({ from_id: from, to_id: to, amount });
+  });
+}
+```
+
+@@ libraries/node-postgres
+title: node-postgres
+npm: pg
+in: database-engineering/database-drivers
+tech: postgresql, nodejs
+tags: postgresql, database, sql
+platforms: Node.js
+summary: The PostgreSQL driver most Node.js tools build on, with pooling, parameters and streaming.
+purpose: node-postgres connects to PostgreSQL and runs SQL you write yourself. Many object mappers and query builders use it underneath.
+solves: Opening a new connection for every request | SQL injection through joined strings
+uses: Services that prefer plain SQL | The driver behind another query tool | Listening for database notifications
+alt: kysely, drizzle-orm
+docs: https://node-postgres.com
+---
+Use one `Pool` per process and pass values as parameters. A transaction needs a single client: take it from the pool and always release it, even after an error. PostgreSQL's `bigint` and `numeric` arrive as strings, because JavaScript numbers can't hold every value.
+
+## Example
+
+```ts
+import { Pool } from "pg";
+
+const pool = new Pool({ connectionString: process.env["DATABASE_URL"], max: 10 });
+
+export async function reserve(productId: number, quantity: number) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const { rows } = await client.query<{ stock: number }>(
+      "UPDATE products SET stock = stock - $2 WHERE id = $1 AND stock >= $2 RETURNING stock",
+      [productId, quantity],
+    );
+    if (rows.length === 0) throw new Error("Not enough stock");
+    await client.query("INSERT INTO reservations (product_id, quantity) VALUES ($1, $2)", [
+      productId,
+      quantity,
+    ]);
+    await client.query("COMMIT");
+    return rows[0]?.stock;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+```
+
+@@ libraries/better-sqlite3
+title: better-sqlite3
+npm: better-sqlite3
+in: database-engineering/embedded-databases
+tech: sqlite, nodejs
+tags: sqlite, database, sql
+platforms: Node.js
+summary: A synchronous SQLite library for Node.js.
+purpose: better-sqlite3 opens a SQLite file inside your process. Queries return directly instead of through promises, which is simple and fast for a local file.
+solves: Running a database server for a small app | Async code around queries that take microseconds
+uses: Desktop and command-line apps | Small websites on one server | Tests
+alt: node-postgres
+docs: https://github.com/WiseLibs/better-sqlite3/tree/master/docs
+---
+A prepared statement can be reused and offers `get`, `all`, `run` and `iterate`. `transaction` wraps a function so that everything inside succeeds or nothing does, and makes many inserts much faster. A slow query blocks the whole process, so move heavy work to a worker thread. WAL mode lets reads continue during a write.
+
+## Example
+
+```ts
+import Database from "better-sqlite3";
+
+const db = new Database("notes.db");
+db.pragma("journal_mode = WAL");
+db.exec("CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, text TEXT NOT NULL)");
+
+const insert = db.prepare<[string]>("INSERT INTO notes (text) VALUES (?)");
+const search = db.prepare<[string], { id: number; text: string }>(
+  "SELECT id, text FROM notes WHERE text LIKE '%' || ? || '%' ORDER BY id DESC",
+);
+
+const importNotes = db.transaction((texts: string[]) => {
+  for (const text of texts) insert.run(text);
+});
+
+importNotes(["Buy coffee", "Call the bank", "Coffee with Omar"]);
+console.log(search.all("offee"));
+db.close();
+```
+
+@@ libraries/mongoose
+title: Mongoose
+npm: mongoose
+in: database-engineering/orms
+tech: mongodb, nodejs
+tags: mongodb, database, schema
+platforms: Node.js
+summary: Schemas, validation and queries for MongoDB in Node.js.
+purpose: Mongoose gives documents a defined shape. It converts and checks values before saving, and adds methods, hooks and links between collections.
+solves: Documents in one collection with different shapes | Validation repeated before each save
+uses: Node.js apps on MongoDB | Content with nested data
+docs: https://mongoosejs.com/docs/guide.html
+---
+A schema describes the fields and a model runs the queries. Validation runs on `save` and `create`, but update methods skip it unless `runValidators` is set. `lean` returns plain objects, which is faster for reading. `unique` creates an index and isn't a validator.
+
+## Example
+
+```ts
+import { Schema, connect, disconnect, model } from "mongoose";
+
+const articleSchema = new Schema(
+  {
+    title: { type: String, required: true, trim: true, maxlength: 200 },
+    tags: { type: [String], index: true },
+    views: { type: Number, default: 0, min: 0 },
+  },
+  { timestamps: true },
+);
+const Article = model("Article", articleSchema);
+
+await connect(process.env["MONGODB_URL"] ?? "mongodb://localhost:27017/blog");
+
+const article = await Article.create({ title: "Indexes explained", tags: ["databases"] });
+await Article.updateOne({ _id: article._id }, { $inc: { views: 1 } });
+
+const popular = await Article.find({ tags: "databases" })
+  .sort({ views: -1 })
+  .limit(5)
+  .select("title views")
+  .lean();
+for (const { title, views } of popular) console.log(title, views);
+await disconnect();
+```
+
+@@ libraries/testing-library-react
+title: React Testing Library
+npm: @testing-library/react
+in: testing-and-quality/component-testing
+tech: react
+tags: testing, accessibility
+summary: Tests React components through what a person sees and does.
+purpose: React Testing Library renders a component and finds elements by role, label or text. It has no access to a component's internal state, so tests survive refactoring.
+solves: Tests that break when internal code changes | Components that can't be found by assistive technology
+uses: Testing forms and dialogs | Checking loading and error states
+rel: libraries/msw, tools/vitest
+docs: https://testing-library.com/docs/react-testing-library/intro/
+---
+`getBy` queries fail at once, `findBy` waits for an element, and `queryBy` returns `null` when nothing matches. Prefer `getByRole`, since it also proves that the element has an accessible name. The separate `user-event` package simulates real typing and clicking. The tests run in jsdom or a browser through a test runner such as Vitest or Jest.
+
+## Example
+
+```tsx
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { expect, test } from "vitest";
+
+function Newsletter() {
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  if (sent) return <p role="status">Thank you</p>;
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSent(true);
+      }}
+    >
+      <label>
+        Email <input value={email} onChange={(event) => setEmail(event.target.value)} />
+      </label>
+      <button disabled={!email}>Subscribe</button>
+    </form>
+  );
+}
+
+test("asks for an email before subscribing", async () => {
+  const user = userEvent.setup();
+  render(<Newsletter />);
+
+  const button = screen.getByRole<HTMLButtonElement>("button", { name: "Subscribe" });
+  expect(button.disabled).toBe(true);
+
+  await user.type(screen.getByLabelText("Email"), "mona@example.com");
+  await user.click(button);
+  expect((await screen.findByRole("status")).textContent).toBe("Thank you");
+});
+```
+
+@@ libraries/msw
+title: Mock Service Worker
+npm: msw
+in: testing-and-quality/mocking
+tags: testing, mocking, http
+platforms: Browser, Node.js
+summary: Intercepts network requests and answers them, so code can be tested without a real API.
+purpose: Mock Service Worker catches requests at the network level. The app's own code stays unchanged, and the same handlers work in tests, in the browser and in Storybook.
+solves: Replacing fetch in every test | Building a screen before its API exists | Testing rare server errors
+uses: Component and integration tests | Offline development
+rel: libraries/testing-library-react, tools/storybook
+docs: https://mswjs.io/docs/
+---
+A handler matches a method and address and returns a response. In Node.js, `setupServer` intercepts requests in the process; in the browser, a service worker does it. `server.use` replaces a handler for one test, and `resetHandlers` removes that again. Make unhandled requests fail, so a missing handler is noticed.
+
+## Example
+
+```ts
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { afterAll, afterEach, beforeAll, expect, test } from "vitest";
+
+const server = setupServer(
+  http.get("https://api.example.com/users/:id", ({ params }) =>
+    HttpResponse.json({ id: params["id"], name: "Mona" }),
+  ),
+);
+
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+async function userName(id: string) {
+  const response = await fetch(`https://api.example.com/users/${id}`);
+  if (!response.ok) return "Unknown user";
+  return ((await response.json()) as { name: string }).name;
+}
+
+test("shows the name", async () => {
+  expect(await userName("7")).toBe("Mona");
+});
+
+test("copes with a server error", async () => {
+  server.use(
+    http.get("https://api.example.com/users/:id", () => new HttpResponse(null, { status: 503 })),
+  );
+  expect(await userName("7")).toBe("Unknown user");
+});
+```
+
+@@ libraries/supertest
+title: SuperTest
+npm: supertest
+in: testing-and-quality/api-testing
+tech: nodejs, express
+tags: testing, http, api
+platforms: Node.js
+summary: Tests a Node.js HTTP server by sending it requests and checking the answers.
+purpose: SuperTest starts your app on a free port for each test and sends real HTTP requests, so routing, middleware and error handling are all covered.
+solves: Starting a server by hand before the tests | Testing handlers with made-up request objects
+uses: Tests for Express and Koa APIs | Checking status codes and headers of any Node.js server
+rel: libraries/express
+docs: https://github.com/forwardemail/supertest#readme
+---
+Pass the app itself rather than a running server, and export it from a file that doesn't call `listen`. Expectations about status and headers are chained; the response can also be awaited and checked with any test runner. `request.agent` keeps cookies between requests.
+
+## Example
+
+```ts
+import express from "express";
+import request from "supertest";
+import { expect, test } from "vitest";
+
+const app = express().use(express.json());
+app.post("/tasks", (req, res) => {
+  const { title } = req.body as { title?: string };
+  if (!title) {
+    res.status(422).json({ error: "A title is required" });
+    return;
+  }
+  res.status(201).json({ id: 1, title });
+});
+
+test("creates a task", async () => {
+  const response = await request(app)
+    .post("/tasks")
+    .send({ title: "Write tests" })
+    .expect("Content-Type", /json/)
+    .expect(201);
+  expect(response.body).toEqual({ id: 1, title: "Write tests" });
+});
+
+test("refuses a task without a title", async () => {
+  await request(app).post("/tasks").send({}).expect(422, { error: "A title is required" });
+});
+```
+
+@@ libraries/faker
+title: Faker
+npm: @faker-js/faker
+in: testing-and-quality/test-data
+tags: testing, test-data
+platforms: Browser, Node.js
+summary: Generates realistic but invented names, addresses, dates and other data.
+purpose: Faker fills tests and development databases with plausible values in many languages. A seed makes the same values appear every time.
+solves: Copying real customer data into a test system | Tests that only cover one tidy value
+uses: Filling a development database | Test factories | Trying a design with long names
+rel: libraries/fast-check
+docs: https://fakerjs.dev/guide/
+---
+Values are random, so a test should pass in the ones it checks. `seed` repeats the same series, and `setDefaultRefDate` does the same for dates that are relative to today. Import a locale-specific instance to get names and addresses from one country. Never use it for passwords or tokens, because its numbers can be predicted.
+
+## Example
+
+```ts
+import { faker } from "@faker-js/faker";
+
+interface Customer {
+  id: string;
+  name: string;
+  email: string;
+  joined: Date;
+}
+
+faker.seed(42);
+
+export function createCustomer(changes: Partial<Customer> = {}): Customer {
+  const firstName = faker.person.firstName();
+  const lastName = faker.person.lastName();
+  return {
+    id: faker.string.uuid(),
+    name: `${firstName} ${lastName}`,
+    email: faker.internet.email({ firstName, lastName, provider: "example.com" }),
+    joined: faker.date.past({ years: 2 }),
+    ...changes,
+  };
+}
+
+const customers = faker.helpers.multiple(() => createCustomer(), { count: 50 });
+console.log(customers[0]);
+```
+
+@@ libraries/fast-check
+title: fast-check
+npm: fast-check
+in: testing-and-quality/property-based-testing
+tags: testing, property-based-testing
+platforms: Browser, Node.js
+summary: Tests rules against hundreds of generated inputs and reports the smallest one that fails.
+purpose: With fast-check, a test states something that must always be true. The library searches for a counterexample and then simplifies it.
+solves: Edge cases nobody thought of | Failures with large inputs that are hard to understand
+uses: Parsers and serializers | Sorting, money and date calculations | Finding race conditions
+rel: libraries/faker, libraries/hypothesis
+docs: https://fast-check.dev/docs/introduction/
+---
+An arbitrary describes how to generate a value. `property` joins arbitraries with a check, and `assert` runs it, 100 times by default. When a run fails, the value is shrunk to a minimal case and printed with a seed that repeats it. Good properties include a round trip, such as encoding then decoding.
+
+## Example
+
+```ts
+import fc from "fast-check";
+import { test } from "vitest";
+
+/** Splits an amount so that no cent is lost. */
+function split(cents: number, people: number): number[] {
+  const share = Math.floor(cents / people);
+  const extra = cents - share * people;
+  return Array.from({ length: people }, (_, index) => share + (index < extra ? 1 : 0));
+}
+
+test("shares add up and differ by at most one cent", () => {
+  fc.assert(
+    fc.property(fc.nat({ max: 1_000_000 }), fc.integer({ min: 1, max: 50 }), (cents, people) => {
+      const shares = split(cents, people);
+      const total = shares.reduce((sum, share) => sum + share, 0);
+      return total === cents && Math.max(...shares) - Math.min(...shares) <= 1;
+    }),
+  );
+});
+```

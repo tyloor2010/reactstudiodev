@@ -1,24 +1,55 @@
 ---
 title: scikit-learn
-summary: Classic machine learning in Python, covering classification, regression, clustering and model evaluation.
+summary: "Classical machine learning for Python: classification, regression, clustering and model evaluation."
 category: ai-and-machine-learning
+subcategory: machine-learning
 publication: published
 created: 2026-12-31
 updated: 2026-12-31
+status: active
 license: BSD-3-Clause
-version: "1.10.0"
-supportedVersions: Python 3.12 and later
+version: 1.10.0
+released: 2026-12-09
+verified: 2026-12-31
+supportedVersions: Python >=3.12
 repositoryUrl: https://github.com/scikit-learn/scikit-learn
 websiteUrl: https://scikit-learn.org
-documentationUrl: https://scikit-learn.org/stable/user_guide.html
-languages: [python]
-tags: [machine-learning, ai]
-packages: [{ manager: pip, name: scikit-learn }]
-installation: [{ label: pip, command: python -m pip install scikit-learn }]
-dependencies: [numpy, scipy, joblib, narwhals, threadpoolctl]
-platforms: [Python]
-related: [knowledge/overfitting]
+documentationUrl: https://scikit-learn.org/stable/
+purpose: scikit-learn gives many learning algorithms the same fit and predict methods, together with tools for preparing data and measuring results.
+solves:
+  - Comparing several algorithms on one dataset
+  - Test data leaking into preparation steps
+  - Measuring a model fairly
+useCases:
+  - Predicting churn or prices from tables
+  - Grouping similar customers
+  - Teaching machine learning
+languages:
+  - python
+technologies:
+  - numpy
+tags:
+  - machine-learning
+  - classification
+  - statistics
+packages:
+  - manager: pip
+    name: scikit-learn
+installation:
+  - label: pip
+    command: python -m pip install scikit-learn
+  - label: uv
+    command: uv add scikit-learn
+dependencies:
+  - numpy
+  - scipy
+  - joblib
+  - narwhals
+  - threadpoolctl
+related:
+  - knowledge/overfitting
 ---
+
 ## Usage
 
 ```python
