@@ -51,6 +51,7 @@ alternatives:
 related:
   - knowledge/overfitting
   - libraries/pandas
+  - libraries/numpy
 ---
 
 ## Usage

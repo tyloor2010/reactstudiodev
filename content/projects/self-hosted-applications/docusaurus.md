@@ -1,7 +1,8 @@
 ---
 title: Docusaurus
 summary: A static site generator for documentation, with versioning, translations and pages written in Markdown or React.
-category: documentation
+category: self-hosted-applications
+subcategory: documentation-platforms
 publication: published
 created: 2026-12-31
 updated: 2026-12-31

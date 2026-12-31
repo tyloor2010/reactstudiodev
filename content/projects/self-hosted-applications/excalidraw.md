@@ -1,7 +1,8 @@
 ---
 title: Excalidraw
 summary: A virtual whiteboard for sketching diagrams and wireframes with a hand-drawn look, usable on its own or inside your React app.
-category: design-and-collaboration
+category: self-hosted-applications
+subcategory: collaboration
 publication: published
 created: 2026-12-31
 updated: 2026-12-31

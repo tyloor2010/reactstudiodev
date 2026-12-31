@@ -1,7 +1,8 @@
 ---
 title: Penpot
 summary: A design and prototyping platform built on web standards, which you can use online or host yourself.
-category: design-and-collaboration
+category: self-hosted-applications
+subcategory: collaboration
 publication: published
 created: 2026-12-31
 updated: 2026-12-31

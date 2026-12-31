@@ -1,7 +1,8 @@
 ---
 title: PostgreSQL
 summary: A relational database known for reliability, standard SQL and extensions for search, geography and more.
-category: databases
+category: developer-infrastructure
+subcategory: databases
 publication: published
 created: 2026-12-31
 updated: 2026-12-31

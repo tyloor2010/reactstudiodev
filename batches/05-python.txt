@@ -1,6 +1,7 @@
 @@ libraries/numpy
 title: NumPy
 pip: numpy
+license: BSD-3-Clause
 in: data-and-analytics/scientific-computing
 tech: numpy
 tags: arrays, mathematics, data-science
@@ -796,6 +797,7 @@ if __name__ == "__main__":
 @@ libraries/beautiful-soup
 title: Beautiful Soup
 pip: beautifulsoup4
+repo: https://code.launchpad.net/beautifulsoup
 in: python-development/web-scraping
 tags: html, parsing, scraping
 summary: Finds and extracts information from HTML and XML, even when the markup is untidy.

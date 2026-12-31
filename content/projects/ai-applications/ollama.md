@@ -1,7 +1,8 @@
 ---
 title: Ollama
 summary: Run open language models on your own computer, from the terminal or through a local HTTP API.
-category: artificial-intelligence
+category: ai-applications
+subcategory: local-inference
 publication: published
 created: 2026-12-31
 updated: 2026-12-31

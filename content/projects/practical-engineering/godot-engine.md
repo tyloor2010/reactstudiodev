@@ -1,7 +1,8 @@
 ---
 title: Godot Engine
 summary: A 2D and 3D game engine with one editor for scenes, scripting, animation and export to desktop, mobile and web.
-category: game-engines
+category: practical-engineering
+subcategory: game-engines
 publication: published
 created: 2026-12-31
 updated: 2026-12-31
