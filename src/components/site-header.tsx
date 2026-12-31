@@ -56,7 +56,9 @@ export function SiteHeader() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpen(false);
-      header.current?.querySelector<HTMLButtonElement>("button[aria-expanded]:not([hidden])")?.focus();
+      const triggers = header.current?.querySelectorAll<HTMLElement>("button[aria-expanded]") ?? [];
+      // Only one of the two buttons is on screen at a time.
+      [...triggers].find((trigger) => trigger.offsetParent)?.focus();
     };
     const onPointer = (event: PointerEvent) => {
       if (!header.current?.contains(event.target as Node)) setOpen(false);
