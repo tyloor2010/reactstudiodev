@@ -58,7 +58,7 @@ An arbitrary describes how to generate a value. `property` joins arbitraries wit
 ## Example
 
 ```ts
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { test } from "vitest";
 
 /** Splits an amount so that no cent is lost. */

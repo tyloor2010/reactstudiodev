@@ -69,15 +69,14 @@ interface Trip {
 }
 
 export function tripLengths(trips: Trip[]) {
+  const bins = Plot.binX({ y: "count" }, { x: "minutes", fy: "city", fill: "city" });
+
   return Plot.plot({
     marginLeft: 80,
     x: { label: "Trip length in minutes" },
     y: { grid: true, label: "Trips" },
     fy: { label: null },
-    marks: [
-      Plot.rectY(trips, Plot.binX({ y: "count" }, { x: "minutes", fy: "city", fill: "city" })),
-      Plot.ruleY([0]),
-    ],
+    marks: [Plot.rectY(trips, bins), Plot.ruleY([0])],
   });
 }
 ```
