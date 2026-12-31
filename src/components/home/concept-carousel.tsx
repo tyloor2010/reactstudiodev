@@ -38,12 +38,17 @@ export function ConceptCarousel() {
 
   const move = (direction: number) => {
     const card = track.current?.querySelector("li");
-    if (card) track.current?.scrollBy({ left: direction * (card.clientWidth + 20), behavior: "smooth" });
+    if (card)
+      track.current?.scrollBy({ left: direction * (card.clientWidth + 20), behavior: "smooth" });
   };
 
   return (
     <section className="py-24">
-      <SectionTitle eyebrow="Knowledge base" title="Ideas, explained" className="px-5 text-center" />
+      <SectionTitle
+        eyebrow="Knowledge base"
+        title="Ideas, explained"
+        className="px-5 text-center"
+      />
       <ul
         ref={track}
         className="no-scrollbar mt-14 flex snap-x scroll-px-5 gap-5 overflow-x-auto px-5 motion-reduce:scroll-auto"
@@ -56,7 +61,7 @@ export function ConceptCarousel() {
             From programming fundamentals to software architecture
           </p>
           <Button asChild className="mt-14">
-            <Link to="/$type" params={{ type: "knowledge" }}>
+            <Link to="/$type/" params={{ type: "knowledge" }}>
               See them all
             </Link>
           </Button>
@@ -67,10 +72,12 @@ export function ConceptCarousel() {
               <TypeIcon type="knowledge" className="size-[1.125rem]" />
               {concept.difficulty}
             </p>
-            <p className="mt-auto text-xl leading-snug text-pretty sm:text-2xl">{concept.summary}</p>
+            <p className="mt-auto text-xl leading-snug text-pretty sm:text-2xl">
+              {concept.summary}
+            </p>
             <h3 className="mt-9 text-sm font-medium">
               <Link
-                to="/$type/$slug"
+                to="/$type/$slug/"
                 params={{ type: concept.type, slug: concept.slug }}
                 className="outline-none after:absolute after:inset-0 after:rounded-[1.875rem] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
               >

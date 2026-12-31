@@ -31,13 +31,15 @@ export function ResourceCard({
     >
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow min-w-0 truncate">
-          {showType ? TYPE_INFO[resource.type].singular : categoryName(resource.type, resource.category)}
+          {showType
+            ? TYPE_INFO[resource.type].singular
+            : categoryName(resource.type, resource.category)}
         </p>
         <TypeIcon type={resource.type} className="size-[1.125rem] shrink-0" />
       </div>
       <h3 className="mt-auto pt-10 text-lg leading-tight font-medium tracking-tight">
         <Link
-          to="/$type/$slug"
+          to="/$type/$slug/"
           params={{ type: resource.type, slug: resource.slug }}
           className="outline-none after:absolute after:inset-0 after:rounded-[1.875rem] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
         >

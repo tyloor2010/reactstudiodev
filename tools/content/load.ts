@@ -160,7 +160,10 @@ export function loadLibrary(root: string): Library {
     if (fields.updated < fields.created) {
       problems.push(`${file}: "updated" is earlier than "created"`);
     }
-    for (const path of [...fields.downloads.map((d) => d.file), ...fields.media.map((m) => m.src)]) {
+    for (const path of [
+      ...fields.downloads.map((d) => d.file),
+      ...fields.media.map((m) => m.src),
+    ]) {
       if (!existsSync(join(root, "public", path))) {
         problems.push(`${file}: public/${path} does not exist`);
       }
@@ -290,7 +293,8 @@ export function publicFiles(library: Library): Map<string, string> {
       `data/v1/${id}.json`,
       JSON.stringify({ ...record, body, related: related.map((item) => item.id) }),
     );
-    if (record.code) files.set(`downloads/snippets/${record.code.filename}`, `${record.code.text}\n`);
+    if (record.code)
+      files.set(`downloads/snippets/${record.code.filename}`, `${record.code.text}\n`);
   }
   return files;
 }
