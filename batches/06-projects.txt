@@ -1,0 +1,1448 @@
+@@ projects/docusaurus
+title: Docusaurus
+repo: https://github.com/facebook/docusaurus
+site: https://docusaurus.io
+docs: https://docusaurus.io/docs
+in: self-hosted-applications/documentation-platforms
+featured: true
+lang: typescript
+tech: react, nodejs, markdown
+tags: documentation, static-site
+platforms: Web
+summary: A static site generator for documentation, with versioning, translations and pages written in Markdown or React.
+purpose: Docusaurus turns a folder of Markdown files into a documentation site with navigation, a blog and search integration. The result is plain files that any static host can serve.
+uses: Product and API documentation | Documentation for several versions of one product | Project sites with a blog
+features: Versioned documentation | Translations | Markdown pages that can contain React components | Themes and plugins
+arch: A Node.js build reads the Markdown files and renders every page to HTML with React. In the browser, React takes over and later pages load without a full reload.
+needs: Node.js 20 or later | Any static web host for the finished site
+install: npx :: npx create-docusaurus@latest my-website classic
+---
+
+@@ projects/excalidraw
+title: Excalidraw
+repo: https://github.com/excalidraw/excalidraw
+site: https://excalidraw.com
+docs: https://docs.excalidraw.com
+in: self-hosted-applications/collaboration
+featured: true
+lang: typescript
+tech: react
+tags: whiteboard, diagrams, collaboration
+platforms: Web
+summary: A virtual whiteboard for sketching diagrams and wireframes with a hand-drawn look, usable on its own or inside your React app.
+purpose: Excalidraw is a drawing board that runs in the browser and saves to an open JSON format. The same editor is published as a React component for other apps.
+uses: Explaining an idea during a call | Architecture diagrams kept next to code | Adding a whiteboard to your own product
+features: Infinite canvas | Export to PNG, SVG and JSON | Shape libraries | Live collaboration on the hosted site
+arch: The editor is a React component that draws on a canvas. The website wraps it with storage in the browser and an optional collaboration server.
+needs: A modern browser to use it | Node.js to build it or to add the component to your app
+install: npm :: npm install react react-dom @excalidraw/excalidraw
+---
+
+@@ projects/godot-engine
+title: Godot Engine
+repo: https://github.com/godotengine/godot
+site: https://godotengine.org
+docs: https://docs.godotengine.org
+in: practical-engineering/game-engines
+lang: cpp
+tags: game-development, 3d, editor
+platforms: Windows, macOS, Linux, Android, Web
+license: MIT
+summary: A 2D and 3D game engine with one editor for scenes, scripting, animation and export to desktop, mobile and web.
+purpose: Godot is a complete tool for making games. The editor covers scenes, scripts, animation, sound and testing, and exports the finished game to several platforms.
+uses: 2D and 3D games | Interactive exhibits and simulations | Learning how games are made
+features: Separate 2D and 3D engines | GDScript and C# scripting | Visual animation editor | Export to desktop, mobile and web
+arch: The engine is written in C++. A game is a tree of scenes made of nodes, and scripts attach behaviour to nodes. Servers for rendering, physics and audio do the heavy work underneath.
+needs: A graphics card with Vulkan, Direct3D 12, Metal or OpenGL 3.3 support | The .NET SDK if you write scripts in C#
+---
+
+@@ projects/ollama
+title: Ollama
+repo: https://github.com/ollama/ollama
+site: https://ollama.com
+docs: https://docs.ollama.com
+in: ai-applications/local-inference
+featured: true
+lang: go
+tech: docker
+tags: language-models, local-first, ai
+platforms: macOS, Windows, Linux
+image: ollama/ollama
+summary: Run open language models on your own computer, from the terminal or through a local HTTP API.
+purpose: Ollama downloads open language models, runs them on your own hardware and offers them to other programs through an HTTP API.
+uses: Trying language models without sending data away | A local back end for chat interfaces and editors | Development without a paid API
+features: Command line and HTTP API | Library of ready-to-run models | Model settings kept in a Modelfile | GPU support
+arch: A background server written in Go loads models and answers requests on port 11434. Inference runs in native code on the GPU or processor.
+needs: Free memory larger than the model you choose | Several gigabytes of disk space for each model | A supported GPU for faster answers, which is optional
+---
+
+@@ projects/penpot
+title: Penpot
+repo: https://github.com/penpot/penpot
+site: https://penpot.app
+docs: https://help.penpot.app
+in: self-hosted-applications/collaboration
+lang: clojure
+tech: docker, postgresql
+tags: design-tools, collaboration, self-hosted
+platforms: Web
+db: PostgreSQL
+image: penpotapp/frontend
+summary: A design and prototyping platform built on web standards, which you can use online or host yourself.
+purpose: Penpot lets designers and developers work on interfaces in the browser. Designs are stored as SVG and CSS concepts, so what developers inspect is close to what they write.
+uses: Designing websites and apps | Shared design systems | Keeping design files on your own server
+features: Layouts based on CSS Flexbox and Grid | Components and design tokens | Interactive prototypes | Plugins and an API
+arch: A ClojureScript front end talks to a Clojure back end. PostgreSQL stores the data, Valkey or Redis passes live updates, and a separate exporter makes image files.
+needs: Docker with Docker Compose | PostgreSQL and Valkey, both included in the Compose file
+---
+
+@@ projects/postgresql
+title: PostgreSQL
+repo: https://github.com/postgres/postgres
+site: https://www.postgresql.org
+docs: https://www.postgresql.org/docs/current/
+in: developer-infrastructure/databases
+license: PostgreSQL
+lang: c, sql
+tech: postgresql, docker
+tags: relational-database, sql, self-hosted
+platforms: Linux, macOS, Windows
+image: postgres
+summary: A relational database known for reliability, standard SQL and extensions for search, geography and more.
+purpose: PostgreSQL stores data in tables and answers SQL queries from many programs at once. Transactions keep the data correct even when something fails.
+uses: The main database of web and business apps | Geographic data with PostGIS | Vector search with pgvector
+features: Transactions and foreign keys | JSON columns with indexes | Full-text search | Replication | Extensions
+arch: One main process accepts connections and starts a process for each. Changes are written to a log before the data files, which makes recovery and replication possible.
+needs: Linux, macOS, Windows or a BSD system, or Docker | Disk space for the data and its log
+install: Docker :: docker run --name postgres -e POSTGRES_PASSWORD=change-me -p 5432:5432 -d postgres
+---
+
+@@ projects/nextcloud
+title: Nextcloud All-in-One
+repo: https://github.com/nextcloud/all-in-one
+site: https://nextcloud.com/all-in-one/
+docs: https://github.com/nextcloud/all-in-one#readme
+in: self-hosted-applications/file-management-and-storage
+featured: true
+lang: php
+tech: docker, postgresql, redis
+tags: self-hosted, file-sharing, office, collaboration
+platforms: Web, Windows, macOS, Linux, Android, iOS
+db: PostgreSQL
+image: ghcr.io/nextcloud-releases/all-in-one
+summary: File storage and sharing on your own server, with calendar, office documents, calls and backups set up for you.
+purpose: Nextcloud keeps files, calendars and contacts on a server you control and syncs them to computers and phones. All-in-One is the official way to install it with its companion services.
+uses: Replacing a commercial cloud drive | Sharing files with a team or clients | Editing documents together
+features: File sync and sharing | Calendar, contacts and tasks | Office documents in the browser | Video calls | Built-in backups
+arch: A main container starts and updates the others: the Nextcloud app, a web server, PostgreSQL, Redis and optional services such as Collabora and Talk.
+needs: A Linux server with Docker, or Docker Desktop | A domain name that points to the server | Open ports 80, 443, 8080 and 8443
+---
+## Run it
+
+This is the project's own command. The container name must stay as it is.
+
+```bash
+sudo docker run \
+  --init \
+  --sig-proxy=false \
+  --name nextcloud-aio-mastercontainer \
+  --restart always \
+  --publish 80:80 \
+  --publish 8080:8080 \
+  --publish 8443:8443 \
+  --volume nextcloud_aio_mastercontainer:/mnt/docker-aio-config \
+  --volume /var/run/docker.sock:/var/run/docker.sock:ro \
+  ghcr.io/nextcloud-releases/all-in-one:latest
+```
+
+Open `https://your-server-address:8080`, save the password it shows, enter your domain and start the containers. The page uses a self-signed certificate, so the browser warns you the first time.
+
+## Good to know
+
+Access to the Docker socket gives this container control over Docker on the machine. The documentation describes a manual installation for servers where that isn't acceptable.
+
+@@ projects/vaultwarden
+title: Vaultwarden
+repo: https://github.com/dani-garcia/vaultwarden
+docs: https://github.com/dani-garcia/vaultwarden/wiki
+in: self-hosted-applications/password-managers
+lang: rust
+tech: docker, sqlite, mysql, postgresql
+tags: self-hosted, passwords, security
+platforms: Web, Windows, macOS, Linux, Android, iOS
+db: SQLite, MySQL, PostgreSQL
+image: vaultwarden/server
+summary: A light server for the Bitwarden password apps, written in Rust.
+purpose: Vaultwarden implements the Bitwarden server API in one small program. The official Bitwarden apps and browser extensions connect to it, while the encrypted vault stays on your server.
+uses: Passwords for a family or small team | Running a password manager on a small home server
+features: Works with Bitwarden's own apps | Shared collections for organizations | Two-factor sign-in | File attachments
+arch: A Rust web server offers the API and the web vault. Passwords are encrypted in the app before they are sent, so the server stores only encrypted data.
+needs: Docker or another container runtime | HTTPS through a reverse proxy, because browsers refuse the needed encryption functions without it | A backup of the data folder
+---
+## Run it
+
+Replace the address with your own. The port is only opened locally, for a reverse proxy to use.
+
+```bash
+docker run --detach --name vaultwarden \
+  --env DOMAIN="https://vault.example.com" \
+  --volume /vw-data/:/data/ \
+  --restart unless-stopped \
+  --publish 127.0.0.1:8000:80 \
+  vaultwarden/server:latest
+```
+
+Point a reverse proxy such as Traefik at port 8000, open the site and create your account. Then turn off new sign-ups with `SIGNUPS_ALLOWED=false`.
+
+## Good to know
+
+This is an independent project and isn't affiliated with Bitwarden. Back up `/vw-data` regularly, since it holds every password.
+
+@@ projects/umami
+title: Umami
+repo: https://github.com/umami-software/umami
+site: https://umami.is
+docs: https://docs.umami.is
+in: self-hosted-applications/analytics-platforms
+lang: typescript
+tech: nextjs, react, postgresql, docker
+tags: self-hosted, analytics, privacy
+platforms: Web
+db: PostgreSQL
+image: ghcr.io/umami-software/umami
+summary: Website statistics on your own server, without cookies.
+purpose: Umami counts visits, pages, sources and custom events for any number of websites, and shows them on a simple dashboard.
+uses: Statistics for company and personal sites | Measuring sign-ups and other events | Sharing a public report
+features: Several websites in one installation | Custom events | Small tracking script | Shared report links
+arch: A Next.js app receives visits from the tracking script, stores them in PostgreSQL and shows the dashboard.
+needs: Docker with Docker Compose | PostgreSQL, included in the Compose file | Two random secrets you generate once
+---
+## Run it
+
+```bash
+git clone https://github.com/umami-software/umami.git
+cd umami
+echo "APP_SECRET=$(openssl rand -hex 32)" > .env
+docker compose up -d
+```
+
+Before using it for real, open `docker-compose.yml` and replace the example `TWO_FACTOR_ENCRYPTION_KEY` with your own output of `openssl rand -hex 32`. The dashboard is on port 3000. Change the default password from the documentation at your first sign-in, then add a website to get its tracking script.
+
+@@ projects/plausible
+title: Plausible Community Edition
+repo: https://github.com/plausible/community-edition
+site: https://plausible.io
+docs: https://github.com/plausible/community-edition/wiki
+in: self-hosted-applications/analytics-platforms
+lang: elixir
+tech: docker, clickhouse, postgresql
+tags: self-hosted, analytics, privacy
+platforms: Web
+db: PostgreSQL, ClickHouse
+image: ghcr.io/plausible/community-edition
+summary: Privacy-friendly website statistics that you can host yourself.
+purpose: Plausible shows visits, sources, pages and goals on one page, without cookies. The Community Edition is the self-hosted version of the paid service.
+uses: Statistics for sites that avoid cookies | Measuring campaigns and goals | Replacing a larger analytics product
+features: One-page dashboard | Goals and custom events | Email reports | Automatic HTTPS certificate
+arch: An Elixir app receives events. ClickHouse stores the visits for fast counting, and PostgreSQL stores accounts and settings.
+needs: Docker with Docker Compose | At least 2 GB of memory recommended | A processor with SSE 4.2 or NEON | A domain name for public use
+---
+## Run it
+
+These steps try it on your own computer. The official guide continues with a domain and HTTPS.
+
+```bash
+git clone -b v3.2.2 --single-branch https://github.com/plausible/community-edition plausible-ce
+cd plausible-ce
+echo "BASE_URL=http://localhost:8000" >> .env
+echo "SECRET_KEY_BASE=$(openssl rand -base64 48)" >> .env
+echo "HTTP_PORT=80" >> .env
+cat > compose.override.yml << EOF
+services:
+  plausible:
+    ports:
+      - 8000:80
+EOF
+docker compose up -d
+```
+
+Open `http://localhost:8000` and create the first account.
+
+## License
+
+The setup files in this repository are MIT licensed. The Plausible app they start is a separate repository under the AGPL.
+
+@@ projects/uptime-kuma
+title: Uptime Kuma
+repo: https://github.com/louislam/uptime-kuma
+site: https://uptimekuma.org
+docs: https://github.com/louislam/uptime-kuma/wiki
+in: self-hosted-applications/monitoring
+featured: true
+lang: javascript
+tech: vue, nodejs, docker, sqlite
+tags: self-hosted, monitoring, status-page
+platforms: Web
+db: SQLite, MariaDB
+image: louislam/uptime-kuma
+summary: Checks whether your websites and services are up, and tells you when they aren't.
+purpose: Uptime Kuma tests addresses at regular intervals, records how they respond and sends a message when something fails.
+uses: Watching websites and home servers | A public status page | Reminders before a certificate expires
+features: HTTP, TCP, ping, DNS and other checks | Many notification services | Status pages | Certificate expiry checks
+arch: A Node.js server runs the checks and sends live updates to a Vue dashboard over WebSocket. Results are stored in a local database.
+needs: Docker, or Node.js 20.4 or later | A local disk for its data; network file systems aren't supported
+install: Docker :: docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2
+---
+## Run it
+
+Start the container with the command above, then open `http://localhost:3001` and create the administrator account. Choose **Add New Monitor**, enter an address and pick how you want to be told.
+
+The project also offers a Compose file:
+
+```bash
+mkdir uptime-kuma
+cd uptime-kuma
+curl -o compose.yaml https://raw.githubusercontent.com/louislam/uptime-kuma/master/compose.yaml
+docker compose up -d
+```
+
+## Good to know
+
+Run it on a different machine or network from the services it watches. Otherwise one failure silences both.
+
+@@ projects/jellyfin
+title: Jellyfin
+repo: https://github.com/jellyfin/jellyfin
+site: https://jellyfin.org
+docs: https://jellyfin.org/docs/
+in: self-hosted-applications/media-servers
+license: GPL-2.0
+lang: csharp
+tech: docker, sqlite
+tags: self-hosted, media, streaming
+platforms: Windows, macOS, Linux, Web, Android, iOS
+db: SQLite
+image: jellyfin/jellyfin
+summary: A media server that streams your own films, series and music to any device.
+purpose: Jellyfin organizes media files on your server, adds covers and descriptions, and streams them to browsers, phones and televisions. No feature needs payment or an outside account.
+uses: A home media library | Watching recordings on any screen | Music and audiobooks
+features: Separate profiles for each person | Conversion for devices that can't play a file | Subtitles | Live television with a tuner
+arch: A .NET server holds the library and offers an API, and separate apps connect to it. FFmpeg converts video while it plays when a device needs another format.
+needs: Docker, or a package for Windows, macOS or Linux | Enough disk space for your media | A GPU with video support if several people need conversion
+---
+## Run it
+
+Replace the media path with your own folder.
+
+```bash
+docker run -d \
+  --name jellyfin \
+  -p 8096:8096/tcp \
+  -p 7359:7359/udp \
+  --volume jellyfin-config:/config \
+  --volume jellyfin-cache:/cache \
+  --mount type=bind,source=/path/to/media,target=/media \
+  --restart=unless-stopped \
+  jellyfin/jellyfin
+```
+
+Open `http://localhost:8096` and follow the setup, adding `/media` as a library. Files named in the way the documentation describes are recognized most reliably.
+
+@@ projects/immich
+title: Immich
+repo: https://github.com/immich-app/immich
+site: https://immich.app
+docs: https://docs.immich.app
+in: self-hosted-applications/file-management-and-storage
+lang: typescript, dart, python
+tech: docker, postgresql, redis, svelte
+tags: self-hosted, photos, backup
+platforms: Web, Android, iOS
+db: PostgreSQL
+image: ghcr.io/immich-app/immich-server
+summary: Backs up phone photos to your own server, with search, faces, maps and shared albums.
+purpose: Immich copies photos and videos from phones to a server and makes them easy to browse and search, much like a commercial photo service.
+uses: A private photo library for a family | Automatic backup of phone photos | Finding pictures by what they show
+features: Automatic backup from phones | Search by content and face | Shared albums | Map and timeline
+arch: A NestJS server and a Svelte site use PostgreSQL with a vector extension for search. A separate Python service recognizes faces and objects, and Valkey holds the queue of jobs.
+needs: Docker with Docker Compose | At least 6 GB of memory, 8 GB recommended | At least 2 processor cores, 4 recommended | A 64-bit Linux system recommended
+---
+## Run it
+
+```bash
+mkdir immich-app
+cd immich-app
+wget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
+wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env
+```
+
+Edit `.env`: set `UPLOAD_LOCATION` to a folder with enough space and choose your own `DB_PASSWORD`. Then start it and open `http://localhost:2283`.
+
+```bash
+docker compose up -d
+```
+
+## Good to know
+
+The first person to register becomes the administrator. Keep another copy of your photos elsewhere; one server isn't a backup.
+
+@@ projects/paperless-ngx
+title: Paperless-ngx
+repo: https://github.com/paperless-ngx/paperless-ngx
+docs: https://docs.paperless-ngx.com
+in: ai-applications/document-processing
+license: GPL-3.0
+lang: python, typescript
+tech: django, angular, docker, redis, postgresql
+tags: self-hosted, documents, ocr
+platforms: Web
+db: SQLite, PostgreSQL, MariaDB
+image: ghcr.io/paperless-ngx/paperless-ngx
+summary: Turns scanned paper into a searchable archive that files documents by itself.
+purpose: Paperless-ngx reads text from scans and PDF files, stores the originals and lets you find any document by its content, sender, type or date.
+uses: Household letters and invoices | Paper archives of a small office | Finding a receipt years later
+features: Text recognition in many languages | Automatic tags learned from your choices | Import from a folder or mailbox | Full-text search
+arch: A Django back end stores documents and serves an Angular site. A worker takes files from the import folder, recognizes the text with Tesseract and updates the search index. Redis passes the jobs.
+needs: Docker with Docker Compose | A folder for documents and another for imports | Regular backups of the media folder
+---
+## Run it
+
+The project's script asks a few questions, writes a Compose setup and starts it. Read a script before you run it.
+
+```bash
+curl -L -o install-paperless-ngx.sh https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/install-paperless-ngx.sh
+less install-paperless-ngx.sh
+bash install-paperless-ngx.sh
+```
+
+Open `http://localhost:8000`, sign in and put a PDF file in the import folder. It appears in the archive after a moment.
+
+## Good to know
+
+Documents are stored without encryption. Run it on a machine you trust, and don't open it to the internet without protection in front.
+
+@@ projects/keycloak
+title: Keycloak
+repo: https://github.com/keycloak/keycloak
+site: https://www.keycloak.org
+docs: https://www.keycloak.org/documentation
+in: developer-infrastructure/authentication-platforms
+lang: java
+tech: docker, postgresql
+tags: authentication, single-sign-on, security
+platforms: Linux, macOS, Windows
+db: PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, Oracle
+image: quay.io/keycloak/keycloak
+summary: One sign-in for all your apps, with users, roles, social sign-in and standard protocols.
+purpose: Keycloak handles sign-in, accounts and permissions so that each app doesn't have to. Apps connect through OpenID Connect, OAuth 2.0 or SAML.
+uses: Single sign-on across company apps | Adding Google or a company directory to an app | Protecting APIs with tokens
+features: Single sign-on and sign-out | Two-factor sign-in and passkeys | Links to LDAP and Active Directory | Admin console and API
+arch: A Java server built on Quarkus stores its data in a relational database. A realm is a separate space with its own users and apps. Several servers can share the load.
+needs: Docker, or a supported version of Java | A production database such as PostgreSQL | HTTPS and a fixed host name in production
+---
+## Run it
+
+This starts a development server on your computer.
+
+```bash
+docker run -p 127.0.0.1:8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=change-me \
+  quay.io/keycloak/keycloak start-dev
+```
+
+Open `http://localhost:8080`, sign in, create a realm, and add a client for your app.
+
+## Good to know
+
+`start-dev` uses a temporary database and relaxed security. Production uses `start` with a real database, HTTPS and a host name; the server guides list each setting.
+
+@@ projects/authentik
+title: authentik
+repo: https://github.com/goauthentik/authentik
+site: https://goauthentik.io
+docs: https://docs.goauthentik.io
+in: developer-infrastructure/authentication-platforms
+license: MIT
+lang: python, go, typescript
+tech: django, postgresql, docker, kubernetes
+tags: authentication, single-sign-on, self-hosted
+platforms: Web
+db: PostgreSQL
+image: ghcr.io/goauthentik/server
+summary: A self-hosted identity provider with sign-in steps you arrange yourself.
+purpose: authentik gives people one account for all your services. Sign-in, registration and recovery are built from steps that can be changed in the admin interface.
+uses: One sign-in for self-hosted services | Protecting an app that has no sign-in of its own | Company accounts for internal tools
+features: OAuth 2.0, OpenID Connect, SAML and LDAP | Editable sign-in steps | A proxy that adds sign-in to other apps | Two-factor sign-in
+arch: A Django server and a worker share a PostgreSQL database. Outposts are small extra services that speak LDAP or protect apps as a proxy.
+needs: Docker with Docker Compose v2, or Kubernetes | At least 2 processor cores and 2 GB of memory | PostgreSQL, included in the Compose file
+---
+## Run it
+
+```bash
+curl -O https://docs.goauthentik.io/compose.yml
+echo "PG_PASS=$(openssl rand -base64 36 | tr -d '\n')" >> .env
+echo "AUTHENTIK_SECRET_KEY=$(openssl rand -base64 60 | tr -d '\n')" >> .env
+docker compose pull
+docker compose up -d
+```
+
+Wait a few minutes for the first start, then open `http://localhost:9000/if/flow/initial-setup/` and set the administrator's password.
+
+## License
+
+Most of the code is MIT licensed. The enterprise folder has its own commercial license.
+
+@@ projects/supabase
+title: Supabase
+repo: https://github.com/supabase/supabase
+site: https://supabase.com
+docs: https://supabase.com/docs/guides/self-hosting/docker
+in: developer-infrastructure/backend-as-a-service
+featured: true
+lang: typescript
+tech: postgresql, docker, nextjs
+tags: backend, database, authentication, realtime
+platforms: Linux, macOS, Windows
+db: PostgreSQL
+image: supabase/studio
+summary: A back end built around PostgreSQL, with sign-in, file storage, live updates and automatic APIs.
+purpose: Supabase adds the services an app usually needs to a PostgreSQL database, so a website or mobile app can use it directly.
+uses: The back end of a web or mobile app | Projects that want standard SQL and no lock-in | Live features such as chat
+features: REST API generated from your tables | Sign-in with email and other providers | File storage | Live database updates | Admin dashboard
+arch: Several open-source services sit behind an API gateway: PostgREST for the API, plus separate services for sign-in, live updates and storage. All of them use one PostgreSQL database, where row-level rules control access.
+needs: Docker and Git | At least 4 GB of memory, 8 GB recommended | At least 2 processor cores | At least 40 GB of disk space
+---
+## Run it
+
+The Compose setup starts more than ten services and must not run with its example passwords. The project keeps tested steps for each version in its guide, so follow those:
+
+1. Open the [self-hosting guide](https://supabase.com/docs/guides/self-hosting/docker).
+2. Download the release named there and copy its `docker` folder.
+3. Generate new keys and passwords in `.env`.
+4. Start the services and open the dashboard.
+
+For development, the command-line tool runs the same services on your computer:
+
+```bash
+npx supabase init
+npx supabase start
+```
+
+@@ projects/appwrite
+title: Appwrite
+repo: https://github.com/appwrite/appwrite
+site: https://appwrite.io
+docs: https://appwrite.io/docs
+in: developer-infrastructure/backend-as-a-service
+lang: php, typescript
+tech: docker, redis
+tags: backend, authentication, storage, functions
+platforms: Linux, macOS, Windows
+image: appwrite/appwrite
+summary: A self-hosted back end for web and mobile apps, with accounts, databases, files and functions.
+purpose: Appwrite offers the common parts of a back end through one API and libraries for many languages, so an app can start without writing its own server.
+uses: Mobile and web apps that need accounts and data | Prototypes that may later become products
+features: Accounts with many sign-in methods | Databases and file storage | Serverless functions | Live events | Web console
+arch: Appwrite is a set of containers: an API written in PHP, workers for background jobs, a database, Redis and a proxy. Functions run in containers of their own.
+needs: Docker with Docker Compose v2 | A computer or server that meets the sizes in the self-hosting guide
+---
+## Run it
+
+The installer runs in a container and writes the Compose files to a new `appwrite` folder.
+
+```bash
+docker run -it --rm \
+  --publish 127.0.0.1:20080:20080 \
+  --volume /var/run/docker.sock:/var/run/docker.sock \
+  --volume "$(pwd)"/appwrite:/usr/src/code/appwrite:rw \
+  --entrypoint="install" \
+  appwrite/appwrite:2.8.2
+```
+
+Open the address it prints and complete the setup. The console is then at `http://localhost`. On macOS and Windows, the first start can take a few minutes.
+
+@@ projects/meilisearch
+title: Meilisearch
+repo: https://github.com/meilisearch/meilisearch
+site: https://www.meilisearch.com
+docs: https://www.meilisearch.com/docs
+in: developer-infrastructure/search-platforms
+license: MIT
+lang: rust
+tech: docker
+tags: search, api, self-hosted
+platforms: Linux, macOS, Windows
+image: getmeili/meilisearch
+summary: A search engine for apps and websites that answers as people type and forgives spelling mistakes.
+purpose: Meilisearch indexes JSON documents and answers searches over an HTTP API. Useful results need little configuration.
+uses: Search in a shop or documentation site | Search inside an app | Combining keyword search with meaning
+features: Typo tolerance | Filters and facets | Search in many languages | Combined keyword and vector search
+arch: One Rust program stores its indexes in LMDB files on disk. Added documents are processed in the background as tasks, while searches continue.
+needs: Docker, or the program for your system | A fast disk with several times the size of your data | A master key in production
+---
+## Run it
+
+```bash
+docker run -it --rm \
+  -p 7700:7700 \
+  -e MEILI_ENV='development' \
+  -v $(pwd)/meili_data:/meili_data \
+  getmeili/meilisearch:v1.60
+```
+
+## First search
+
+Add two films, then search with a spelling mistake.
+
+```bash
+curl -X POST 'http://localhost:7700/indexes/films/documents' \
+  -H 'Content-Type: application/json' \
+  --data '[{ "id": 1, "title": "Cairo Station" }, { "id": 2, "title": "The Night of Counting the Years" }]'
+
+curl 'http://localhost:7700/indexes/films/search?q=statoin'
+```
+
+## License
+
+The main code is MIT licensed. Files marked as Enterprise Edition use the Business Source License.
+
+@@ projects/rabbitmq
+title: RabbitMQ
+repo: https://github.com/rabbitmq/rabbitmq-server
+site: https://www.rabbitmq.com
+docs: https://www.rabbitmq.com/docs
+in: developer-infrastructure/message-brokers
+license: MPL-2.0
+lang: erlang
+tech: docker, mqtt
+tags: messaging, queue, infrastructure
+platforms: Linux, macOS, Windows
+image: rabbitmq
+summary: Passes messages between programs through queues, so they don't have to run at the same time.
+purpose: RabbitMQ receives messages, decides which queues they belong to and holds them until a consumer confirms they were handled.
+uses: Background jobs | Connecting services written in different languages | Collecting messages from devices over MQTT
+features: Flexible routing | Confirmed delivery | Replicated queues and streams | AMQP, MQTT and STOMP | Management page
+arch: Producers send to an exchange, which routes copies to queues by rules. The server is written in Erlang, and several nodes can form a cluster that keeps copies of a queue.
+needs: Docker, or a supported version of Erlang | Free memory and disk space, since it pauses producers when either runs low
+install: Docker :: docker run -d --name rabbitmq -p 127.0.0.1:5672:5672 -p 127.0.0.1:15672:15672 -v rabbitmq-data:/var/lib/rabbitmq --hostname rabbit rabbitmq:4-management
+---
+## Run it
+
+The command above starts the server with its management page. Open `http://localhost:15672` and sign in with `guest` and `guest`, an account that only works from the same machine. Programs connect to port 5672.
+
+## First message
+
+```python
+# python -m pip install pika
+import pika
+
+connection = pika.BlockingConnection(pika.ConnectionParameters("localhost"))
+channel = connection.channel()
+channel.queue_declare(queue="reports", durable=True)
+channel.basic_publish(
+    exchange="",
+    routing_key="reports",
+    body=b"monthly-report",
+    properties=pika.BasicProperties(delivery_mode=pika.DeliveryMode.Persistent),
+)
+connection.close()
+```
+
+@@ projects/apache-airflow
+title: Apache Airflow
+repo: https://github.com/apache/airflow
+site: https://airflow.apache.org
+docs: https://airflow.apache.org/docs/apache-airflow/stable/
+in: developer-infrastructure/workflow-automation
+lang: python, typescript
+tech: docker, postgresql, redis, kubernetes
+tags: workflow, scheduling, data-pipelines
+platforms: Linux, macOS
+db: PostgreSQL, MySQL, SQLite
+image: apache/airflow
+summary: Schedules and watches multi-step jobs written in Python.
+purpose: Airflow runs workflows whose steps depend on each other. Each workflow is a Python file, and the web interface shows every run, its logs and what failed.
+uses: Nightly data loads | Training and refreshing models | Reports built from several sources
+features: Workflows as Python code | Retries and alerts | Running again for past dates | Connectors for many services
+arch: A scheduler decides what should run and workers do the work. An API server provides the web interface, a separate process reads workflow files, and a database records every state.
+needs: Docker with Docker Compose v2.14 or later | At least 4 GB of memory for Docker, 8 GB recommended
+---
+## Run it
+
+The project describes this setup as suitable for learning, not for production.
+
+```bash
+mkdir airflow && cd airflow
+curl -LfO 'https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml'
+mkdir -p ./dags ./logs ./plugins ./config
+echo -e "AIRFLOW_UID=$(id -u)" > .env
+docker compose up airflow-init
+docker compose up
+```
+
+Open `http://localhost:8080` and sign in with `airflow` and `airflow`.
+
+## First workflow
+
+Save this as `dags/prices.py`.
+
+```python
+from datetime import datetime
+
+from airflow.sdk import dag, task
+
+
+@dag(schedule="@daily", start_date=datetime(2026, 1, 1), catchup=False)
+def prices():
+    @task(retries=3)
+    def download() -> list[float]:
+        return [12.5, 9.0, 14.25]
+
+    @task
+    def average(values: list[float]) -> None:
+        print(sum(values) / len(values))
+
+    average(download())
+
+
+prices()
+```
+
+@@ projects/temporal
+title: Temporal
+repo: https://github.com/temporalio/temporal
+site: https://temporal.io
+docs: https://docs.temporal.io
+in: developer-infrastructure/workflow-automation
+lang: go
+tech: postgresql, mysql, kubernetes
+tags: workflow, reliability, microservices
+platforms: Linux, macOS, Windows
+db: PostgreSQL, MySQL, SQLite, Cassandra
+image: temporalio/server
+summary: Runs long processes in ordinary code and continues them after crashes.
+purpose: Temporal records each step of a workflow. When a server or network fails, the workflow continues from the last recorded step instead of starting again.
+uses: Payments and orders with several steps | Setting up accounts across services | Processes that wait for days or for a person
+features: Workflows in several programming languages | Automatic retries | Timers that last for months | Full history of every run
+arch: The Temporal service stores the history of events and hands out tasks. Your own workers run the workflow code and report back, so your code never runs inside the service.
+needs: The Temporal command-line tool for development | PostgreSQL, MySQL or Cassandra in production | A worker written with one of the SDKs
+---
+## Run it
+
+On macOS or Linux with Homebrew:
+
+```bash
+brew install temporal
+temporal server start-dev
+```
+
+The web interface is at `http://localhost:8233`, and workers connect to `localhost:7233`. This server keeps its data in memory; add `--db-filename temporal.db` to keep it.
+
+## Good to know
+
+Workflow code must give the same result when it is replayed. Put network calls, random values and anything that changes into activities.
+
+@@ projects/traefik
+title: Traefik Proxy
+repo: https://github.com/traefik/traefik
+site: https://traefik.io/traefik/
+docs: https://doc.traefik.io/traefik/
+in: developer-infrastructure/api-gateways-and-proxies
+lang: go
+tech: docker, kubernetes
+tags: reverse-proxy, load-balancing, https
+platforms: Linux, macOS, Windows
+image: traefik
+summary: A reverse proxy that finds your containers by itself and gets their HTTPS certificates.
+purpose: Traefik receives web traffic and sends it to the right service. It watches Docker, Kubernetes or files for changes and updates its routes without a restart.
+uses: Several sites on one server | Automatic HTTPS for self-hosted apps | Entry point of a Kubernetes cluster
+features: Automatic discovery of services | Certificates from Let's Encrypt | Load balancing and health checks | Middleware for sign-in, limits and redirects
+arch: Entry points listen on ports, routers match requests by host or path, middleware changes them, and services forward them. Providers such as Docker supply this configuration.
+needs: Docker, Kubernetes or a server for the program | A domain and open ports 80 and 443 for certificates
+---
+## Run it
+
+Save this as `compose.yml`. It serves one example app at `http://whoami.localhost`.
+
+```yaml
+services:
+  traefik:
+    image: traefik:v3.8
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  whoami:
+    image: traefik/whoami
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.whoami.rule=Host(`whoami.localhost`)
+      - traefik.http.routers.whoami.entrypoints=web
+```
+
+```bash
+docker compose up -d
+curl -H "Host: whoami.localhost" http://localhost
+```
+
+## Good to know
+
+Access to the Docker socket is powerful even when it is read-only. On a public server, put a restricted socket proxy in between.
+
+@@ projects/gitea
+title: Gitea
+repo: https://github.com/go-gitea/gitea
+site: https://about.gitea.com
+docs: https://docs.gitea.com
+in: developer-infrastructure/code-hosting-and-ci-cd
+lang: go, typescript
+tech: git, docker, vue, sqlite, postgresql
+tags: git, code-hosting, ci-cd, self-hosted
+platforms: Linux, macOS, Windows
+db: SQLite, PostgreSQL, MySQL, MariaDB, Microsoft SQL Server
+image: docker.gitea.com/gitea
+summary: Git hosting on your own server, with issues, reviews, packages and automated builds.
+purpose: Gitea offers what a team needs around Git repositories in one light program that runs well on a small server.
+uses: Private code hosting for a team | Copies of repositories from other services | Building and testing on your own machines
+features: Pull requests and code review | Issues and project boards | Package registry | Builds with a format close to GitHub Actions
+arch: One Go program serves the website, the API and Git over HTTP and SSH. Repositories are files on disk, and a database stores everything else. Builds run on separate runners.
+needs: Docker, or the program with Git installed | A database; SQLite is enough for a small team | A separate runner for automated builds
+---
+## Run it
+
+Save this as `compose.yml`.
+
+```yaml
+services:
+  server:
+    image: docker.gitea.com/gitea:29.0.0
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    restart: always
+    volumes:
+      - ./gitea:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+      - "222:22"
+```
+
+```bash
+docker compose up -d
+```
+
+Open `http://localhost:3000`, keep SQLite for a small installation and create the administrator account on the setup page. Finish the setup right away, because until then anyone who can reach the page can do it.
+
+@@ projects/prometheus
+title: Prometheus
+repo: https://github.com/prometheus/prometheus
+site: https://prometheus.io
+docs: https://prometheus.io/docs/introduction/overview/
+in: developer-infrastructure/observability
+lang: go, typescript
+tech: docker, kubernetes
+tags: monitoring, metrics, alerting
+platforms: Linux, macOS, Windows
+image: prom/prometheus
+summary: Collects numbers from your systems over time, answers questions about them and raises alerts.
+purpose: Prometheus reads metrics from programs at regular intervals and stores them as time series. Its query language turns them into rates, percentiles and alerts.
+uses: Watching servers and Kubernetes clusters | Alerts on error rates and slow responses | Data for Grafana dashboards
+features: Time series with labels | PromQL query language | Automatic discovery of targets | Alert rules
+arch: The server fetches metrics over HTTP from each target and stores them on local disk. Exporters translate for systems without metrics of their own, and Alertmanager groups and sends alerts.
+needs: Docker, or the program for your system | Local disk space, which depends on the number of series and how long you keep them
+rel: tools/grafana
+---
+## Run it
+
+Save this as `prometheus.yml`. Prometheus watches itself.
+
+```yaml
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+```
+
+```bash
+docker run -d --name prometheus \
+  -p 127.0.0.1:9090:9090 \
+  -v "$(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml" \
+  -v prometheus-data:/prometheus \
+  prom/prometheus
+```
+
+Open `http://localhost:9090` and try `rate(prometheus_http_requests_total[5m])`.
+
+## Good to know
+
+Every combination of labels is a separate series. Never use a user ID or full address as a label, or memory use grows without limit.
+
+@@ projects/coolify
+title: Coolify
+repo: https://github.com/coollabsio/coolify
+site: https://coolify.io
+docs: https://coolify.io/docs/
+in: developer-infrastructure/container-platforms
+lang: php
+tech: laravel, docker, postgresql, redis
+tags: deployment, hosting, self-hosted
+platforms: Linux
+db: PostgreSQL
+image: ghcr.io/coollabsio/coolify
+summary: Puts apps, databases and ready-made services on your own servers from a web page.
+purpose: Coolify works like a hosting service that you run yourself. It builds from a Git repository, sets up HTTPS and restarts apps, and it connects to servers over SSH.
+uses: Hosting side projects on one server | Previews for pull requests | Installing other self-hosted apps
+features: Deployment from Git | Automatic certificates | Databases with scheduled backups | Many ready-made services
+arch: A Laravel app stores its state in PostgreSQL and controls Docker on each server over SSH. A proxy in front handles domains and certificates.
+needs: A fresh Linux server with root access | At least 2 processor cores, 2 GB of memory and 10 GB of disk space, plus what your apps need
+---
+## Run it
+
+Run the official script as root on a new server. Read it first at the same address.
+
+```bash
+curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
+```
+
+Open the address it prints and create the first account immediately, because the first person to register becomes the administrator.
+
+## Good to know
+
+Building apps needs memory. On a small server, build elsewhere or use a second server for builds.
+
+@@ projects/localai
+title: LocalAI
+repo: https://github.com/mudler/LocalAI
+site: https://localai.io
+docs: https://localai.io/docs/
+in: ai-applications/local-inference
+lang: go, cpp, python
+tech: docker, openai
+tags: language-models, ai, api, self-hosted
+platforms: Linux, macOS
+image: localai/localai
+summary: A local replacement for the OpenAI API that runs text, image and speech models on your hardware.
+purpose: LocalAI answers the same requests as the OpenAI API with models on your own machine, so existing programs only need a different address.
+uses: Moving an app from a paid API to local models | Speech and image generation without a cloud service | Private document search
+features: Compatible with OpenAI's API | Text, images, speech and embeddings | Works without a GPU | Gallery of models
+arch: A Go server receives the requests and starts a separate backend for each kind of model, such as llama.cpp or Whisper.
+needs: Docker | Free memory larger than the model you choose | An optional NVIDIA, AMD or Intel GPU for speed
+alt: ollama
+install: Docker :: docker run -ti --name local-ai -p 127.0.0.1:8080:8080 -v localai-models:/models localai/localai:latest
+---
+## Run it
+
+Start it with the command above, open `http://localhost:8080` and install a model from the gallery. Then call it like the OpenAI API, using the name of the model you installed.
+
+```bash
+curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{ "model": "your-model-name", "messages": [{ "role": "user", "content": "Hello" }] }'
+```
+
+## Good to know
+
+Images for each type of GPU have their own tags, listed in the documentation. Set an API key before other machines can reach the port. Every model also has its own license.
+
+@@ projects/librechat
+title: LibreChat
+repo: https://github.com/danny-avila/LibreChat
+site: https://www.librechat.ai
+docs: https://www.librechat.ai/docs
+in: ai-applications/ai-chat-interfaces
+lang: typescript, javascript
+tech: react, nodejs, express, mongodb, docker
+tags: ai, chat, language-models, self-hosted
+platforms: Web
+db: MongoDB, PostgreSQL
+image: registry.librechat.ai/librechat-ai/librechat-dev
+summary: One chat page for many AI providers and local models, hosted by you.
+purpose: LibreChat joins several AI services in a single interface with accounts, saved conversations and shared settings, using your own API keys.
+uses: One AI chat for a team | Comparing models from different providers | A chat page for models that run on Ollama
+features: Many providers in one place | Agents and tools | Questions about uploaded files | Search through old conversations
+arch: A React app talks to a Node.js server. MongoDB stores conversations, Meilisearch makes them searchable, and a separate service with a vector database answers questions about files.
+needs: Docker with Docker Compose | At least 1 GB of memory for the containers, 2 GB recommended | An API key from a provider, or a local model
+rel: projects/ollama, projects/meilisearch
+---
+## Run it
+
+```bash
+git clone https://github.com/LibreChat-AI/LibreChat.git
+cd LibreChat
+cp .env.example .env
+docker compose up -d
+```
+
+Open `http://localhost:3080` and register. The first account becomes the administrator. Provider keys go in `.env`; replace the example secrets there before other people use it.
+
+@@ projects/langfuse
+title: Langfuse
+repo: https://github.com/langfuse/langfuse
+site: https://langfuse.com
+docs: https://langfuse.com/docs
+in: ai-applications/llm-management
+license: MIT
+lang: typescript
+tech: nextjs, postgresql, clickhouse, redis, docker
+tags: language-models, observability, evaluation
+platforms: Web
+db: PostgreSQL, ClickHouse
+image: docker.langfuse.com/langfuse/langfuse
+summary: Shows what your AI app sent, received, cost and got wrong.
+purpose: Langfuse records each step of a request to a language model, so developers can find slow, costly or poor answers and test changes to prompts.
+uses: Finding out why an answer was wrong | Following the cost of each customer or feature | Testing a prompt before release
+features: Traces of every step | Prompt versions | Scores from people and models | Test datasets
+arch: A Next.js app receives events and a worker processes them. ClickHouse stores the traces, PostgreSQL the accounts and settings, Redis the queue, and S3-compatible storage the raw data.
+needs: Docker with Docker Compose | PostgreSQL, ClickHouse, Redis and S3-compatible storage, all included in the Compose file | New passwords in place of the example ones
+---
+## Run it
+
+```bash
+git clone https://github.com/langfuse/langfuse.git
+cd langfuse
+docker compose up
+```
+
+Open `http://localhost:3000`, create an account and a project, and copy its keys into your app. Before real use, change every line marked `CHANGEME` in `docker-compose.yml`.
+
+## License
+
+The main code is MIT licensed. The `ee` folders have a separate commercial license.
+
+@@ projects/medusa
+title: Medusa
+repo: https://github.com/medusajs/medusa
+site: https://medusajs.com
+docs: https://docs.medusajs.com
+in: business-and-web-applications/e-commerce
+license: MIT
+lang: typescript
+tech: nodejs, postgresql, redis, react
+tags: e-commerce, shop, headless
+platforms: Linux, macOS, Windows
+db: PostgreSQL
+summary: The server and admin of an online shop, for developers who build their own storefront.
+purpose: Medusa handles products, carts, orders, payments and shipping through an API. You connect any website or app as the storefront and change the server in TypeScript.
+uses: Shops with a custom design or process | Selling in several countries and currencies | Business-to-business ordering
+features: Products, stock and orders | Several regions and currencies | Admin dashboard | Workflows with steps that can be undone
+arch: Each area, such as carts or orders, is a separate module with its own tables. Workflows connect modules and undo earlier steps after a failure. API routes and the admin page can be extended.
+needs: A supported version of Node.js | PostgreSQL | Redis in production | Git
+---
+## Run it
+
+With PostgreSQL running, this creates a shop server and an admin user, and can add a Next.js storefront.
+
+```bash
+npx create-medusa-app@latest my-medusa-store
+```
+
+The admin page opens at `http://localhost:9000/app`. Payments and shipping need their own providers before the shop can take real orders.
+
+## License
+
+The main code is MIT licensed. Files listed as Enterprise Edition have a separate license.
+
+@@ projects/erpnext
+title: ERPNext
+repo: https://github.com/frappe/erpnext
+site: https://frappe.io/erpnext
+docs: https://docs.frappe.io/erpnext
+in: business-and-web-applications/erp-and-inventory
+license: GPL-3.0
+lang: python, javascript
+tech: docker, redis, mysql
+tags: erp, accounting, inventory, business
+platforms: Web
+db: MariaDB, PostgreSQL
+image: frappe/erpnext
+summary: Accounting, stock, sales, purchasing and manufacturing in one business system.
+purpose: ERPNext joins the records of a business, so a sale updates stock and accounts without entering it again. Forms and processes can be changed without programming.
+uses: Small and medium trading companies | Workshops and manufacturers | Replacing separate spreadsheets for stock and accounts
+features: Accounting and invoices | Stock across several warehouses | Purchasing and sales | Manufacturing and projects
+arch: ERPNext is an app on the Frappe framework, where most screens are generated from descriptions of the data. MariaDB stores the records, Redis handles cache and queues, and workers run background jobs.
+needs: Docker with Docker Compose | Roughly 4 GB of memory for a comfortable trial | Someone who knows your accounting rules for the real setup
+---
+## Try it
+
+This demo is for trying it out, not for real data.
+
+```bash
+git clone https://github.com/frappe/frappe_docker
+cd frappe_docker
+docker compose -f pwd.yml up -d
+```
+
+Wait a few minutes for the site to be created, then open `http://localhost:8080` and sign in as `Administrator` with the password `admin`.
+
+## For real use
+
+The same repository documents production setups with your own domain, passwords and backups.
+
+@@ projects/chatwoot
+title: Chatwoot
+repo: https://github.com/chatwoot/chatwoot
+site: https://www.chatwoot.com
+docs: https://developers.chatwoot.com/self-hosted
+in: business-and-web-applications/customer-support
+license: MIT
+lang: ruby, typescript
+tech: rails, vue, postgresql, redis, docker
+tags: customer-support, live-chat, helpdesk
+platforms: Web, Android, iOS
+db: PostgreSQL
+image: chatwoot/chatwoot
+summary: A shared inbox for customer messages from your website, email and social channels.
+purpose: Chatwoot collects conversations from several channels in one place, where a team can assign, answer and follow them.
+uses: Live chat on a website | A support mailbox shared by a team | Answering messages from several social channels
+features: Website chat widget | Email and social channels | Saved replies and automation | Help center articles
+arch: A Rails app with a Vue interface stores conversations in PostgreSQL. Sidekiq workers handle incoming and outgoing messages through Redis.
+needs: Docker with Docker Compose, or a Linux server | PostgreSQL with the pgvector extension and Redis, both included in the Compose file | An SMTP server for email
+---
+## Run it
+
+```bash
+mkdir chatwoot && cd chatwoot
+curl -o .env https://raw.githubusercontent.com/chatwoot/chatwoot/develop/.env.example
+curl -o docker-compose.yaml https://raw.githubusercontent.com/chatwoot/chatwoot/develop/docker-compose.production.yaml
+```
+
+Edit `.env` and set `SECRET_KEY_BASE`, `FRONTEND_URL` and the PostgreSQL and Redis passwords, using the same PostgreSQL password in the Compose file. Then prepare the database and start it.
+
+```bash
+docker compose run --rm rails bundle exec rails db:chatwoot_prepare
+docker compose up -d
+```
+
+Open `http://localhost:3000` and create the first account.
+
+## License
+
+The main code is MIT licensed. The `enterprise` folder has a separate license.
+
+@@ projects/ghost
+title: Ghost
+repo: https://github.com/TryGhost/Ghost
+site: https://ghost.org
+docs: https://docs.ghost.org
+in: business-and-web-applications/content-management
+lang: javascript, typescript
+tech: nodejs, react, mysql, docker
+tags: publishing, newsletter, blog, self-hosted
+platforms: Web
+db: MySQL
+image: ghost
+summary: A publishing platform for blogs and newsletters, with members and paid subscriptions.
+purpose: Ghost combines a website, an email newsletter and reader accounts. Writers use its editor, and readers can subscribe for free or pay.
+uses: Independent publications | Company blogs with a newsletter | A content source for another website
+features: Focused editor | Newsletters | Free and paid memberships | Themes and a content API
+arch: A Node.js server renders the site with Handlebars themes and offers content and admin APIs. The admin app is separate, and MySQL stores the content.
+needs: A Linux server with a domain | MySQL 8 | A Mailgun account for newsletters | At least 1 GB of memory
+---
+## Try it
+
+This starts a local copy with a temporary setup, without email or MySQL.
+
+```bash
+docker run -d --name ghost \
+  -e NODE_ENV=development \
+  -e url=http://localhost:2368 \
+  -p 127.0.0.1:2368:2368 \
+  -v ghost-content:/var/lib/ghost/content \
+  ghost
+```
+
+Open `http://localhost:2368/ghost` to create the owner account.
+
+## For real use
+
+Follow the [official Docker guide](https://docs.ghost.org/install/docker), which sets up MySQL, HTTPS and email.
+
+@@ projects/wordpress
+title: WordPress
+repo: https://github.com/WordPress/WordPress
+site: https://wordpress.org
+docs: https://wordpress.org/documentation/
+in: business-and-web-applications/content-management
+license: GPL-2.0
+lang: php, javascript
+tech: mysql, docker, react
+tags: website, blog, publishing, cms
+platforms: Web
+db: MySQL, MariaDB
+image: wordpress
+summary: A content management system for websites of every kind, extended with themes and plugins.
+purpose: WordPress lets people without programming skills write and arrange pages. Themes decide the look, and plugins add features such as shops and forms.
+uses: Business websites and blogs | Online shops with WooCommerce | Editing content for a separate front end
+features: Block editor | Themes and plugins | Users with different roles | REST API
+arch: PHP builds each page from a theme and content in MySQL or MariaDB. Hooks let plugins change nearly every step.
+needs: PHP 7.4 or later, with a newer version recommended | MySQL 8 or MariaDB 10.6 or later recommended | HTTPS
+---
+## Run it
+
+Save this as `compose.yml` and change both passwords.
+
+```yaml
+services:
+  wordpress:
+    image: wordpress
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: change-me
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wordpress:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    restart: always
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: change-me
+      MYSQL_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+volumes:
+  wordpress:
+  db:
+```
+
+```bash
+docker compose up -d
+```
+
+Open `http://localhost:8080` and follow the setup.
+
+## Good to know
+
+Keep WordPress, themes and plugins up to date, and install only plugins you need. Development happens in a separate repository; this one is a mirror.
+
+@@ projects/strapi
+title: Strapi
+repo: https://github.com/strapi/strapi
+site: https://strapi.io
+docs: https://docs.strapi.io
+in: business-and-web-applications/content-management
+license: MIT
+lang: typescript, javascript
+tech: nodejs, react, postgresql, sqlite
+tags: cms, headless, api
+platforms: Linux, macOS, Windows
+db: SQLite, PostgreSQL, MySQL, MariaDB
+summary: A headless content management system that creates an API from the content types you design.
+purpose: Strapi gives editors an admin page and developers a REST and GraphQL API. You define the content types, and any website or app can read them.
+uses: Content for a website and an app together | Product and marketing content | A quick API with an admin page
+features: Visual builder for content types | REST and GraphQL | Media library | Roles and permissions
+arch: A Node.js server built on Koa creates routes and tables from content types saved as files in your project. The admin page is a React app.
+needs: A supported LTS version of Node.js | SQLite for development, PostgreSQL or MySQL in production | Python to build SQLite on some systems
+---
+## Run it
+
+```bash
+npx create-strapi@latest my-strapi-project
+cd my-strapi-project
+npm run develop
+```
+
+Open `http://localhost:1337/admin`, create the administrator and add a content type. New content is private: allow access under **Settings → Roles → Public** before calling the API.
+
+## License
+
+The main code is MIT licensed. The `ee` folders have a separate commercial license.
+
+@@ projects/home-assistant
+title: Home Assistant
+repo: https://github.com/home-assistant/core
+site: https://www.home-assistant.io
+docs: https://www.home-assistant.io/docs/
+in: practical-engineering/home-automation
+featured: true
+lang: python
+tech: docker, asyncio, sqlite, mqtt
+tags: smart-home, iot, automation, self-hosted
+platforms: Linux, Android, iOS, Web
+db: SQLite, MariaDB, PostgreSQL
+image: ghcr.io/home-assistant/home-assistant
+summary: Controls lights, sensors and appliances from many makers in one place, inside your own home.
+purpose: Home Assistant connects devices that don't normally work together and automates them. It runs locally, so most of it keeps working without the internet.
+uses: Lights and heating that follow your day | Watching energy use | Joining devices from different makers
+features: Integrations for many brands | Automations with a visual editor | Energy dashboard | Phone apps and voice control
+arch: An asyncio core written in Python keeps the state of every device and passes events between integrations. Automations react to those events, and a recorder stores history in a database.
+needs: A small computer that stays on, such as a Raspberry Pi or a mini PC | For the full version, its own system or a virtual machine with 2 GB of memory and 2 processors | Radio sticks for Zigbee or Z-Wave devices
+---
+## Run it
+
+Home Assistant OS on its own device is the easiest choice, because it includes backups and add-ons. On an existing Linux server, use the container. Change the time zone and the folder.
+
+```bash
+docker run -d \
+  --name homeassistant \
+  --privileged \
+  --restart=unless-stopped \
+  --stop-timeout 60 \
+  -e TZ=Africa/Cairo \
+  -v /path/to/config:/config \
+  -v /run/dbus:/run/dbus:ro \
+  --network=host \
+  ghcr.io/home-assistant/home-assistant:stable
+```
+
+Open `http://localhost:8123`. It searches the network for devices during the first setup.
+
+@@ projects/node-red
+title: Node-RED
+repo: https://github.com/node-red/node-red
+site: https://nodered.org
+docs: https://nodered.org/docs/
+in: practical-engineering/iot-platforms
+lang: javascript
+tech: nodejs, docker, mqtt
+tags: iot, automation, visual-programming
+platforms: Linux, macOS, Windows
+image: nodered/node-red
+summary: Connects devices, services and data by drawing lines between blocks.
+purpose: Node-RED is a visual editor for programs that react to events. Each block does one job, and messages travel along the lines between them.
+uses: Reading sensors and storing the values | Connecting industrial machines to a database | Home automation logic
+features: Editor in the browser | Large library of extra blocks | Custom JavaScript where needed | Dashboards through an add-on
+arch: A Node.js server runs the flows and serves the editor. Flows are saved as JSON, and extra blocks are npm packages.
+needs: Docker, or a supported version of Node.js | A Raspberry Pi is enough for small projects | An MQTT broker for most sensor projects
+rel: projects/home-assistant
+install: Docker :: docker run -it -p 127.0.0.1:1880:1880 -v node_red_data:/data --name mynodered nodered/node-red
+---
+## Run it
+
+Start it with the command above and open `http://localhost:1880`.
+
+## First flow
+
+1. Drag **inject**, **function** and **debug** into the workspace and connect them in that order.
+2. Open **function** and enter the code below.
+3. Choose **Deploy** and press the button on **inject**. The message appears in the debug panel.
+
+```javascript
+const celsius = 20 + Math.random() * 10;
+msg.payload = { celsius: Number(celsius.toFixed(1)), warm: celsius > 26 };
+return msg;
+```
+
+## Good to know
+
+The editor has no password at first, and anyone who can open it can run code. Set one before other machines can reach it.
+
+@@ projects/frigate
+title: Frigate
+repo: https://github.com/blakeblackshear/frigate
+site: https://frigate.video
+docs: https://docs.frigate.video
+in: practical-engineering/computer-vision
+lang: python, typescript
+tech: docker, sqlite, mqtt, react
+tags: computer-vision, cameras, surveillance, self-hosted
+platforms: Linux
+db: SQLite
+image: ghcr.io/blakeblackshear/frigate
+summary: Records security cameras and recognizes people, cars and animals on your own hardware.
+purpose: Frigate looks for movement in camera streams and checks only those areas for objects. It keeps recordings and sends events without using a cloud service.
+uses: Home and shop security | Alerts for people but not for moving trees | Camera events in Home Assistant
+features: Local object detection | Recording by movement or time | Zones and masks | Integration with Home Assistant
+arch: FFmpeg reads each camera. A light motion check chooses parts of the picture, and a detector on a GPU or other accelerator recognizes objects. Events go to SQLite and MQTT.
+needs: Linux with Docker | IP cameras that offer an RTSP stream, ideally with H.264 | A supported GPU or detection accelerator | A disk suited to constant recording
+rel: projects/home-assistant
+---
+## Run it
+
+Create `config/config.yml` and put in your camera's address.
+
+```yaml
+mqtt:
+  enabled: false
+
+cameras:
+  entrance:
+    ffmpeg:
+      inputs:
+        - path: rtsp://user:password@192.168.1.20:554/stream
+          roles: [detect, record]
+```
+
+Save this as `compose.yml` next to the `config` folder, then run `docker compose up -d`.
+
+```yaml
+services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:stable
+    restart: unless-stopped
+    stop_grace_period: 30s
+    shm_size: "256mb"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./config:/config
+      - ./storage:/media/frigate
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    ports:
+      - "8971:8971"
+```
+
+The page is at `https://localhost:8971`; the first password is in the container's log. Without an accelerator, detection uses the processor and is only suitable for a test. The hardware page explains how to add one.
+
+@@ projects/netbox
+title: NetBox
+repo: https://github.com/netbox-community/netbox
+site: https://netboxlabs.com
+docs: https://netboxlabs.com/docs/netbox/
+in: practical-engineering/network-management
+lang: python, typescript
+tech: django, postgresql, redis, docker
+tags: networking, inventory, ip-addresses, automation
+platforms: Web
+db: PostgreSQL
+image: netboxcommunity/netbox
+summary: Records the devices, cables and IP addresses of a network as it should be.
+purpose: NetBox is the reference for a network: what is in each rack, how it is connected and which addresses are in use. Automation tools read it to configure real equipment.
+uses: Data center and office network documentation | Finding free IP addresses | Generating device configuration
+features: IP addresses and VLANs | Racks, devices and cables | REST and GraphQL APIs | Record of every change
+arch: A Django app stores its data in PostgreSQL and uses Redis for cache and background jobs. Plugins can add new kinds of data.
+needs: Docker with Docker Compose, or Python on Linux | PostgreSQL and Redis, included in the Compose setup
+---
+## Run it
+
+These steps come from the community's Docker repository.
+
+```bash
+git clone -b release https://github.com/netbox-community/netbox-docker.git
+cd netbox-docker
+cp docker-compose.override.yml.example docker-compose.override.yml
+docker compose pull
+docker compose up -d
+```
+
+Wait a few minutes, open `http://localhost:8000` and create the first user:
+
+```bash
+docker compose exec netbox /opt/netbox/netbox/manage.py createsuperuser
+```
+
+## Good to know
+
+NetBox describes the intended network and doesn't discover or monitor equipment. Replace the example secrets in the `env` folder before real use.

@@ -9,20 +9,46 @@ updated: 2026-12-31
 featured: true
 status: active
 license: MIT
-version: "3.10.2"
-repositoryUrl: https://github.com/facebook/docusaurus
+version: 3.10.2
+released: 2026-07-10
+verified: 2026-12-31
+repositoryUrl: https://github.com/meta/docusaurus
 websiteUrl: https://docusaurus.io
 documentationUrl: https://docusaurus.io/docs
-languages: [typescript]
-technologies: [react, nodejs, markdown]
-tags: [documentation, static-site]
-platforms: [Web]
+purpose: Docusaurus turns a folder of Markdown files into a documentation site with navigation, a blog and search integration. The result is plain files that any static host can serve.
+useCases:
+  - Product and API documentation
+  - Documentation for several versions of one product
+  - Project sites with a blog
+features:
+  - Versioned documentation
+  - Translations
+  - Markdown pages that can contain React components
+  - Themes and plugins
+architecture: A Node.js build reads the Markdown files and renders every page to HTML with React. In the browser, React takes over and later pages load without a full reload.
+requirements:
+  - Node.js 20 or later
+  - Any static web host for the finished site
+languages:
+  - typescript
+technologies:
+  - react
+  - nodejs
+  - markdown
+tags:
+  - documentation
+  - static-site
 installation:
   - label: npx
     command: npx create-docusaurus@latest my-website classic
-dependencies: [Node.js 20 or later]
-related: [tools/github-pages, tools/storybook, knowledge/static-site-generation]
+platforms:
+  - Web
+related:
+  - tools/github-pages
+  - tools/storybook
+  - knowledge/static-site-generation
 ---
+
 ## Getting started
 
 Create a site with the classic template, then start the development server.
