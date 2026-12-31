@@ -9,10 +9,25 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { listPages, loadLibrary } from "./tools/content/load";
+import { contentPlugin } from "./tools/content/plugin";
+
+const root = import.meta.dirname;
+
+// `bun run build:pages` sets this: plain files for GitHub Pages, with no server bundle.
+const forGitHubPages = process.env["GITHUB_PAGES_BUILD"] === "1";
+// "/" on a custom domain, "/<repository>/" on <owner>.github.io.
+const base = `${(process.env["BASE_PATH"] ?? "").replace(/\/+$/, "")}/`;
+
 export default defineConfig({
+  plugins: [contentPlugin(root)],
+  vite: { base },
+  ...(forGitHubPages ? { nitro: false as const } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    pages: listPages(loadLibrary(root)).map((path) => ({ path })),
+    prerender: { enabled: true, autoStaticPathsDiscovery: false, failOnError: true },
   },
 });
