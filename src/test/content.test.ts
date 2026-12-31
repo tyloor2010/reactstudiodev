@@ -40,7 +40,7 @@ function concept(slug: string, changes: Record<string, unknown> = {}) {
 
 describe("the content in this repository", () => {
   it("has no mistakes", () => {
-    expect(loadLibrary(project).index.resources.length).toBeGreaterThan(0);
+    expect(loadLibrary(project).resources.length).toBeGreaterThan(0);
   });
 });
 
@@ -50,9 +50,10 @@ describe("content rules", () => {
     concept("unfinished", { publication: "draft" });
     concept("removed", { publication: "archived" });
     const library = loadLibrary(root);
-    expect(library.index.resources.map((item) => item.slug)).toEqual(["shown"]);
+    expect(library.resources.map((item) => item.slug)).toEqual(["shown"]);
     expect([...publicFiles(library).keys()]).toEqual([
       "data/v1/index.json",
+      "data/v1/manifest.json",
       "data/v1/knowledge/shown.json",
     ]);
   });

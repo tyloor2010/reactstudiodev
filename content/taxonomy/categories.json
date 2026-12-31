@@ -1,86 +1,820 @@
 {
   "projects": [
     {
-      "id": "developer-platforms",
-      "name": "Developer Platforms"
+      "id": "self-hosted-applications",
+      "name": "Self-Hosted Applications",
+      "subcategories": [
+        {
+          "id": "file-management-and-storage",
+          "name": "File Management and Storage"
+        },
+        {
+          "id": "password-managers",
+          "name": "Password Managers"
+        },
+        {
+          "id": "knowledge-management",
+          "name": "Knowledge Management"
+        },
+        {
+          "id": "project-management",
+          "name": "Project Management"
+        },
+        {
+          "id": "documentation-platforms",
+          "name": "Documentation Platforms"
+        },
+        {
+          "id": "analytics-platforms",
+          "name": "Analytics Platforms"
+        },
+        {
+          "id": "monitoring",
+          "name": "Monitoring"
+        },
+        {
+          "id": "media-servers",
+          "name": "Media Servers"
+        },
+        {
+          "id": "developer-dashboards",
+          "name": "Developer Dashboards"
+        },
+        {
+          "id": "collaboration",
+          "name": "Collaboration"
+        },
+        {
+          "id": "communication",
+          "name": "Communication"
+        }
+      ]
     },
     {
-      "id": "design-and-collaboration",
-      "name": "Design and Collaboration"
+      "id": "developer-infrastructure",
+      "name": "Developer Infrastructure",
+      "subcategories": [
+        {
+          "id": "api-gateways-and-proxies",
+          "name": "API Gateways and Proxies"
+        },
+        {
+          "id": "authentication-platforms",
+          "name": "Authentication Platforms"
+        },
+        {
+          "id": "backend-as-a-service",
+          "name": "Backend as a Service"
+        },
+        {
+          "id": "databases",
+          "name": "Databases"
+        },
+        {
+          "id": "search-platforms",
+          "name": "Search Platforms"
+        },
+        {
+          "id": "message-brokers",
+          "name": "Message Brokers"
+        },
+        {
+          "id": "workflow-automation",
+          "name": "Workflow Automation"
+        },
+        {
+          "id": "container-platforms",
+          "name": "Container Platforms"
+        },
+        {
+          "id": "code-hosting-and-ci-cd",
+          "name": "Code Hosting and CI/CD"
+        },
+        {
+          "id": "logging-platforms",
+          "name": "Logging Platforms"
+        },
+        {
+          "id": "error-tracking",
+          "name": "Error Tracking"
+        },
+        {
+          "id": "observability",
+          "name": "Observability"
+        }
+      ]
     },
     {
-      "id": "documentation",
-      "name": "Documentation"
+      "id": "ai-applications",
+      "name": "AI Applications",
+      "subcategories": [
+        {
+          "id": "ai-chat-interfaces",
+          "name": "AI Chat Interfaces"
+        },
+        {
+          "id": "llm-management",
+          "name": "LLM Management"
+        },
+        {
+          "id": "ai-workflow-builders",
+          "name": "AI Workflow Builders"
+        },
+        {
+          "id": "document-processing",
+          "name": "Document Processing"
+        },
+        {
+          "id": "knowledge-retrieval",
+          "name": "Knowledge Retrieval"
+        },
+        {
+          "id": "local-inference",
+          "name": "Local Inference"
+        }
+      ]
     },
     {
-      "id": "artificial-intelligence",
-      "name": "Artificial Intelligence"
+      "id": "business-and-web-applications",
+      "name": "Business and Web Applications",
+      "subcategories": [
+        {
+          "id": "e-commerce",
+          "name": "E-Commerce"
+        },
+        {
+          "id": "learning-management",
+          "name": "Learning Management"
+        },
+        {
+          "id": "booking",
+          "name": "Booking"
+        },
+        {
+          "id": "crm",
+          "name": "CRM"
+        },
+        {
+          "id": "erp-and-inventory",
+          "name": "ERP and Inventory"
+        },
+        {
+          "id": "customer-support",
+          "name": "Customer Support"
+        },
+        {
+          "id": "content-management",
+          "name": "Content Management"
+        },
+        {
+          "id": "form-builders",
+          "name": "Form Builders"
+        },
+        {
+          "id": "website-builders",
+          "name": "Website Builders"
+        }
+      ]
     },
     {
-      "id": "game-engines",
-      "name": "Game Engines"
-    },
-    {
-      "id": "databases",
-      "name": "Databases"
-    },
-    {
-      "id": "infrastructure",
-      "name": "Infrastructure"
-    },
-    {
-      "id": "applications",
-      "name": "Applications"
+      "id": "practical-engineering",
+      "name": "Practical Engineering",
+      "subcategories": [
+        {
+          "id": "robotics",
+          "name": "Robotics"
+        },
+        {
+          "id": "computer-vision",
+          "name": "Computer Vision"
+        },
+        {
+          "id": "iot-platforms",
+          "name": "IoT Platforms"
+        },
+        {
+          "id": "network-management",
+          "name": "Network Management"
+        },
+        {
+          "id": "home-automation",
+          "name": "Home Automation"
+        },
+        {
+          "id": "game-engines",
+          "name": "Game Engines"
+        },
+        {
+          "id": "desktop-applications",
+          "name": "Desktop Applications"
+        }
+      ]
     }
   ],
   "libraries": [
     {
-      "id": "javascript-and-typescript",
-      "name": "JavaScript and TypeScript"
+      "id": "frontend-development",
+      "name": "Frontend Development",
+      "subcategories": [
+        {
+          "id": "react",
+          "name": "React"
+        },
+        {
+          "id": "vue",
+          "name": "Vue"
+        },
+        {
+          "id": "angular",
+          "name": "Angular"
+        },
+        {
+          "id": "svelte",
+          "name": "Svelte"
+        },
+        {
+          "id": "solidjs",
+          "name": "SolidJS"
+        },
+        {
+          "id": "state-management",
+          "name": "State Management"
+        },
+        {
+          "id": "component-libraries",
+          "name": "Component Libraries"
+        },
+        {
+          "id": "ui-utilities",
+          "name": "UI Utilities"
+        },
+        {
+          "id": "css-frameworks",
+          "name": "CSS Frameworks"
+        },
+        {
+          "id": "forms",
+          "name": "Forms"
+        },
+        {
+          "id": "routing",
+          "name": "Routing"
+        },
+        {
+          "id": "data-fetching",
+          "name": "Data Fetching"
+        },
+        {
+          "id": "animation",
+          "name": "Animation"
+        },
+        {
+          "id": "charts-and-visualization",
+          "name": "Charts and Visualization"
+        },
+        {
+          "id": "drag-and-drop",
+          "name": "Drag and Drop"
+        },
+        {
+          "id": "rich-text-editors",
+          "name": "Rich Text Editors"
+        },
+        {
+          "id": "tables-and-grids",
+          "name": "Tables and Grids"
+        },
+        {
+          "id": "accessibility",
+          "name": "Accessibility"
+        },
+        {
+          "id": "internationalization",
+          "name": "Internationalization"
+        },
+        {
+          "id": "frontend-performance",
+          "name": "Frontend Performance"
+        },
+        {
+          "id": "3d-graphics",
+          "name": "3D Graphics"
+        }
+      ]
     },
     {
-      "id": "react",
-      "name": "React"
+      "id": "backend-development",
+      "name": "Backend Development",
+      "subcategories": [
+        {
+          "id": "web-frameworks",
+          "name": "Web Frameworks"
+        },
+        {
+          "id": "authentication",
+          "name": "Authentication"
+        },
+        {
+          "id": "authorization",
+          "name": "Authorization"
+        },
+        {
+          "id": "api-development",
+          "name": "API Development"
+        },
+        {
+          "id": "graphql",
+          "name": "GraphQL"
+        },
+        {
+          "id": "websockets",
+          "name": "WebSockets"
+        },
+        {
+          "id": "background-jobs",
+          "name": "Background Jobs"
+        },
+        {
+          "id": "file-processing",
+          "name": "File Processing"
+        },
+        {
+          "id": "email",
+          "name": "Email"
+        },
+        {
+          "id": "logging",
+          "name": "Logging"
+        },
+        {
+          "id": "validation",
+          "name": "Validation"
+        },
+        {
+          "id": "caching",
+          "name": "Caching"
+        },
+        {
+          "id": "scheduling",
+          "name": "Scheduling"
+        },
+        {
+          "id": "backend-security",
+          "name": "Backend Security"
+        },
+        {
+          "id": "http-clients",
+          "name": "HTTP Clients"
+        }
+      ]
     },
     {
-      "id": "python",
-      "name": "Python"
-    },
-    {
-      "id": "node-js",
-      "name": "Node.js"
-    },
-    {
-      "id": "css-and-ui",
-      "name": "CSS and UI"
-    },
-    {
-      "id": "backend",
-      "name": "Backend"
-    },
-    {
-      "id": "databases",
-      "name": "Databases"
+      "id": "python-development",
+      "name": "Python Development",
+      "subcategories": [
+        {
+          "id": "web-frameworks",
+          "name": "Web Frameworks"
+        },
+        {
+          "id": "web-servers",
+          "name": "Web Servers"
+        },
+        {
+          "id": "http-clients",
+          "name": "HTTP Clients"
+        },
+        {
+          "id": "data-validation",
+          "name": "Data Validation"
+        },
+        {
+          "id": "automation",
+          "name": "Automation"
+        },
+        {
+          "id": "web-scraping",
+          "name": "Web Scraping"
+        },
+        {
+          "id": "async-programming",
+          "name": "Async Programming"
+        },
+        {
+          "id": "cli-development",
+          "name": "CLI Development"
+        },
+        {
+          "id": "serialization",
+          "name": "Serialization"
+        },
+        {
+          "id": "image-processing",
+          "name": "Image Processing"
+        },
+        {
+          "id": "templating",
+          "name": "Templating"
+        },
+        {
+          "id": "logging",
+          "name": "Logging"
+        }
+      ]
     },
     {
       "id": "ai-and-machine-learning",
-      "name": "AI and Machine Learning"
+      "name": "AI and Machine Learning",
+      "subcategories": [
+        {
+          "id": "deep-learning",
+          "name": "Deep Learning"
+        },
+        {
+          "id": "machine-learning",
+          "name": "Machine Learning"
+        },
+        {
+          "id": "hugging-face",
+          "name": "Hugging Face"
+        },
+        {
+          "id": "model-serving",
+          "name": "Model Serving"
+        },
+        {
+          "id": "embeddings",
+          "name": "Embeddings"
+        },
+        {
+          "id": "rag-development",
+          "name": "RAG Development"
+        },
+        {
+          "id": "llm-integrations",
+          "name": "LLM Integrations"
+        },
+        {
+          "id": "agent-frameworks",
+          "name": "Agent Frameworks"
+        },
+        {
+          "id": "computer-vision",
+          "name": "Computer Vision"
+        },
+        {
+          "id": "natural-language-processing",
+          "name": "Natural Language Processing"
+        },
+        {
+          "id": "speech-processing",
+          "name": "Speech Processing"
+        },
+        {
+          "id": "model-evaluation",
+          "name": "Model Evaluation"
+        }
+      ]
     },
     {
-      "id": "security",
-      "name": "Security"
+      "id": "database-engineering",
+      "name": "Database Engineering",
+      "subcategories": [
+        {
+          "id": "database-drivers",
+          "name": "Database Drivers"
+        },
+        {
+          "id": "orms",
+          "name": "ORMs"
+        },
+        {
+          "id": "query-builders",
+          "name": "Query Builders"
+        },
+        {
+          "id": "migration-tools",
+          "name": "Migration Tools"
+        },
+        {
+          "id": "redis",
+          "name": "Redis"
+        },
+        {
+          "id": "embedded-databases",
+          "name": "Embedded Databases"
+        },
+        {
+          "id": "vector-databases",
+          "name": "Vector Databases"
+        },
+        {
+          "id": "search-engines",
+          "name": "Search Engines"
+        }
+      ]
     },
     {
-      "id": "automation",
-      "name": "Automation"
+      "id": "devops-and-cloud",
+      "name": "DevOps and Cloud",
+      "subcategories": [
+        {
+          "id": "containers",
+          "name": "Containers"
+        },
+        {
+          "id": "kubernetes",
+          "name": "Kubernetes"
+        },
+        {
+          "id": "infrastructure-as-code",
+          "name": "Infrastructure as Code"
+        },
+        {
+          "id": "ci-cd",
+          "name": "CI/CD"
+        },
+        {
+          "id": "monitoring",
+          "name": "Monitoring"
+        },
+        {
+          "id": "distributed-tracing",
+          "name": "Distributed Tracing"
+        },
+        {
+          "id": "cloud-sdks",
+          "name": "Cloud SDKs"
+        },
+        {
+          "id": "deployment-automation",
+          "name": "Deployment Automation"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "subcategories": [
+        {
+          "id": "cryptography",
+          "name": "Cryptography"
+        },
+        {
+          "id": "authentication",
+          "name": "Authentication"
+        },
+        {
+          "id": "dependency-auditing",
+          "name": "Dependency Auditing"
+        },
+        {
+          "id": "static-analysis",
+          "name": "Static Analysis"
+        },
+        {
+          "id": "security-testing",
+          "name": "Security Testing"
+        },
+        {
+          "id": "network-analysis",
+          "name": "Network Analysis"
+        },
+        {
+          "id": "secrets-management",
+          "name": "Secrets Management"
+        },
+        {
+          "id": "application-security",
+          "name": "Application Security"
+        }
+      ]
     },
     {
       "id": "mobile-development",
-      "name": "Mobile Development"
+      "name": "Mobile Development",
+      "subcategories": [
+        {
+          "id": "react-native",
+          "name": "React Native"
+        },
+        {
+          "id": "flutter",
+          "name": "Flutter"
+        },
+        {
+          "id": "android",
+          "name": "Android"
+        },
+        {
+          "id": "ios",
+          "name": "iOS"
+        },
+        {
+          "id": "networking",
+          "name": "Networking"
+        },
+        {
+          "id": "local-storage",
+          "name": "Local Storage"
+        },
+        {
+          "id": "notifications",
+          "name": "Notifications"
+        },
+        {
+          "id": "navigation",
+          "name": "Navigation"
+        }
+      ]
     },
     {
       "id": "game-development",
-      "name": "Game Development"
+      "name": "Game Development",
+      "subcategories": [
+        {
+          "id": "2d-game-engines",
+          "name": "2D Game Engines"
+        },
+        {
+          "id": "unity",
+          "name": "Unity"
+        },
+        {
+          "id": "godot",
+          "name": "Godot"
+        },
+        {
+          "id": "unreal-engine",
+          "name": "Unreal Engine"
+        },
+        {
+          "id": "physics-engines",
+          "name": "Physics Engines"
+        },
+        {
+          "id": "rendering",
+          "name": "Rendering"
+        },
+        {
+          "id": "audio",
+          "name": "Audio"
+        },
+        {
+          "id": "game-networking",
+          "name": "Game Networking"
+        },
+        {
+          "id": "ecs-frameworks",
+          "name": "ECS Frameworks"
+        },
+        {
+          "id": "game-mathematics",
+          "name": "Game Mathematics"
+        }
+      ]
+    },
+    {
+      "id": "systems-and-engineering",
+      "name": "Systems and Engineering",
+      "subcategories": [
+        {
+          "id": "c-and-cpp",
+          "name": "C and C++"
+        },
+        {
+          "id": "rust",
+          "name": "Rust"
+        },
+        {
+          "id": "go",
+          "name": "Go"
+        },
+        {
+          "id": "java",
+          "name": "Java"
+        },
+        {
+          "id": "dotnet",
+          "name": ".NET"
+        },
+        {
+          "id": "networking",
+          "name": "Networking"
+        },
+        {
+          "id": "embedded-development",
+          "name": "Embedded Development"
+        },
+        {
+          "id": "robotics",
+          "name": "Robotics"
+        },
+        {
+          "id": "hardware-interfaces",
+          "name": "Hardware Interfaces"
+        },
+        {
+          "id": "compilers-and-parsers",
+          "name": "Compilers and Parsers"
+        },
+        {
+          "id": "build-systems",
+          "name": "Build Systems"
+        },
+        {
+          "id": "algorithms",
+          "name": "Algorithms"
+        },
+        {
+          "id": "cli-development",
+          "name": "CLI Development"
+        }
+      ]
+    },
+    {
+      "id": "testing-and-quality",
+      "name": "Testing and Quality",
+      "subcategories": [
+        {
+          "id": "unit-testing",
+          "name": "Unit Testing"
+        },
+        {
+          "id": "component-testing",
+          "name": "Component Testing"
+        },
+        {
+          "id": "end-to-end-testing",
+          "name": "End-to-End Testing"
+        },
+        {
+          "id": "api-testing",
+          "name": "API Testing"
+        },
+        {
+          "id": "performance-testing",
+          "name": "Performance Testing"
+        },
+        {
+          "id": "mocking",
+          "name": "Mocking"
+        },
+        {
+          "id": "test-data",
+          "name": "Test Data"
+        },
+        {
+          "id": "property-based-testing",
+          "name": "Property-Based Testing"
+        },
+        {
+          "id": "test-coverage",
+          "name": "Test Coverage"
+        },
+        {
+          "id": "code-quality",
+          "name": "Code Quality"
+        }
+      ]
+    },
+    {
+      "id": "data-and-analytics",
+      "name": "Data and Analytics",
+      "subcategories": [
+        {
+          "id": "data-science",
+          "name": "Data Science"
+        },
+        {
+          "id": "data-visualization",
+          "name": "Data Visualization"
+        },
+        {
+          "id": "scientific-computing",
+          "name": "Scientific Computing"
+        },
+        {
+          "id": "statistical-computing",
+          "name": "Statistical Computing"
+        },
+        {
+          "id": "etl-and-pipelines",
+          "name": "ETL and Pipelines"
+        },
+        {
+          "id": "big-data",
+          "name": "Big Data"
+        },
+        {
+          "id": "data-validation",
+          "name": "Data Validation"
+        },
+        {
+          "id": "graph-analysis",
+          "name": "Graph Analysis"
+        }
+      ]
     }
   ],
   "tools": [
