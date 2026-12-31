@@ -16,6 +16,7 @@ const base = {
   title: text,
   summary: text.max(240, "keep the summary under 240 characters"),
   category: slug,
+  subcategory: slug.optional(),
   publication: z.enum(["draft", "published", "archived"]),
   created: date,
   updated: date,
@@ -26,7 +27,16 @@ const base = {
   related: z.array(text).default([]),
   references: z.array(z.strictObject({ label: text, url })).default([]),
   downloads: z.array(z.strictObject({ label: text, file: sitePath })).default([]),
+  useCases: z.array(text).default([]),
+  alternatives: z.array(text).default([]),
   media: z.array(z.strictObject({ src: sitePath, alt: text })).default([]),
+};
+
+/** What the official source said on the day the entry was checked. */
+const release = {
+  version: version.optional(),
+  released: date.optional(),
+  verified: date.optional(),
 };
 
 const installation = z.array(z.strictObject({ label: text, command: text })).default([]);
@@ -39,18 +49,27 @@ export const schemas = {
     repositoryUrl: url,
     websiteUrl: url.optional(),
     documentationUrl: url.optional(),
-    version: version.optional(),
+    ...release,
+    purpose: text.optional(),
+    features: z.array(text).default([]),
+    architecture: text.optional(),
+    requirements: z.array(text).default([]),
+    databases: z.array(text).default([]),
+    dockerImage: text.optional(),
     installation,
     dependencies: z.array(text).default([]),
     platforms: z.array(text).default([]),
   }),
   libraries: z.strictObject({
     ...base,
+    status: z.enum(["active", "maintenance", "archived"]).optional(),
+    purpose: text.optional(),
+    solves: z.array(text).default([]),
     license: text,
     repositoryUrl: url,
     websiteUrl: url.optional(),
     documentationUrl: url,
-    version: version.optional(),
+    ...release,
     supportedVersions: text.optional(),
     packages: z.array(z.strictObject({ manager: text, name: text })).min(1),
     installation: installation.refine((list) => list.length > 0, "add at least one command"),
@@ -84,15 +103,17 @@ export const schemas = {
   }),
 } satisfies Record<ResourceType, z.ZodType>;
 
-const terms = z.array(z.strictObject({ id: text, name: text }));
+const term = { id: text, name: text };
+const terms = z.array(z.strictObject(term));
+const categories = z.array(z.strictObject({ ...term, subcategories: terms.optional() }));
 
 export const taxonomySchemas = {
   categories: z.strictObject({
-    projects: terms,
-    libraries: terms,
-    tools: terms,
-    knowledge: terms,
-    snippets: terms,
+    projects: categories,
+    libraries: categories,
+    tools: categories,
+    knowledge: categories,
+    snippets: categories,
   }),
   languages: terms,
   technologies: terms,

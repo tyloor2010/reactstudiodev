@@ -1,3 +1,5 @@
+import resources from "virtual:library-resources";
+
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -106,10 +108,11 @@ export function ResourceBrowser({
 }) {
   const results = useRef<HTMLDivElement>(null);
   const section = type ?? (isResourceType(params.type) ? params.type : undefined);
-  const pool = section
-    ? library.resources.filter((resource) => resource.type === section)
-    : library.resources;
-  const tags = [...new Set(library.resources.flatMap((resource) => resource.tags))];
+  const inSection = section ? resources.filter((r) => r.type === section) : resources;
+  const category = section && library.categories[section].find((c) => c.id === params.category);
+  // Filters offer only what the chosen category holds, so no choice leads nowhere.
+  const pool = category ? inSection.filter((r) => r.category === category.id) : inSection;
+  const tags = [...new Set(pool.flatMap((resource) => resource.tags))];
 
   const filters: { name: FilterName; label: string; any: string; options: Term[] }[] = [
     {
@@ -117,6 +120,14 @@ export function ResourceBrowser({
       label: "Category",
       any: "All categories",
       options: section ? usedCategories(section) : [],
+    },
+    {
+      name: "topic",
+      label: "Topic",
+      any: "All topics",
+      options: category
+        ? termsInUse(pool, (r) => [r.subcategory], category.subcategories ?? [])
+        : [],
     },
     {
       name: "language",
@@ -156,7 +167,7 @@ export function ResourceBrowser({
     },
   ];
 
-  const found = searchResources(library.resources, { ...params, type: section ?? "" }, searchText);
+  const found = searchResources(resources, { ...params, type: section ?? "" }, searchText);
   const pages = Math.max(1, Math.ceil(found.length / PER_PAGE));
   const page = Math.min(pages, Math.max(1, Math.trunc(params.page)));
   const shown = found.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -184,7 +195,7 @@ export function ResourceBrowser({
             anyLabel="Everything"
             value={params.type}
             options={RESOURCE_TYPES.map((id) => ({ id, name: TYPE_INFO[id].plural }))}
-            onChange={(value) => onChange({ type: value, category: "", page: 1 })}
+            onChange={(value) => onChange({ type: value, category: "", topic: "", page: 1 })}
           />
         )}
         {filters
@@ -196,7 +207,9 @@ export function ResourceBrowser({
               anyLabel={any}
               value={params[name]}
               options={options}
-              onChange={(value) => onChange({ [name]: value, page: 1 })}
+              onChange={(value) =>
+                onChange({ [name]: value, page: 1, ...(name === "category" && { topic: "" }) })
+              }
             />
           ))}
       </div>

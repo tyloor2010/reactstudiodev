@@ -7,7 +7,7 @@ import { TypeIcon } from "@/components/type-icon";
 import { Button } from "@/components/ui/button";
 import { categoryName, library } from "@/content/library";
 
-const concepts = library.resources.filter((resource) => resource.type === "knowledge");
+const concepts = library.highlights.knowledge;
 const CARD =
   "relative flex h-[27rem] w-[17.5rem] shrink-0 snap-start flex-col rounded-[1.875rem] p-7 sm:h-[32.5rem] sm:w-[25.3rem]";
 
@@ -55,7 +55,7 @@ export function ConceptCarousel() {
       >
         <li className={`${CARD} evening items-center justify-center text-center`}>
           <p className="text-[2.5rem] leading-none font-medium tracking-tight">
-            {concepts.length} concepts
+            {library.counts.knowledge} concepts
           </p>
           <p className="mt-4 max-w-52 text-sm">
             From programming fundamentals to software architecture

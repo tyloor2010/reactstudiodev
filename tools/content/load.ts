@@ -1,30 +1,36 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
 
 import {
   RESOURCE_TYPES,
+  type Category,
   type LibraryIndex,
   type ResourceDetail,
   type ResourceRecord,
   type ResourceSummary,
   type ResourceType,
 } from "../../src/content/types";
+import { contentReport } from "./completeness";
 import { highlight, renderMarkdown } from "./markdown";
-import { relatedTo } from "./relations";
+import { relationsOf, type Relations } from "./relations";
 import { schemas, siteSchema, taxonomySchemas } from "./schema";
 
-interface Entry {
+export interface Entry {
+  /** The Markdown file, from the root of the repository. */
+  file: string;
   record: ResourceRecord;
   body: string;
 }
 
 export interface Library {
   index: LibraryIndex;
+  /** Every published resource, newest first. */
+  resources: ResourceSummary[];
   entries: Map<string, Entry>;
-  manual: Map<string, string[]>;
+  relations: Relations;
 }
 
 export class ContentError extends Error {
@@ -67,7 +73,7 @@ function deployedRepository(): string | null {
 
 function toSummary(record: ResourceRecord): ResourceSummary {
   const { id, type, slug, title, summary, category, tags, languages, technologies } = record;
-  const { license, difficulty, featured, created, updated } = record;
+  const { subcategory, license, difficulty, featured, created, updated } = record;
   return {
     id,
     type,
@@ -75,6 +81,7 @@ function toSummary(record: ResourceRecord): ResourceSummary {
     title,
     summary,
     category,
+    subcategory,
     tags,
     languages,
     technologies,
@@ -83,6 +90,32 @@ function toSummary(record: ResourceRecord): ResourceSummary {
     featured,
     created,
     updated,
+  };
+}
+
+const HIGHLIGHTS = 18;
+
+function summarize(
+  resources: ResourceSummary[],
+): Pick<LibraryIndex, "counts" | "used" | "highlights"> {
+  const bySection = <T>(pick: (section: ResourceSummary[]) => T) =>
+    Object.fromEntries(
+      RESOURCE_TYPES.map((type) => [type, pick(resources.filter((r) => r.type === type))]),
+    ) as Record<ResourceType, T>;
+  const unique = (values: string[]) => [...new Set(values)];
+  return {
+    counts: bySection((section) => section.length),
+    used: {
+      categories: bySection((section) => unique(section.map((r) => r.category))),
+      languages: unique(resources.flatMap((r) => r.languages)),
+      technologies: unique(resources.flatMap((r) => r.technologies)),
+    },
+    highlights: bySection((section) =>
+      [...section.filter((r) => r.featured), ...section.filter((r) => !r.featured)].slice(
+        0,
+        HIGHLIGHTS,
+      ),
+    ),
   };
 }
 
@@ -101,7 +134,8 @@ export function loadLibrary(root: string): Library {
 
   const entries = new Map<string, Entry>();
   const manual = new Map<string, string[]>();
-  const allIds = new Set<string>();
+  const files = new Map<string, string>();
+  const alternatives = new Map<string, string[]>();
   const taken = new Map<string, string>();
 
   const claim = (key: string, file: string, what: string) => {
@@ -112,7 +146,7 @@ export function loadLibrary(root: string): Library {
 
   const readEntry = (type: ResourceType, name: string) => {
     const file = `content/${type}/${name}`;
-    const slug = name.replace(/\.md$/, "");
+    const slug = basename(name, ".md");
     if (!SLUG.test(slug)) {
       problems.push(`${file}: name the file with lowercase letters, numbers and hyphens`);
       return;
@@ -136,7 +170,12 @@ export function loadLibrary(root: string): Library {
     }
 
     const id = `${type}/${slug}`;
-    allIds.add(id);
+    const twin = files.get(id);
+    if (twin) {
+      problems.push(`${file}: has the same file name as ${twin}, so both want the same address`);
+      return;
+    }
+    files.set(id, file);
     const { publication, related, filename, ...fields } = {
       filename: null as string | null,
       ...result.data,
@@ -152,6 +191,10 @@ export function loadLibrary(root: string): Library {
       }
     };
     check("category", categories[type], [fields.category], "categories");
+    if (fields.subcategory) {
+      const parent: Category | undefined = categories[type].find((c) => c.id === fields.category);
+      check("subcategory", parent?.subcategories ?? [], [fields.subcategory], "categories");
+    }
     check("language", languages, fields.languages, "languages");
     check("technology", technologies, fields.technologies, "technologies");
     if ("license" in fields && fields.license) {
@@ -171,7 +214,13 @@ export function loadLibrary(root: string): Library {
     claim(`${type} title ${fields.title.toLowerCase()}`, file, "title");
     if ("repositoryUrl" in fields && fields.repositoryUrl) {
       const repository = fields.repositoryUrl.toLowerCase().replace(/(\.git)?\/*$/, "");
-      claim(`${type} repository ${repository}`, file, "repository");
+      // Several packages can come from one repository, but a project is the repository itself.
+      if (type !== "libraries") claim(`${type} repository ${repository}`, file, "repository");
+    }
+    if ("packages" in fields) {
+      for (const { manager, name } of fields.packages) {
+        claim(`package ${manager} ${name.toLowerCase()}`, file, "package");
+      }
     }
 
     let body = (match[2] ?? "").trim();
@@ -188,12 +237,23 @@ export function loadLibrary(root: string): Library {
     }
 
     manual.set(id, related);
+    alternatives.set(id, fields.alternatives);
     if (publication !== "published") return;
     entries.set(id, {
+      file,
       body,
       record: {
         status: null,
+        subcategory: null,
         version: null,
+        released: null,
+        verified: null,
+        purpose: null,
+        solves: [],
+        architecture: null,
+        requirements: [],
+        databases: [],
+        dockerImage: null,
         supportedVersions: null,
         pricing: null,
         pricingNote: null,
@@ -222,15 +282,21 @@ export function loadLibrary(root: string): Library {
   for (const type of RESOURCE_TYPES) {
     const folder = join(root, "content", type);
     if (!existsSync(folder)) continue;
-    for (const name of readdirSync(folder).sort()) {
+    // Subfolders only keep the files tidy. They don't change a page's address.
+    for (const name of readdirSync(folder, { recursive: true, encoding: "utf8" }).sort()) {
       if (name.endsWith(".md")) readEntry(type, name);
     }
   }
 
-  for (const [id, targets] of manual) {
-    for (const target of targets) {
-      if (!allIds.has(target)) {
-        problems.push(`content/${id}.md: related resource "${target}" does not exist`);
+  for (const [links, what] of [
+    [manual, "related"],
+    [alternatives, "alternative"],
+  ] as const) {
+    for (const [id, targets] of links) {
+      for (const target of targets) {
+        if (!files.has(target)) {
+          problems.push(`${files.get(id)}: ${what} resource "${target}" does not exist`);
+        }
       }
     }
   }
@@ -239,9 +305,14 @@ export function loadLibrary(root: string): Library {
   // Drafts and archived files stay out of the site, and so do links from them.
   for (const id of manual.keys()) if (!entries.has(id)) manual.delete(id);
 
+  const resources = [...entries.values()]
+    .map((entry) => toSummary(entry.record))
+    .sort((a, b) => b.created.localeCompare(a.created) || a.title.localeCompare(b.title));
+
   return {
     entries,
-    manual,
+    resources,
+    relations: relationsOf(resources, manual),
     index: {
       site: {
         name: site.name,
@@ -252,9 +323,7 @@ export function loadLibrary(root: string): Library {
       languages,
       technologies,
       licenses,
-      resources: [...entries.values()]
-        .map((entry) => toSummary(entry.record))
-        .sort((a, b) => b.created.localeCompare(a.created) || a.title.localeCompare(b.title)),
+      ...summarize(resources),
     },
   };
 }
@@ -263,12 +332,12 @@ export async function renderResource(library: Library, id: string): Promise<Reso
   const entry = library.entries.get(id);
   if (!entry) throw new Error(`No published resource "${id}"`);
   const { record, body } = entry;
-  const summary = toSummary(record);
   return {
     ...record,
     ...(await renderMarkdown(body)),
     codeHtml: record.code ? await highlight(record.code.text, record.code.language) : null,
-    related: relatedTo(summary, library.index.resources, library.manual),
+    alternatives: library.relations.pick(record.alternatives),
+    related: library.relations.relatedTo(id),
   };
 }
 
@@ -286,9 +355,21 @@ export function listPages(library: Library): string[] {
 /** Plain files published beside the pages, for other apps to read. */
 export function publicFiles(library: Library): Map<string, string> {
   const files = new Map<string, string>();
-  files.set("data/v1/index.json", JSON.stringify(library.index));
+  const { site, categories, languages, technologies, licenses } = library.index;
+  files.set(
+    "data/v1/index.json",
+    JSON.stringify({
+      site,
+      categories,
+      languages,
+      technologies,
+      licenses,
+      resources: library.resources,
+    }),
+  );
+  files.set("data/v1/manifest.json", JSON.stringify(contentReport(library)));
   for (const [id, { record, body }] of library.entries) {
-    const related = relatedTo(toSummary(record), library.index.resources, library.manual);
+    const related = library.relations.relatedTo(id);
     files.set(
       `data/v1/${id}.json`,
       JSON.stringify({ ...record, body, related: related.map((item) => item.id) }),

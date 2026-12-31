@@ -2,22 +2,21 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, Download } from "lucide-react";
 import type { ReactNode } from "react";
 
-import items from "virtual:library-items";
-
 import { CopyButton } from "@/components/copy-button";
 import { NotFound } from "@/components/not-found";
 import { PageTitle } from "@/components/page-title";
 import { Prose } from "@/components/prose";
 import { ResourceCard } from "@/components/resource-card";
 import { Button } from "@/components/ui/button";
-import { TYPE_INFO, categoryName, publicFile, termName } from "@/content/library";
+import { TYPE_INFO, categoryName, publicFile, subcategoryName, termName } from "@/content/library";
+import { loadResource } from "@/content/resource";
 import type { ResourceDetail } from "@/content/types";
 
 export const Route = createFileRoute("/$type/$slug")({
   loader: async ({ params }) => {
-    const load = items[`${params.type}/${params.slug}`];
-    if (!load) throw notFound();
-    return (await load()).default;
+    const resource = await loadResource(params.type, params.slug);
+    if (!resource) throw notFound();
+    return resource;
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Not found | ReactStudio" }] };
@@ -87,6 +86,20 @@ function facts(resource: ResourceDetail): { label: string; value: ReactNode }[] 
       ),
     },
     {
+      label: "Topic",
+      show: resource.subcategory !== null,
+      value: resource.subcategory && (
+        <Link
+          to="/$type/"
+          params={{ type: resource.type }}
+          search={{ category: resource.category, topic: resource.subcategory }}
+          className="hover:underline"
+        >
+          {subcategoryName(resource.type, resource.category, resource.subcategory)}
+        </Link>
+      ),
+    },
+    {
       label: "Status",
       show: resource.status !== null,
       value: resource.status && STATUS[resource.status],
@@ -106,7 +119,13 @@ function facts(resource: ResourceDetail): { label: string; value: ReactNode }[] 
       show: resource.license !== null,
       value: resource.license && termName("licenses", resource.license),
     },
-    { label: "Version", show: resource.version !== null, value: resource.version },
+    {
+      label: resource.verified ? "Latest version when checked" : "Version",
+      show: resource.version !== null,
+      value:
+        resource.version &&
+        `${resource.version}${resource.released ? `, released ${formatDate(resource.released)}` : ""}`,
+    },
     {
       label: "Works with",
       show: resource.supportedVersions !== null,
@@ -137,14 +156,42 @@ function facts(resource: ResourceDetail): { label: string; value: ReactNode }[] 
       show: resource.dependencies.length > 0,
       value: resource.dependencies.join(", "),
     },
+    {
+      label: "Databases",
+      show: resource.databases.length > 0,
+      value: resource.databases.join(", "),
+    },
+    {
+      label: "Docker image",
+      show: resource.dockerImage !== null,
+      value: resource.dockerImage && (
+        <code className="font-mono text-[0.8125rem] break-all">{resource.dockerImage}</code>
+      ),
+    },
     { label: "Updated here", show: true, value: formatDate(resource.updated) },
   ];
   return all.filter((fact) => fact.show);
 }
 
+function sectionId(title: string): string {
+  return title.toLowerCase().replace(/[^a-z]+/g, "-");
+}
+
+/** The structured parts of a page that come before its written documentation. */
+function overview(resource: ResourceDetail): { title: string; items: string[] }[] {
+  const project = resource.type === "projects";
+  return [
+    { title: "Problems it solves", items: resource.solves },
+    { title: "What people use it for", items: resource.useCases },
+    { title: "Main features", items: project ? resource.features : [] },
+    { title: "How it's built", items: resource.architecture ? [resource.architecture] : [] },
+    { title: "What you need", items: resource.requirements },
+  ].filter((part) => part.items.length > 0);
+}
+
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-11">
+    <section id={sectionId(title)} className="mt-11 scroll-mt-28 first:mt-0">
       <h2 className="text-[1.375rem] font-medium tracking-tight">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
@@ -155,6 +202,11 @@ function ResourcePage() {
   const resource = Route.useLoaderData();
   const { code, codeHtml } = resource;
   const [primary, ...others] = outboundLinks(resource);
+  const parts = overview(resource);
+  const headings = [
+    ...parts.map(({ title }) => ({ id: sectionId(title), text: title })),
+    ...resource.headings,
+  ];
 
   return (
     <article>
@@ -243,13 +295,22 @@ function ResourcePage() {
             ))}
           </dl>
           {resource.pricingNote && <p className="mt-6 text-sm">{resource.pricingNote}</p>}
+          {resource.verified && (
+            <p className="mt-6 border-t pt-5 text-[0.8125rem] text-muted-foreground">
+              Version, license and repository checked against{" "}
+              {resource.packages.length > 0 ? "the package registry and GitHub" : "GitHub"} on{" "}
+              {formatDate(resource.verified)}. These can change after that date.
+            </p>
+          )}
         </div>
 
         <div className="mx-auto max-w-[40rem] pt-14">
-          {resource.headings.length > 2 && (
+          {resource.purpose && <p className="mb-10 text-lg leading-relaxed">{resource.purpose}</p>}
+
+          {headings.length > 2 && (
             <nav aria-label="On this page" className="mb-10 border-b pb-6 text-sm">
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {resource.headings.map((heading) => (
+                {headings.map((heading) => (
                   <li key={heading.id}>
                     <a href={`#${heading.id}`} className="underline-offset-4 hover:underline">
                       {heading.text}
@@ -260,9 +321,50 @@ function ResourcePage() {
             </nav>
           )}
 
+          {parts.length > 0 && (
+            <div className="mb-11">
+              {parts.map(({ title, items }) => (
+                <Block key={title} title={title}>
+                  <div className="prose-doc">
+                    {items.length === 1 ? (
+                      <p>{items[0]}</p>
+                    ) : (
+                      <ul>
+                        {items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </Block>
+              ))}
+            </div>
+          )}
+
           <Prose html={resource.html} />
 
-          {resource.features.length > 0 && (
+          {resource.alternatives.length > 0 && (
+            <Block title="Alternatives">
+              <ul className="text-sm">
+                {resource.alternatives.map((item) => (
+                  <li key={item.id} className="border-b">
+                    <Link
+                      to="/$type/$slug/"
+                      params={{ type: item.type, slug: item.slug }}
+                      className="group block py-3.5"
+                    >
+                      <span className="font-medium underline-offset-4 group-hover:underline">
+                        {item.title}
+                      </span>
+                      <span className="mt-0.5 block text-muted-foreground">{item.summary}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+
+          {resource.features.length > 0 && resource.type !== "projects" && (
             <Block title="Features">
               <ul className="flex flex-wrap gap-2 text-sm">
                 {resource.features.map((feature) => (

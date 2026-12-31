@@ -57,11 +57,17 @@ export function termName(kind: "languages" | "technologies" | "licenses", id: st
   return library[kind].find((term) => term.id === id)?.name ?? id;
 }
 
+export function subcategoryName(type: ResourceType, category: string, id: string): string {
+  const parent = library.categories[type].find((item) => item.id === category);
+  return parent?.subcategories?.find((item) => item.id === id)?.name ?? id;
+}
+
 /** Categories that already hold at least one published resource. */
 export function usedCategories(type: ResourceType) {
-  const used = new Set(library.resources.filter((r) => r.type === type).map((r) => r.category));
-  return library.categories[type].filter((category) => used.has(category.id));
+  return library.categories[type].filter(({ id }) => library.used.categories[type].includes(id));
 }
+
+export const totalResources = Object.values(library.counts).reduce((sum, count) => sum + count, 0);
 
 /** Prefixes a file in public/ with the address the site is served from. */
 export function publicFile(path: string): string {
@@ -77,6 +83,9 @@ export function searchText(resource: ResourceSummary): SearchText {
       TYPE_INFO[resource.type].singular,
       TYPE_INFO[resource.type].plural,
       categoryName(resource.type, resource.category),
+      resource.subcategory
+        ? subcategoryName(resource.type, resource.category, resource.subcategory)
+        : "",
       ...resource.languages.map((id) => termName("languages", id)),
       ...resource.technologies.map((id) => termName("technologies", id)),
       ...resource.tags.flatMap((tag) => [tag, tag.replace(/-/g, " ")]),

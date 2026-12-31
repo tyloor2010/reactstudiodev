@@ -3,11 +3,21 @@ import { join } from "node:path";
 
 import type { Plugin } from "vite";
 
+import { RESOURCE_TYPES } from "../../src/content/types";
 import { loadLibrary, publicFiles, renderResource, type Library } from "./load";
 
 const INDEX = "virtual:library-index";
+const RESOURCES = "virtual:library-resources";
 const ITEMS = "virtual:library-items";
+const SECTION = "virtual:library-items/";
 const ITEM = "virtual:library-item/";
+
+function lazyImports(entries: [key: string, id: string][]): string {
+  const lines = entries.map(
+    ([key, id]) => `${JSON.stringify(key)}: () => import(${JSON.stringify(id)})`,
+  );
+  return `export default {${lines.join(",\n")}};`;
+}
 
 function contentFiles(root: string): string[] {
   return readdirSync(join(root, "content"), { recursive: true, encoding: "utf8" })
@@ -18,8 +28,11 @@ function contentFiles(root: string): string[] {
 /** Turns the content folder into modules the pages import and JSON files other apps can read. */
 export function contentPlugin(root: string): Plugin {
   let cached: { signature: string; library: Library } | undefined;
+  let building = false;
 
   const current = (): Library => {
+    // Files don't change during a build, and checking them for every page adds up.
+    if (building && cached) return cached.library;
     const signature = contentFiles(root)
       .map((file) => `${file}:${statSync(file).mtimeMs}`)
       .join("|");
@@ -29,19 +42,25 @@ export function contentPlugin(root: string): Plugin {
 
   return {
     name: "library-content",
+    configResolved(config) {
+      building = config.command === "build";
+    },
     resolveId(id) {
-      return id === INDEX || id === ITEMS || id.startsWith(ITEM) ? `\0${id}` : null;
+      return id.startsWith("virtual:library-") ? `\0${id}` : null;
     },
     async load(id) {
       if (!id.startsWith("\0virtual:library-")) return null;
       const name = id.slice(1);
-      for (const file of contentFiles(root)) this.addWatchFile(file);
+      if (!building) for (const file of contentFiles(root)) this.addWatchFile(file);
       if (name === INDEX) return `export default ${JSON.stringify(current().index)};`;
-      if (name === ITEMS) {
-        const lines = [...current().entries.keys()].map(
-          (key) => `${JSON.stringify(key)}: () => import(${JSON.stringify(ITEM + key)})`,
+      if (name === RESOURCES) return `export default ${JSON.stringify(current().resources)};`;
+      if (name === ITEMS) return lazyImports(RESOURCE_TYPES.map((type) => [type, SECTION + type]));
+      if (name.startsWith(SECTION)) {
+        const type = name.slice(SECTION.length);
+        const records = [...current().entries.values()].map((entry) => entry.record);
+        return lazyImports(
+          records.filter((r) => r.type === type).map((r) => [r.slug, ITEM + r.id]),
         );
-        return `export default {${lines.join(",\n")}};`;
       }
       const detail = await renderResource(current(), name.slice(ITEM.length));
       return `export default ${JSON.stringify(detail)};`;
