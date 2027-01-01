@@ -1,7 +1,7 @@
-import resources from "virtual:library-resources";
-
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+
+import resources from "virtual:library-resources";
 
 import { ResourceCard } from "@/components/resource-card";
 import { Button } from "@/components/ui/button";

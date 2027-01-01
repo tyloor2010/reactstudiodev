@@ -1,8 +1,9 @@
-import hillPhone from "@/assets/hero-hill-phone.webp";
-import hill from "@/assets/hero-hill.webp";
 import { HillCanvas } from "@/components/home/hill-canvas";
 import { HeroSearch } from "@/components/home/search-form";
 import { LogoMark } from "@/components/logo";
+
+import hillPhone from "@/assets/hero-hill-phone.webp";
+import hill from "@/assets/hero-hill.webp";
 
 export function Hero() {
   return (

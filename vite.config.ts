@@ -2,7 +2,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 import { listPages, loadLibrary } from "./tools/content/load";
 import { contentPlugin } from "./tools/content/plugin";
@@ -15,6 +14,7 @@ const basepath = base.replace(/\/$/, "") || "/";
 
 export default defineConfig({
   base,
+  resolve: { tsconfigPaths: true },
   plugins: [
     tanstackStart({
       router: { basepath },
@@ -24,7 +24,6 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
-    tsconfigPaths(),
     contentPlugin(root),
   ],
 });

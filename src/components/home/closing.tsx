@@ -1,5 +1,5 @@
-import meadow from "@/assets/meadow.webp";
 import { ClosingSearch } from "@/components/home/search-form";
+import meadow from "@/assets/meadow.webp";
 
 export function Closing() {
   return (

@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import meadow from "@/assets/meadow-close.webp";
 import { SectionTitle } from "@/components/page-title";
 import { TYPE_INFO, library } from "@/content/library";
 import type { ResourceType } from "@/content/types";
 import { cn } from "@/lib/utils";
+
+import meadow from "@/assets/meadow-close.webp";
 
 const toolNames = library.highlights.tools.map((tool) => tool.title);
 
