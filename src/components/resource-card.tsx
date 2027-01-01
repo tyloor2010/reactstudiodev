@@ -6,7 +6,7 @@ import type { ResourceSummary } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 /** The short facts that fit under a title: language, license or difficulty. */
-export function shortFacts(resource: ResourceSummary): string[] {
+function shortFacts(resource: ResourceSummary): string[] {
   const facts = resource.languages.slice(0, 2).map((id) => termName("languages", id));
   if (resource.difficulty) facts.push(resource.difficulty);
   else if (resource.license) facts.push(termName("licenses", resource.license));

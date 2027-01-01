@@ -13,7 +13,6 @@ async function copyFromBlock(event: MouseEvent<HTMLDivElement>) {
   }, 2000);
 }
 
-/** Shows documentation that was turned into HTML when the site was built. */
 export function Prose({ html, className }: { html: string; className?: string }) {
   return (
     <div
