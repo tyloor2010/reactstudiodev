@@ -26,10 +26,10 @@ After that, every change on the `main` branch is checked, built and published au
 
 ## Data for other apps
 
-Each release also publishes the content as JSON, for example for a future Android app:
+The site publishes the content as JSON, for example for a future Android app:
 
-- `/data/v1/index.json` lists every resource, with categories and other terms.
-- `/data/v1/<section>/<name>.json` holds one resource in full, with its text in Markdown.
+- [The index](https://tyloor2010.github.io/reactstudiodev/data/v1/index.json) lists every resource, with categories and other terms.
+- `https://tyloor2010.github.io/reactstudiodev/data/v1/<section>/<name>.json` holds one resource in full, with its text in Markdown.
 
 ## Work on the code
 

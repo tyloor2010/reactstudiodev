@@ -9,6 +9,7 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
+    basepath: import.meta.env.BASE_URL.replace(/\/$/, "") || "/",
     scrollRestoration: true,
     // Each page is a folder with an index.html, and GitHub Pages serves folders with a slash.
     trailingSlash: "always",
